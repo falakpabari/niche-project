@@ -1,0 +1,6 @@
+data/
+env/
+*.h5ad
+*.parquet
+*.h5
+__pycache__/
