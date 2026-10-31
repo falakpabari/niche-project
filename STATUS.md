@@ -7,8 +7,8 @@ Env: `/mnt/disks/gse311112/niche_transfer/env` (clone of `cll_scrna` + squidpy 1
 - Existing VM used, no new VM created. Boot disk is 95% full, so everything lives on the data disk.
 - Env clone + installs: about 2 min. Zenodo download (37 GB, md5 verified): 20:28 to 21:51 UTC.
 
-## Step 1, data (download and inspection done, awaiting review)
-See `STEP1_REPORT.md`. No step 2 work started.
+## Step 1, data (done, awaiting review)
+See `STEP1_REPORT.md` (original findings plus the 2026-10-31 addendum). 2026-10-31 session: source-data records downloaded to `data/source_data/` (0.7 GB), TSKGA cloned to `TSKGA/`, authors' labels found (729,307 cells), patient mapping resolved, processed scRNA found on UCSC (not downloaded). VM stopped afterwards. No step 2 work started.
 
 ## Not yet run
 Steps 2 to 7. Step 5 onward is planned for `falak-pabari-cll-a`; confirm it is idle from the CLL side first.

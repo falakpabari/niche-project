@@ -43,3 +43,48 @@ Total 915,189 cells, versus 729,307 annotated cells in the paper. Pixel size 0.2
 2. Which section belongs to which patient (SNU18/21/25/33)?
 3. scRNA: download and process raw SRA (SNU21/25/33 are about 50 GB) or find processed objects?
 4. Patient for steps 4 to 5: SNU21 has the most matched scRNA but its 651k-cell section has no labels.
+
+---
+# Addendum (2026-10-31): labels, patient mapping, scRNA, siblings
+
+## The authors' per-cell labels exist
+`xenium_4samples_meta.data.csv` in the newer source-data record (Zenodo 21929980, `source_data_files.tar.xz`, 0.47 GB; the older 18093125 has only `xenium_all_samples_metadata.csv`, 357,506 cells) has **729,307 rows**, matching the paper. Columns: `sample, celltype, major, bc (= Xenium cell_id), combine, x1/x2/y1/y2 (H&E image coords, not Xenium centroids), imagename, core_info (= patient)`. Barcodes match local `cells.csv.gz` 100% for S1, S2, S5, S6 and EGFR-4. Use local `x_centroid/y_centroid` for coordinates.
+
+My earlier "argmax of the 58 scores" idea is **wrong**: it agrees with the authors' labels only 25.3% (S2) and 18.1% (S6). Do not use it.
+
+## Patient to section mapping (core_info)
+| Patient | Sections (annotated cells) | Myeloid+microglia (authors' labels) | In hand? |
+|---|---|---|---|
+| SNU18 | S6 (71,779) | 23,539 | yes |
+| SNU21 | EGFR-4 (95,210), a subset of the 651,590-cell SNU21 archive (TA3859A) | 34,420 | yes (subset not marked in cells.csv; select by `bc`) |
+| SNU25 | S1 (95,794), S2 (66,067), S5 (29,959), S34 (105,182) | 21,183 / 14,102 / 5,633 / 44,635 | S1, S2, S5 yes; **S34 no** (Bucket 2) |
+| SNU33 | s1-3 (265,316) | 20,419 | **no** (Bucket 2) |
+
+Totals check: 71,779 + 95,210 + 95,794 + 66,067 + 29,959 + 105,182 + 265,316 = 729,307.
+Myeloid-lineage subtypes in the authors' labels: Mac_5_1_2 94,728; Mg_1_1 22,789; Mg_1_3 21,226; Mac_5_1_3 7,750; DC 6,052; Mg_prolif 5,429; Monocyte 3,533; Granulocytes 1,900; Monocyte_nonclassic 524. **Mg_1_2 and Mg_4_1 do not exist in the Xenium labels** (scRNA reference only).
+
+## SNU21 archive
+No slide or section column in `cells.csv.gz`. One connected tissue region, x 13 to 11,449 um, y 28 to 23,843 um, 651,588 of 651,590 cells in a single blob at 200 um resolution. Only 95,210 cells (EGFR-4) are annotated, so there is nothing to split; subset by `bc`.
+
+## Explicit cell-type panel
+Yes. TSKGA `Fig5/scRef_xeniumPanel.csv`: 348 genes (one row per panel gene), each with `celltype` (52 groups) and `major_celltype` (10 groups) plus 56 reference-profile columns. Genes per major type: Fibroblasts 55, Pericytes 51, Myeloid 44, Endothelial 44, Lymphoid 41, Oligodendrocyte/OPC 36, Neoplastic 28, Microglia 19, Neurons 17, Astrocytes 13. Use this to define neighbor marker genes.
+
+## Matched scRNA: processed objects exist
+Not in the source-data record or TSKGA (TSKGA `Fig2/meta_scRNAseq.csv` is metadata only), but the authors' UCSC browser serves the scRNA: `https://cells.ucsc.edu/multiomic-gbm/scrna/` has `matrix.mtx.gz` (1.44 GB), `features.tsv.gz`, `barcodes.tsv.gz`, `meta.tsv` (84 MB; 223,113 cells, `celltype`, `ID1` patient, clinical columns). Not yet downloaded; I have not checked whether the matrix is raw counts or normalized.
+scRNA cells per Xenium patient (meta_scRNAseq): SNU18 5,633; SNU21 2,682 (+826 accutase); SNU25 4,550; SNU33 13,863 (+14,505 CITE-seq). So all four have scRNA there, including SNU18, which has no runs in SRA PRJNA1337938.
+scRNA `celltype` includes Mg_1_2 (43,394) and Mg_4_1 (10,480), absent from the Xenium labels.
+Cell Ranger is therefore not needed. For reference, the SRA route would have been about 55 GB of SRA files for SNU21/25/33, an estimated 10 to 14 hours on this 32-core VM, and the FFPE runs (sample names `CR_..._FP`) look like fixed-RNA profiling needing a probe set that is not on the VM.
+
+## Sibling Zenodo records (listed, not downloaded)
+| Record | Content | Size |
+|---|---|---|
+| 17622242 | Xenium (have): S1, S2, S5, S6, SNU21 | 37.1 GB |
+| 18029149 (Xenium Bucket 2) | SNU33.tar (14.86 GB), S34.tar (14.06 GB) | 28.9 GB |
+| 20483420 (Xenium Bucket 3) | images only: HE_21-109_registered.ome.tif (2.2), SNU21.tiff (0.29), SNU25_SNU18.tif (16.16) | 18.7 GB |
+| 18093125 | source data, older (have) | 0.24 GB |
+| 21929980 | source data, newer (have; has the 729,307-cell table) | 0.47 GB |
+| 17572905 + Visium Buckets 2 to 8 (17624239, 17636515, 17696234, 17905793, 18007730, 18008803, 18072699) | Visium; bucket 1 is 9 files, 44.2 GB; others not listed | n/a |
+
+## Open items
+- `xenium_all_samples_normalised_data.rds` (96 MB) not opened (needs R).
+- Patient for steps 4 to 5: SNU25 has the most myeloid cells (85.5k) but its largest section S34 needs the 14 GB Bucket 2 download; SNU21 (34.4k) and S1 (21.2k) are in hand.
