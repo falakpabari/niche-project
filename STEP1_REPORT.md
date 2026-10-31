@@ -88,3 +88,15 @@ Cell Ranger is therefore not needed. For reference, the SRA route would have bee
 ## Open items
 - `xenium_all_samples_normalised_data.rds` (96 MB) not opened (needs R).
 - Patient for steps 4 to 5: SNU25 has the most myeloid cells (85.5k) but its largest section S34 needs the 14 GB Bucket 2 download; SNU21 (34.4k) and S1 (21.2k) are in hand.
+
+---
+# Addendum 2 (2026-10-31): the 556k unannotated SNU21 cells, and the UCSC scRNA matrix
+
+## Unannotated SNU21 cells are other tissue on the same slide, not QC failures
+Figure: `figures/snu21_annotated_vs_unannotated.png`. The SNU21 archive is a whole slide. The authors' annotated section (EGFR-4, 95,210 cells) is a strip at the top (y 0.3 to 5.3 mm). Below it are about 17 round tissue cores and a long strip on the right: 556,380 cells that are not in the authors' table.
+- No unannotated cell lies inside the annotated bounding box; the nearest is 1.4 mm away (5th percentile) and the median is 8.0 mm. None is within 50 um of an annotated cell, so they cannot be graph neighbors of the annotated section. They are excluded from the SNU21 graph.
+- Quality: median gene counts 128 (unannotated) vs 317 (annotated); median genes detected 53 vs 91; median cell area 131 vs 298 um2. Fraction with under 10 counts is 1.5% vs 1.2%, so the unannotated cells are lower-depth and smaller but not failures.
+- Labelability: a kNN classifier trained on the annotated cells (30 SVD components) gets 83% major-type accuracy on held-out annotated cells; its median confidence is 0.93 on both annotated and unannotated cells. It calls the unannotated cells 70% neoplastic, 10% oligodendrocyte and 4% myeloid. Treat this as a hint only; these cells stay out of the analysis.
+
+## UCSC scRNA matrix (downloaded to `data/ucsc_scrna/`)
+`matrix.mtx.gz` is 29,661 genes x 223,113 cells, 390,951,915 non-zeros, values are non-integer on a log scale (minimum 3.62; the value 7.30 recurs for the smallest entries), so it is **normalized, not raw counts**. `meta.tsv` has `nCount_RNA`, `celltype`, `ID1` (patient) and clinical columns. Anything needing raw counts (scANVI) cannot use it directly.

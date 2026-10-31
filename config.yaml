@@ -1,0 +1,33 @@
+# All pipeline choices live here. Intermediates are named with a hash of the config blocks they depend on.
+paths:
+  root: /mnt/disks/gse311112/niche_transfer
+  xenium_extracted: data/extracted          # S1 S2 S5 S6 SNU21 (from Zenodo 17622242)
+  labels_csv: data/source_data/source_data_files/xenium_4samples_meta.data.csv   # authors' per-cell annotations (Zenodo 21929980)
+  intermediate: intermediate
+  results: results
+  figures: figures
+  logs: logs
+
+data:
+  # section name -> (path under xenium_extracted, label 'sample' value, patient)
+  sections:
+    S1:    {dir: S1/outs_10x,   sample: S1,     patient: SNU25}
+    S2:    {dir: S2/outs_10x,   sample: S2,     patient: SNU25}
+    S5:    {dir: S5/outs_10x,   sample: S5,     patient: SNU25}
+    S6:    {dir: S6/outs_10x,   sample: S6,     patient: SNU18}
+    SNU21: {dir: SNU21/SNU21,   sample: EGFR-4, patient: SNU21}   # keep only the 95,210 annotated cells
+  keep_only_annotated: true      # 'annotated' = cell present in the authors' table (a blank cell type is kept, see fill_missing_label)
+  fill_missing_label: unlabeled  # cells in the authors' table with an empty cell type keep their place in the graph
+  myeloid_major: [myeloid, microglia]
+  min_total_counts: 10        # applied only if qc_filter is true
+  qc_filter: false            # annotated cells already pass the authors' QC; no extra filter by default
+
+graph:
+  coord_units: um
+  radius_um: [20, 30, 50, 75, 100]
+  knn_k: [5, 10, 15, 20, 30]
+  delaunay_max_edge_um: [30, 50, 75, null]   # null = unpruned
+  long_edge_um: 50                           # for "fraction of edges longer than"
+  reference_settings: [radius_50, knn_10, delaunay_50]   # drawn on the slide
+  draw_window_um: 800                        # side of the square window used for drawing graphs
+  seed: 0
