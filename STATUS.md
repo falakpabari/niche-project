@@ -14,4 +14,4 @@ See `STEP1_REPORT.md` (original findings plus the 2026-10-31 addendum). 2026-10-
 Steps 2 to 7. Step 5 onward is planned for `falak-pabari-cll-a`; confirm it is idle from the CLL side first.
 
 ## Step 2, spatial graphs (done 2026-10-31, awaiting review)
-Ran `run_step2.sh` on S1, S2, S5, S6, SNU21 (14 graph settings each, about 2 minutes total). Outputs: `STEP2_REPORT.md`, `results/graph_metrics_468a8a38.csv`, `results/runs.csv`, `figures/graphs_*.png/.pdf`. Code: `src/`, `config.yaml`. Bucket 2 (SNU33 and S34, 29 GB) downloading in parallel (about 6 MB/s) to `data/zenodo_18029149/` on the VM; the VM stays on until it finishes. Step 3 not started.
+Ran `run_step2.sh` on S1, S2, S5, S6, SNU21 (14 graph settings each, about 2 minutes total). Outputs: `STEP2_REPORT.md`, `results/graph_metrics_468a8a38.csv`, `results/runs.csv`, `figures/graphs_*.png/.pdf`. Code: `src/`, `config.yaml`. Bucket 2 (SNU33.tar 14.9 GB and S34.tar 14.1 GB) downloaded in parallel to `data/zenodo_18029149/` on the VM, md5 verified, not yet extracted or run through step 2. VM stopped. Step 3 not started.
