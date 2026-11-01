@@ -100,3 +100,9 @@ Figure: `figures/snu21_annotated_vs_unannotated.png`. The SNU21 archive is a who
 
 ## UCSC scRNA matrix (downloaded to `data/ucsc_scrna/`)
 `matrix.mtx.gz` is 29,661 genes x 223,113 cells, 390,951,915 non-zeros, values are non-integer on a log scale (minimum 3.62; the value 7.30 recurs for the smallest entries), so it is **normalized, not raw counts**. `meta.tsv` has `nCount_RNA`, `celltype`, `ID1` (patient) and clinical columns. Anything needing raw counts (scANVI) cannot use it directly.
+
+---
+# Addendum 3 (2026-11-01): is raw scRNA available?
+UCSC does not serve a raw counts file. `dataset.json` for `multiomic-gbm/scrna` gives `unit: "normalized counts"`, and the directory contains only `matrix.mtx.gz`, `features.tsv.gz`, `barcodes.tsv.gz`, `meta.tsv`, UMAP coordinate files and descriptions (probed `rawMatrix`, `raw_matrix`, `counts`, `exprMatrix.tsv.gz`, `raw.mtx.gz`: all 404). The matrix is the only processed scRNA expression found (not in Zenodo source data or TSKGA either).
+Consequences: **scANVI cannot use this matrix** (it models raw counts). Mapping will use log-normalized expression on both sides (Xenium counts normalized to 1e4 and log1p; scRNA values as served), which is fine for optimal transport on shared genes. Raw counts would require the SRA runs plus Cell Ranger (about 55 GB for SNU21/25/33), not planned.
+Bucket 2 (`SNU33`, `S34`) is extracted (`cells.csv.gz`, `cell_feature_matrix.h5`, `experiment.xenium`, `gene_panel.json`) and in the pipeline: 7 sections, 4 patients.

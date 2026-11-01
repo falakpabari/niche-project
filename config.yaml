@@ -16,6 +16,8 @@ data:
     S5:    {dir: S5/outs_10x,   sample: S5,     patient: SNU25}
     S6:    {dir: S6/outs_10x,   sample: S6,     patient: SNU18}
     SNU21: {dir: SNU21/SNU21,   sample: EGFR-4, patient: SNU21}   # keep only the 95,210 annotated cells
+    S34:   {dir: S34/outs_10x,   sample: S34,    patient: SNU25}   # Zenodo 18029149 (Bucket 2)
+    SNU33: {dir: SNU33/outs_10x, sample: s1-3,   patient: SNU33}   # Zenodo 18029149 (Bucket 2)
   keep_only_annotated: true      # 'annotated' = cell present in the authors' table (a blank cell type is kept, see fill_missing_label)
   fill_missing_label: unlabeled  # cells in the authors' table with an empty cell type keep their place in the graph
   myeloid_major: [myeloid, microglia]
@@ -30,4 +32,16 @@ graph:
   long_edge_um: 50                           # for "fraction of edges longer than"
   reference_settings: [radius_50, knn_10, delaunay_50]   # drawn on the slide
   draw_window_um: 800                        # side of the square window used for drawing graphs
+  seed: 0
+
+niches:
+  label_level: major                       # neighbor composition uses the authors' 'major' type (11 classes)
+  default_setting: delaunay_50             # default graph (decision 2026-11-01)
+  comparison_settings: [radius_50, knn_10] # SIMVI-matched comparison, third graph
+  presence_thresholds: [0.1, 0.2, 0.3]     # neighbor type counts as present above this fraction
+  leiden_resolutions: [0.3, 0.5, 0.8, 1.0]
+  composition_knn: 15                      # kNN graph on composition vectors for Leiden
+  silhouette_sample: 20000
+  min_neighbors: 1                         # myeloid cells with no neighbors have no composition and are dropped
+  pooled: true                             # primary niche labels: Leiden on myeloid cells pooled across all sections
   seed: 0
