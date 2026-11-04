@@ -45,3 +45,19 @@ niches:
   min_neighbors: 1                         # myeloid cells with no neighbors have no composition and are dropped
   pooled: true                             # primary niche labels: Leiden on myeloid cells pooled across all sections
   seed: 0
+
+step4:
+  consensus_graphs: [delaunay_50, knn_10, radius_50]   # composition averaged across these for consensus niches
+  fixed_k: [3, 4, 5]
+  unlabeled_modes: [count, exclude]    # count: unannotated neighbors form an 'unlabeled' type; exclude: dropped and fractions renormalized
+  kmeans_n_init: 20
+  af_dir: data/source_data/source_data_files   # authors' anatomical-feature bins (Assigned_AF), same frame as x1/y1 of the labels table
+  af_files: {SNU21: SNU21_AF.csv, SNU33: SNU33_AF.csv, SNU18: "SNU18+SNU25_AF.csv", SNU25: "SNU18+SNU25_AF.csv"}
+  holdout: {grid: 5, fraction: 0.2, repeats: 5, seed: 0}
+  baseline_section: SNU21
+  n_pcs: 30
+  knn_regression_k: 15
+  hit_k: 10
+
+reporting:   # choices that only affect which results are shown; not part of any config hash
+  default_unlabeled_mode: exclude   # decision 2026-11-04, see STEP4_REPORT.md (count vs exclude ARI 0.97-0.98 at k=3-5)

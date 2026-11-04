@@ -127,6 +127,23 @@ BANKSY: lambda 0.8, 15 neighbors, scaled-Gaussian weights, PCA 20, Leiden resolu
 
 Median ARI: BANKSY 0.13, CellCharter 0.23. The three definitions agree only weakly (ARI mostly 0.05 to 0.33).
 
+## Result: neighborhood composition is a continuum, not a set of discrete niches
+Across 14 graph settings and four resolutions, the best silhouette of any composition clustering of 163,931 myeloid and microglia cells is only 0.21 (the default Delaunay-50 graph: 0.08 for 5 niches; all 56 setting-resolution runs lie between 0.02 and 0.21), which indicates overlapping rather than separated clusters. The discrete labels are also not reproducible: against the Delaunay-50 niches, every other graph setting gives ARI of at most 0.31 (delaunay_none; radius-50 gives 0.14), and niches fit on one patient and assigned to another by nearest centroid agree with that patient's own clustering at ARI 0.05 to 0.28. The count of cells with several neighbor types is a function of the presence threshold rather than of the tissue:
+
+| graph | threshold | 1 type | 2 types | 3 types | 4+ types | 3+ types |
+|---|---|---|---|---|---|---|
+| delaunay_50 | 0.1 | 6,602 | 37,008 | 63,188 | 56,671 | 73.1% |
+| delaunay_50 | 0.2 | 43,666 | 72,805 | 32,642 | 13,470 | 28.1% |
+| delaunay_50 | 0.3 | 97,586 | 52,790 | 2,253 | 0 | 1.4% |
+| radius_50 | 0.1 | 5,006 | 36,394 | 62,822 | 59,223 | 74.4% |
+| radius_50 | 0.2 | 45,848 | 90,767 | 24,058 | 1,465 | 15.6% |
+| radius_50 | 0.3 | 107,377 | 36,159 | 391 | 0 | 0.2% |
+| knn_10 | 0.1 | 1,712 | 14,238 | 41,197 | 106,774 | 90.3% |
+| knn_10 | 0.2 | 18,677 | 77,052 | 58,141 | 9,763 | 41.4% |
+| knn_10 | 0.3 | 82,275 | 72,782 | 4,380 | 0 | 2.7% |
+
+At the default graph, 73% of cells have three or more neighbor types above a 0.1 fraction, 28% at 0.2 and 1.4% at 0.3. We therefore treat a cell's neighborhood composition as a continuous vector and evaluate predictions with continuous metrics (cosine and R-squared against the true composition, neighbor hit rate); discrete niche labels are reported only as a secondary, coarse, consensus-based outcome.
+
 ## Takeaways for the project
 1. Composition niches are interpretable and spatially coherent, but they are one of several weakly agreeing definitions; any claim about "the niche" needs the graph and definition stated, and the OT mapping accuracy should be reported for more than one definition.
 2. Niche labels are not portable across patients (ARI 0.05 to 0.28), which matters for leave-one-patient-out evaluation: niche accuracy against a pooled label space will be limited by label instability, not only by the mapping.
