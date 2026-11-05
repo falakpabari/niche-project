@@ -6,9 +6,10 @@ Usage: 23b_run_lynx.py --epochs 100 --subgraphs 16 [--max-cells 8000] [--out lyn
 import os, sys, time, argparse, json, traceback, warnings, numpy as np, pandas as pd, scipy.sparse as sp, scanpy as sc, torch, torch.nn as nn
 warnings.filterwarnings("ignore")
 ap = argparse.ArgumentParser(); ap.add_argument("--epochs", type=int, default=100); ap.add_argument("--subgraphs", type=int, default=16); ap.add_argument("--max-cells", type=int, default=0); ap.add_argument("--out", default="lynx_snu21")
-ap.add_argument("--latent", type=int, default=6); ap.add_argument("--hidden", type=int, default=32); ap.add_argument("--threads", type=int, default=8); ap.add_argument("--seed", type=int, default=42); a = ap.parse_args()
+ap.add_argument("--latent", type=int, default=6); ap.add_argument("--hidden", type=int, default=32); ap.add_argument("--threads", type=int, default=8); ap.add_argument("--seed", type=int, default=42); ap.add_argument("--query", default="null", choices=["null", "he"]); ap.add_argument("--interaction", action="store_true"); ap.add_argument("--legacy-null-graph", action="store_true"); a = ap.parse_args()
 torch.set_num_threads(a.threads); torch.manual_seed(a.seed); np.random.seed(a.seed)
 import lynx
+print("lynx from", lynx.__file__, flush=True)
 D = "/mnt/disks/gse311112/niche_transfer/data/lynx"; log = {"started": time.strftime("%F %T"), "args": vars(a)}
 X = sp.load_npz(f"{D}/counts.npz").astype(np.float32); obs = pd.read_csv(f"{D}/obs.csv", index_col=0); genes = open(f"{D}/genes.txt").read().split("\n")
 if a.max_cells and a.max_cells < X.shape[0]:
@@ -21,11 +22,20 @@ try:
     log["single_modality_native"] = "ran"
 except Exception as e:
     log["single_modality_native"] = f"failed: {type(e).__name__}: {str(e)[:300]}"; print("native single-modality call failed:", log["single_modality_native"], flush=True)
-# ---- 2) null query modality
-q = sc.AnnData(X=np.ones((n, 1), np.float32), obs=pd.DataFrame(index=adata.obs_names)); q.obsm["spatial"] = adata.obsm["spatial"].copy()
-t0 = time.time(); graph_data = lynx.dataset.HeteroDataset(adatas_ref=adata, adatas_query=q, n_subgraphs=a.subgraphs, k=8, r=50, r_bigraph=5.0, is_weighted=True, cluster_key="major", alpha=0.5, query="NULL", query_proj_key="spatial", ref="Xenium", ref_proj_key="spatial", is_query_grid=False)
-log["dataset_seconds"] = time.time() - t0; print(f"dataset built in {log['dataset_seconds']:.0f}s; clusters {graph_data.num_clusters}", flush=True)
-dev = torch.device("cpu"); tc = lynx.config.set_train_configs(n_epochs=a.epochs, lr=1e-3, patience=20, device=dev); mc = lynx.config.set_model_configs(graph_data=graph_data, c_hidden=a.hidden, c_latent=a.latent, act=nn.SiLU(), infer_cell_interaction=False)
+# ---- 2) query modality: 'he' = 32 x 32 H&E patch per cell (paper recipe), 'null' = constant placeholder (ablation)
+if a.query == "he":
+    pat = np.load(f"{D}/he_patches_P32.npy", mmap_mode="r"); idx = np.where(np.isin(pd.read_csv(f"{D}/obs.csv", index_col=0).index.values, obs.index.values))[0]
+    q = sc.AnnData(X=np.asarray(pat[idx], dtype=np.float32), obs=pd.DataFrame(index=adata.obs_names)); qname, patch_size = "HE", 32
+else:
+    q = sc.AnnData(X=np.ones((n, 1), np.float32), obs=pd.DataFrame(index=adata.obs_names)); qname, patch_size = "NULL", None
+q.obsm["spatial"] = adata.obsm["spatial"].copy()
+ds_kwargs = dict(n_subgraphs=a.subgraphs, k=8, r=50, is_weighted=True, cluster_key="major", alpha=0.5, query=qname, query_proj_key="spatial", ref="Xenium", ref_proj_key="spatial")
+if a.query == "null" and a.legacy_null_graph: ds_kwargs.update(r_bigraph=5.0, is_query_grid=False)       # first (earlier) null run only; tutorial defaults otherwise
+t0 = time.time(); graph_data = lynx.dataset.HeteroDataset(adatas_ref=adata, adatas_query=q, **ds_kwargs)
+log["dataset_seconds"] = time.time() - t0; log["query"] = a.query; log["lynx_path"] = lynx.__file__; print(f"dataset built in {log['dataset_seconds']:.0f}s; clusters {graph_data.num_clusters}", flush=True)
+dev = torch.device("cpu"); tc = lynx.config.set_train_configs(n_epochs=a.epochs, lr=1e-3, patience=20, device=dev); mc_kw = dict(graph_data=graph_data, c_hidden=a.hidden, c_latent=a.latent, act=nn.SiLU(), infer_cell_interaction=bool(a.interaction))
+if patch_size: mc_kw["patch_size"] = patch_size
+mc = lynx.config.set_model_configs(**mc_kw)
 import pyro; pyro.clear_param_store(); model = lynx.model.HeteroAttnVGAE(mc, device=dev)
 t0 = time.time(); model.fit(graph_data, tc, DEBUG=False); log["fit_seconds"] = time.time() - t0; print(f"fit {log['fit_seconds']:.0f}s", flush=True)
 t0 = time.time(); res = model.evaluate(adata, q, graph_data=graph_data, device=dev); log["evaluate_seconds"] = time.time() - t0; print(f"evaluate {log['evaluate_seconds']:.0f}s; X_z {adata.obsm['X_z'].shape}", flush=True)
