@@ -3,7 +3,7 @@ Usage: 10b_run_simvi.py --epochs 50 --mae-epochs 15 [--time-test]"""
 import sys, os, time, argparse, numpy as np, pandas as pd, scipy.sparse as sp, anndata as ad, torch
 from pytorch_lightning.utilities.seed import seed_everything
 from simvi.model import SimVI
-ap = argparse.ArgumentParser(); ap.add_argument("--epochs", type=int, default=50); ap.add_argument("--mae-epochs", type=int, default=15); ap.add_argument("--time-test", action="store_true"); ap.add_argument("--max-cells", type=int, default=0); a = ap.parse_args()
+ap = argparse.ArgumentParser(); ap.add_argument("--epochs", type=int, default=50); ap.add_argument("--mae-epochs", type=int, default=15); ap.add_argument("--time-test", action="store_true"); ap.add_argument("--max-cells", type=int, default=0); ap.add_argument("--out", default="simvi_latents.npz"); a = ap.parse_args()
 D = "/mnt/disks/gse311112/niche_transfer/data/simvi"; torch.set_num_threads(int(os.environ.get("NT_THREADS", "16")))
 X = sp.load_npz(f"{D}/counts.npz").astype(np.float32); obs = pd.read_csv(f"{D}/obs.csv", index_col=0); genes = open(f"{D}/genes.txt").read().split("\n")
 if a.max_cells and a.max_cells < X.shape[0]:
@@ -28,4 +28,4 @@ out["z_halfA"] = lat(torch.tensor(A, dtype=edge_index.dtype), "intrinsic"); out[
 if not a.max_cells:
     e = np.load(f"{D}/delaunay50_edges.npz"); m = e["row"] != e["col"]; dl = np.stack([e["row"][m], e["col"][m]]) if center == 0 else np.stack([e["col"][m], e["row"][m]])
     out["s_delaunay"] = lat(torch.tensor(dl, dtype=edge_index.dtype), "interaction"); out["z_delaunay"] = lat(torch.tensor(dl, dtype=edge_index.dtype), "intrinsic")
-out["cells"] = np.array(adata.obs_names); np.savez(f"{D}/simvi_latents.npz", **out); print("SIMVI done", flush=True)
+out["cells"] = np.array(adata.obs_names); np.savez(f"{D}/{a.out}", **out); print("SIMVI done", flush=True)

@@ -1,0 +1,24 @@
+{
+ "started": "2026-11-05 16:01:20",
+ "args": {
+  "epochs": 500,
+  "subgraphs": 16,
+  "max_cells": 0,
+  "out": "lynx_snu21",
+  "latent": 6,
+  "hidden": 32,
+  "threads": 8,
+  "seed": 42
+ },
+ "single_modality_native": "failed: TypeError: 'NoneType' object is not iterable",
+ "dataset_seconds": 46.358065605163574,
+ "fit_seconds": 1258.9084928035736,
+ "evaluate_seconds": 94.14037752151489,
+ "orientation": "flipped so that t = 0 at the neoplastic-enriched end",
+ "jenks_cutoffs": [
+  0.0,
+  0.3094096911175659,
+  0.710584041895272,
+  1.0
+ ]
+}
