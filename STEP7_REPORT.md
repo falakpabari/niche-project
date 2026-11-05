@@ -53,7 +53,7 @@ Transport-plan entropy flagged 1% of SNU33 scRNA cells (STEP5B). The encoder-spa
 
 **SNU33 Xenium vs the other Xenium patients:** composition is ordinary. TV between SNU33 and the mean of the other three is 0.23 (SNU21 0.36, SNU18 0.26, SNU25 0.14); SNU33 is closest to SNU18 and SNU25 (TV 0.17 and 0.18) and farthest from SNU21 (0.42). The transcript depth is not ordinary: **median counts per cell 145 (SNU33) against 231 to 343 in the other patients, genes detected per cell 62 against 78 to 93, within the same subtype** (mac_5_1_2: 144 vs 231 to 343; mg_1_1: 171 vs 288 to 336). Each patient is separable from the other three by a classifier (AUC 0.96 to 0.996 within subtype), so patient identity is encoded everywhere; SNU33 is not unique in that.
 
-**Does the 48% Xenium flag rate mean SNU33 is biologically out of distribution? No, not on this evidence.** The flag is relative to a calibration set of three other patients, and any new patient moves in encoder space (SNU25 28%, SNU18 21%), SNU33 most. The one measured, specific difference is roughly half the transcript depth per cell, which is a technical property of the section (sensitivity, segmentation, tissue quality) and would shift a log-normalized expression encoder without any biological change. The composition is not unusual. What cannot be excluded: reduced depth could track a biological state (for example lower-activity cells), and there is no test that equalizes depth. The decisive control is to downsample the other patients to SNU33's depth and see whether the flag rate and the coverage gap follow depth; not run. Until then SNU33 should be called "shifted in a way consistent with a technical depth difference, not shown to be biological".
+**Does the 48% Xenium flag rate mean SNU33 is biologically out of distribution? Not established, and the depth explanation I first gave is not supported.** SNU33 has about half the transcript depth of the others (145 against 231 to 343 counts per cell), but the depth control in section 7 shows the flag rate does not follow depth: thinning the other patients' test cells to SNU33's depth leaves their flag rates unchanged, and giving the encoder depth-matched references lowers SNU33's flag rate only from 0.46 to 0.31 to 0.40 while it stays above every other patient. What remains is a patient-level shift in encoder space that is not depth and not subtype composition; it could be sample-specific technical variation (gene-specific detection, segmentation, tissue quality) or biology, and these data cannot separate them.
 
 ## 5. Within-patient held-out sections (SNU25: train on one section, test on the others; composition, fraction of each test section's ceiling)
 | train to test | MLP | kNN (Harmony) | OT | cell type only |
@@ -79,3 +79,68 @@ H&E registered to the Xenium frame (affine fit to the authors' bbox centers; 4.7
 | zone kNN accuracy block / random (majority baseline) | 0.721 / 0.788 (0.467 / 0.524) | 0.726 / 0.769 (0.241 / 0.417) |
 
 Reading: H&E does not change the anatomical association (η² 0.426 vs 0.432 all cells; slightly higher for myeloid, 0.336 vs 0.315) or the fraction of the ceiling that kNN recovers (65% block in both); the ceiling is slightly higher with H&E (0.967 vs 0.949) and the run costs 8.5 times more compute. The correlation of pseudotime with distance to a tumor-dominated niche is near zero in both runs (and flips sign at the label level, -0.21 vs -0.07, n = 14 labels), so LYNX pseudotime here is not a tumor-proximity axis. The zone majority baselines differ because the zone sizes differ. One seed per run, no confidence intervals: differences of this size are not distinguishable from run-to-run variation. The earlier legacy-graph null run (η² 0.24) used a different graph and must not be compared with either row. LYNX flags: needs a second modality in the data class (null query as workaround), cell-type cluster labels for the edge filter, and raw counts (NB likelihood). The plain radius-graph variants (`lynx_he_off`, `lynx_null_off`, via `Lynx_plain`) were not run (about 2 h each; chain stopped); exact filter lines are `Lynx_src/models/dataset.py` lines 93 to 104 (`keep = clusters[src] != clusters[dst]` at line 97), see `LYNX_NOTES.md`.
+
+
+## 7. Controls run before the numbers are final (5 repeats unless stated; VM `falak-pabari-cll-cpu`; runner `run_controls.sh`)
+Wall-clock: scRNA agreement (18 and 26) 15 to 20 min each, depth runs 3 to 12 min each, disjoint-gene encoder about 10 min, LYNX null seeds 995 s and 1,059 s (fit).
+
+### 7a. scRNA agreement of the MLP, with and without MMD (all four patients)
+Scope note: true SIMVI shifts exist only for SNU21. For SNU21 the encoder (trained on SNU21 Xenium, random 21% holdout) is compared with the true shift of held-out Xenium cells. For SNU18, SNU25, SNU33 the shift comparison is a PROXY (predicted scRNA shift vs predicted shift of the same patient's Xenium cells from the SNU21-trained encoder; it measures consistency, not accuracy). Neighborhood composition has truth for all four patients; the leave-one-patient-out encoder of section 3 is used. Wasserstein distance W1 and mean difference are averaged over latent dimensions and divided by the reference s.d. ("normalized"); "within subtype" averages over subtypes present on both platforms (weights = scRNA cells; 53% to 80% of scRNA cells are in shared subtypes). Columns in `results/step10_scrna_shift_*.csv` with names like `w1norm_sub_mean` are the normalized W1 (a renaming slip; `w1_subnorm_sub_mean` is the within-subtype value).
+
+SIMVI shift, 347 genes (normalized W1 / normalized |mean difference|):
+| patient | reference | no domain term | MMD |
+|---|---|---|---|
+| SNU21 | true Xenium shift | 0.92 / 0.90 | **0.15 / 0.04** |
+| SNU21, within subtype | true Xenium shift | 0.65 / 0.60 | 0.65 / 0.60 |
+| SNU21 | model error on Xenium (predicted vs true) | 0.14 / 0.03 | 0.15 / 0.02 |
+| SNU18 (proxy) | predicted Xenium shift | 0.99 / 0.97 | 0.52 / 0.51 |
+| SNU25 (proxy) | predicted Xenium shift | 0.96 / 0.92 | 0.73 / 0.68 |
+| SNU33 (proxy) | predicted Xenium shift | 0.67 / 0.61 | 0.51 / 0.48 |
+Without a domain term the predicted scRNA shifts sit about 0.9 s.d. away from the true Xenium shifts on SNU21; MMD removes the offset (0.04 s.d.), at no cost on Xenium (model error 0.14 vs 0.15). The within-subtype distance does not improve (0.65 s.d. both): MMD aligns the marginal distribution, but the subtype mix differs strongly between platforms (subtype TV 0.84 for SNU21), so marginal alignment may hide, not fix, within-subtype disagreement. With the 63 genes only the picture is the same (SNU21 true shift: 0.93 / 0.89 without, 0.19 / 0.04 with MMD).
+
+Composition (leave-one-patient-out encoder; normalized W1 / normalized |mean difference|, no domain term, MMD): SNU18 0.62 / 0.32, 0.88 / 0.64; SNU21 0.56 / 0.30, 0.64 / 0.45; SNU25 0.64 / 0.52, 0.58 / 0.44; SNU33 0.58 / 0.29, 0.58 / 0.30. MMD does not consistently improve composition agreement (it is worse for SNU18).
+
+Outlier flags and conformal widths (hidden space, 90% nominal; flagged fraction of scRNA cells; mean scaled-interval width on scRNA divided by on Xenium):
+| patient | flagged scRNA, no domain term | flagged scRNA, MMD | width ratio scRNA/Xenium (none, MMD) | flagged Xenium (none, MMD) |
+|---|---|---|---|---|
+| SNU18 | 0.29 | 0.25 | 1.02, 0.99 | 0.21, 0.28 |
+| SNU21 | 0.19 | 0.17 | 1.03, 1.02 | 0.08, 0.07 |
+| SNU25 | 0.04 | 0.19 | 0.96, 0.99 | 0.28, 0.29 |
+| SNU33 | 0.81 | 0.28 | 1.05, 0.97 | 0.48, 0.44 |
+The plain split-conformal radius is a single number per model (0.55 to 0.56 in units of composition distance), so it is by construction identical for scRNA and Xenium. The score-scaled interval is also within 5% of the Xenium width on scRNA for every patient, including SNU33 where 81% of scRNA cells are flagged: the interval does not widen where the outlier score says the encoder is off-distribution. The flag, not the interval, carries the uncertainty information here, and the scaling term is too weak to use it. Figure: `figures/coverage_per_patient.pdf`.
+
+### 7b. Depth control (`18_conformal_outlier.py --thin`, `--thin-test-only`; binomial thinning of Xenium transcript counts before log-normalization; held-out Xenium flag rate, 3 repeats, no domain term)
+The scRNA is shallower than the Xenium on the shared genes: median detected panel genes per cell 29 (SNU21), 56 (SNU18), 50 (SNU25), 36 (SNU33) in scRNA against 91, 85, 88, 62 in Xenium. "scRNA-like depth" is therefore defined as thinning each patient's Xenium to its own scRNA's median detected-gene count (median counts 47 to 122).
+| setting | SNU18 | SNU21 | SNU25 | SNU33 |
+|---|---|---|---|---|
+| native | 0.22 | 0.07 | 0.29 | 0.46 |
+| SNU18/21/25 (train, calibration, test) thinned to SNU33's median depth | 0.20 | 0.07 | 0.27 | 0.40 |
+| everything thinned to at most 100 counts | 0.19 | 0.06 | 0.26 | 0.36 |
+| everything thinned to at most 60 counts | 0.20 | 0.09 | 0.23 | 0.33 |
+| each patient thinned to its scRNA detection level | 0.25 | 0.06 | 0.27 | 0.31 |
+| test cells only thinned to 145 (references native) | 0.22 | 0.08 | 0.26 | 0.46 |
+| test cells only thinned to 60 | 0.21 | 0.09 | 0.22 | 0.47 |
+Coverage (plain radius) is flat across the matched settings (SNU33 0.80 throughout; others within 0.02) and falls by 0.01 to 0.05 when only the test cells are thinned. **The flag rate does not track depth**: a 5-fold depth reduction of SNU18/21/25 test cells changes their flag rate by at most 0.03 to 0.04; depth-matching lowers SNU33 from 0.46 to 0.31 to 0.40, but it stays above the other three (0.06 to 0.27), and its coverage gap (0.80) does not close. Depth explains at most a minor part of SNU33's flags. Caveat: binomial thinning removes transcripts uniformly; SNU33's lower depth may be gene-specific (sensitivity per probe), which this control does not reproduce. scRNA flags: SNU33 0.77 native to 0.65 when references are depth-matched. Figure: `figures/depth_control_flags.pdf`.
+
+### 7c. Circularity control: encoder on the genes SIMVI never saw (284 genes = 347 shared minus SIMVI's 63; the earlier "285" was off by one)
+| input genes | SIMVI shift R² block / random (fraction of 0.80 / 0.82 ceiling) | composition R² |
+|---|---|---|
+| all 347 | 0.67 / 0.72 (83% / 88%) | 0.34 / 0.39 |
+| the 63 SIMVI genes | 0.67 / 0.72 (84% / 88%) | 0.17 / 0.24 |
+| **the 284 other genes** | **0.44 / 0.54 (55% / 66%)** | 0.33 / 0.38 |
+| 284 genes, kNN regression | 0.35 / 0.49 | 0.29 / 0.35 |
+| 284 genes, MLP + MMD | 0.43 / 0.54 | 0.33 / 0.37 |
+The shift is recovered from genes SIMVI never saw (55% / 66% of the ceiling, above OT with all genes in the block regime, 44%), so recovery is not only an artifact of sharing input genes with SIMVI; but the 63-gene input is clearly the better predictor (83% / 88%), so part of the earlier recovery is the shared-gene advantage. Composition from the 284 neighbor-marker-rich genes is as good as from all 347 (spillover again).
+
+### 7d. LYNX: H&E vs null-query ablation with seeds (null: seeds 42, 43, 44; H&E: seed 42 only, 3.4 h per fit, so no H&E error bars)
+| metric | H&E (seed 42) | null mean ± s.d. (range) |
+|---|---|---|
+| η², pseudotime vs anatomical label, all cells | 0.426 | 0.383 ± 0.141 (0.224 to 0.493) |
+| η², myeloid cells | 0.336 | 0.288 ± 0.110 (0.167 to 0.383) |
+| Spearman with distance to tumor niche, all / myeloid | 0.027 / 0.086 | 0.043 ± 0.030 / 0.162 ± 0.050 |
+| zone vs anatomical label, Cramér's V | 0.535 | 0.496 ± 0.062 |
+| zone vs consensus niche, Cramér's V | 0.405 | 0.411 ± 0.016 |
+| pseudotime ceiling (Spearman-Brown) | 0.967 | 0.959 ± 0.010 |
+| kNN R² as fraction of the R² ceiling, block / random | 65% / 78% | 64% ± 8% / 75% ± 6% |
+| fit time | 12,132 s | 1,419 / 995 / 1,059 s |
+Every H&E value lies within the range of the three null seeds. The seed-to-seed spread of the null run alone is large (η² from 0.22 to 0.49), larger than any H&E-minus-null difference, so the data give no evidence that H&E changes the pseudotime or zones; they also cannot exclude a small effect (n = 3 null seeds, 1 H&E seed). The first (legacy-graph) null run is not part of these seeds.

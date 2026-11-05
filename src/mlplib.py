@@ -7,9 +7,51 @@ def setup(cfg):
     tab = pd.read_parquet(P(cfg, "intermediate", "niches", f"consensus_niches_{HS}.parquet")); Z = np.load(P(cfg, "intermediate", "niches", f"composition_{HS}.npz"), allow_pickle=True)
     return dict(S4=S4, HD=HD, HS=HS, MODE=MODE, tab=tab, Z=Z, types=list(Z["types"]))
 
-def load_xenium(cfg, ctx, section):
+def median_depth(cfg, ctx, section):
+    """Median total transcript count per cell of a section's cells in the table."""
+    sel = np.where(ctx["tab"].section.values == section)[0]; sub = ctx["tab"].iloc[sel]
+    ad = sc.read_h5ad(P(cfg, "intermediate", "h5ad", f"{section}_{ctx['HD']}.h5ad")); ad = ad[sub.cell.values]; return float(np.median(np.asarray(ad.layers["counts"].sum(1)).ravel()))
+
+def thin_counts(C, p, seed):
+    """Binomial thinning of a sparse count matrix: every transcript is kept with probability p."""
+    C = sp.csr_matrix(C).copy(); rng = np.random.default_rng(seed); C.data = rng.binomial(np.rint(C.data).astype(np.int64), p).astype(C.dtype); C.eliminate_zeros(); return C
+
+def thin_prob_for_detection(C, target, seed=0):
+    """Keep probability p so that the median number of detected genes per cell after binomial thinning is about `target` (bisection on a 3,000-cell subsample)."""
+    rng = np.random.default_rng(seed); C = sp.csr_matrix(C); sub = C[rng.choice(C.shape[0], min(3000, C.shape[0]), replace=False)]; lo, hi = 0.01, 1.0
+    for _ in range(10):
+        mid = (lo + hi) / 2; med = np.median(np.asarray((thin_counts(sub, mid, seed) > 0).sum(1)).ravel())
+        if med > target: hi = mid
+        else: lo = mid
+    return (lo + hi) / 2
+
+norm_sub = lambda t: str(t).strip().lower().replace("granulocytes", "granulocyte")
+def agree(pred, ref, sub_p=None, sub_r=None):
+    """Distribution agreement of predicted values `pred` (cells x dims) with reference values `ref`: per-dimension 1-D Wasserstein distance and mean difference (pred - ref),
+    also normalized by the reference standard deviation; if subtype labels are given, the same averaged over subtypes present in both (weights = pred cell counts)."""
+    from scipy.stats import wasserstein_distance as wd
+    sd = ref.std(0) + 1e-9; w = np.array([wd(pred[:, j], ref[:, j]) for j in range(pred.shape[1])]); md = pred.mean(0) - ref.mean(0)
+    out = dict(w1_mean=float(w.mean()), w1norm_sub_mean=float((w / sd).mean()), absmd_mean=float(np.abs(md).mean()), absmdnorm_sub_mean=float((np.abs(md) / sd).mean()), w1_dims=";".join(f"{x:.4f}" for x in w), md_dims=";".join(f"{x:.4f}" for x in md))
+    if sub_p is not None:
+        ts = [t for t in set(sub_p) & set(sub_r) if (sub_r == t).sum() >= 20 and (sub_p == t).sum() >= 10]
+        if ts:
+            wts = np.array([(sub_p == t).sum() for t in ts], float); wts /= wts.sum()
+            ws = np.array([[wd(pred[sub_p == t][:, j], ref[sub_r == t][:, j]) for j in range(pred.shape[1])] for t in ts]); ms = np.array([pred[sub_p == t].mean(0) - ref[sub_r == t].mean(0) for t in ts])
+            out.update(w1_subnorm_sub_mean=float((wts[:, None] * ws / sd).sum(0).mean()), absmd_subnorm_sub_mean=float((wts[:, None] * np.abs(ms) / sd).sum(0).mean()), sub_share=float(np.mean([(sub_p == t).mean() for t in ts]) * len(ts)))
+    return out
+
+def load_xenium(cfg, ctx, section, thin_to=None, seed=0, thin_detect=None):
+    """thin_to: if set, counts are binomially thinned so that the section's median depth becomes thin_to (only if it is higher than that).
+    thin_detect: if set, thinned so that the median number of detected genes per cell becomes about this value."""
     sel = np.where(ctx["tab"].section.values == section)[0]; sub = ctx["tab"].iloc[sel].reset_index(drop=True)
-    ad = sc.read_h5ad(P(cfg, "intermediate", "h5ad", f"{section}_{ctx['HD']}.h5ad")); ad = ad[sub.cell.values].copy(); ad.X = ad.layers["counts"].copy(); sc.pp.normalize_total(ad, target_sum=1e4); sc.pp.log1p(ad)
+    ad = sc.read_h5ad(P(cfg, "intermediate", "h5ad", f"{section}_{ctx['HD']}.h5ad")); ad = ad[sub.cell.values].copy(); ad.X = ad.layers["counts"].copy()
+    if thin_detect is not None:
+        pk = min(1.0, thin_prob_for_detection(ad.X, thin_detect, seed)); ad.X = thin_counts(ad.X, pk, seed) if pk < 1 else ad.X
+        print(f"  {section}: thinned to ~{thin_detect:.0f} detected genes/cell (keep prob {pk:.3f}): median depth {float(np.median(np.asarray(ad.X.sum(1)).ravel())):.0f}, detected {float(np.median(np.asarray((ad.X > 0).sum(1)).ravel())):.0f}", flush=True)
+    elif thin_to is not None:
+        med = float(np.median(np.asarray(ad.X.sum(1)).ravel())); pk = min(1.0, thin_to / med); ad.X = thin_counts(ad.X, pk, seed) if pk < 1 else ad.X
+        print(f"  {section}: median depth {med:.0f} -> {float(np.median(np.asarray(ad.X.sum(1)).ravel())):.0f} (keep prob {pk:.3f})", flush=True)
+    sc.pp.normalize_total(ad, target_sum=1e4); sc.pp.log1p(ad)
     X = np.asarray(ad.X.todense() if hasattr(ad.X, "todense") else ad.X, dtype=np.float32)
     comp = ctx["Z"][f"{ctx['MODE']}__delaunay_50"][sel].astype(np.float32); niche4 = sub[f"niche_{ctx['MODE']}_k4"].values
     return dict(sub=sub, X=X, genes=list(ad.var_names), xy=sub[["x", "y"]].to_numpy(), comp=comp, niche4=niche4, patient=sub.patient.iloc[0], section=section)

@@ -8,11 +8,11 @@ sys.path.insert(0, os.path.dirname(__file__))
 from common import *
 from mlplib import *
 ap = argparse.ArgumentParser(); ap.add_argument("--simvi", required=True); ap.add_argument("--tag", required=True); ap.add_argument("--repeats", type=int, nargs="*", default=[0, 1, 2, 3, 4]); ap.add_argument("--variants", nargs="*", default=["knn", "none", "mmd", "dann"])
-ap.add_argument("--regimes", nargs="*", default=["block", "random"]); ap.add_argument("--lam-mmd", type=float, default=1.0); ap.add_argument("--lam-dann", type=float, default=0.3); ap.add_argument("--epochs", type=int, default=40); ap.add_argument("--threads", type=int, default=4); ap.add_argument("--genes", default="all", choices=["all", "myeloid63"]); a = ap.parse_args()
+ap.add_argument("--regimes", nargs="*", default=["block", "random"]); ap.add_argument("--lam-mmd", type=float, default=1.0); ap.add_argument("--lam-dann", type=float, default=0.3); ap.add_argument("--epochs", type=int, default=40); ap.add_argument("--threads", type=int, default=4); ap.add_argument("--genes", default="all", choices=["all", "myeloid63", "excluded"]); a = ap.parse_args()
 cfg = load_config(); ctx = setup(cfg); H = ctx["S4"]["holdout"]; SEC = ctx["S4"]["baseline_section"]
 d = load_xenium(cfg, ctx, SEC); n = len(d["sub"]); S = pd.read_parquet(a.simvi).reindex(d["sub"].cell.values).to_numpy(np.float32); Xs_raw, meta, shared = load_scrna(cfg, ["SNU21", "SNU21accutase"], d["genes"]); gi = [d["genes"].index(g) for g in shared]
-if a.genes == "myeloid63":
-    keepg = set(open(os.path.join(cfg["paths"]["root"], "data", "simvi", "genes.txt")).read().split("\n")); cols = [j for j, g in enumerate(shared) if g in keepg]; gi = [gi[j] for j in cols]; Xs_raw = Xs_raw[:, cols]
+if a.genes in ("myeloid63", "excluded"):    # excluded = shared genes SIMVI never saw (circularity control)
+    keepg = set(open(os.path.join(cfg["paths"]["root"], "data", "simvi", "genes.txt")).read().split("\n")); cols = [j for j, g in enumerate(shared) if (g in keepg) == (a.genes == "myeloid63")]; gi = [gi[j] for j in cols]; Xs_raw = Xs_raw[:, cols]
 X = d["X"][:, gi]; print(f"{SEC}: {n} cells, scRNA {len(Xs_raw)} cells, {len(gi)} shared genes, target dims s={S.shape[1]} comp={d['comp'].shape[1]}", flush=True)
 res_path = P(cfg, "results", f"step7_mlp_{a.tag}_{a.genes}.csv"); rows = []; done = set()
 if os.path.exists(res_path): done = set(map(tuple, pd.read_csv(res_path)[["regime", "repeat", "variant"]].drop_duplicates().values))

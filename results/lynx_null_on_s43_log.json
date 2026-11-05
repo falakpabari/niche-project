@@ -1,0 +1,29 @@
+{
+ "started": "2026-11-05 21:59:02",
+ "args": {
+  "epochs": 500,
+  "subgraphs": 16,
+  "max_cells": 0,
+  "out": "lynx_null_on_s43",
+  "latent": 6,
+  "hidden": 32,
+  "threads": 8,
+  "seed": 43,
+  "query": "null",
+  "interaction": false,
+  "legacy_null_graph": false
+ },
+ "single_modality_native": "failed: TypeError: 'NoneType' object is not iterable",
+ "dataset_seconds": 40.05675220489502,
+ "query": "null",
+ "lynx_path": "/mnt/disks/gse311112/niche_transfer/Lynx_src/lynx/__init__.py",
+ "fit_seconds": 994.8938462734222,
+ "evaluate_seconds": 64.04750847816467,
+ "orientation": "flipped so that t = 0 at the neoplastic-enriched end",
+ "jenks_cutoffs": [
+  0.0,
+  0.22481092531484936,
+  0.6638444867526229,
+  1.0
+ ]
+}
