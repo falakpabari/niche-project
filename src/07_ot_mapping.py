@@ -16,9 +16,9 @@ from ott.solvers.quadratic import gromov_wasserstein as gw
 from ott.solvers.linear import sinkhorn
 sys.path.insert(0, os.path.dirname(__file__))
 from common import *
-ap = argparse.ArgumentParser(); ap.add_argument("--repeats", type=int, nargs="*"); ap.add_argument("--grid", default="small"); ap.add_argument("--methods", nargs="*"); ap.add_argument("--configs", default=None, help="explicit configs: alpha,eps,structure,tau;alpha,eps,structure,tau;..."); a_ = ap.parse_args()
+ap = argparse.ArgumentParser(); ap.add_argument("--repeats", type=int, nargs="*"); ap.add_argument("--grid", default="small"); ap.add_argument("--methods", nargs="*"); ap.add_argument("--configs", default=None, help="explicit configs: alpha,eps,structure,tau;alpha,eps,structure,tau;..."); ap.add_argument("--holdout", default="block", choices=["block", "random"]); ap.add_argument("--tag", default=""); ap.add_argument("--simvi", default=None, help="parquet of SIMVI latents (index = cell id) used as an additional continuous target"); ap.add_argument("--section", default=None); a_ = ap.parse_args()
 cfg = load_config(); S4 = cfg["step4"]; S5 = cfg["step5"]; HD = chash(cfg, "data"); HG = chash(cfg, "data", "graph"); HS = chash(cfg, "data", "graph", "niches", "step4"); H5 = chash(cfg, "data", "graph", "niches", "step4", "step5")
-GR = S4["consensus_graphs"]; MODE = cfg["reporting"]["default_unlabeled_mode"]; KS = S4["fixed_k"]; H = S4["holdout"]; SEC = S4["baseline_section"]; HK = S4["hit_k"]
+SEC_OVERRIDE = a_.section; GR = S4["consensus_graphs"]; MODE = cfg["reporting"]["default_unlabeled_mode"]; KS = S4["fixed_k"]; H = S4["holdout"]; SEC = a_.section or S4["baseline_section"]; HK = S4["hit_k"]
 reps = a_.repeats if a_.repeats is not None else list(range(H["repeats"])); methods = a_.methods or S5["methods"]
 T1_ = 1.0
 grid = [(float(c.split(",")[0]), float(c.split(",")[1]), c.split(",")[2], float(c.split(",")[3])) for c in a_.configs.split(";")] if a_.configs else [(0.5, 0.01, "euclid", T1_), (0.5, 0.01, "spath", T1_)] if a_.grid == "test" else [(0.05, 0.1, "euclid", T1_), (0.1, 0.1, "euclid", T1_), (0.3, 0.1, "euclid", T1_), (0.05, 0.01, "euclid", T1_)] if a_.grid == "diag" else [(al, ep, st, T1_) for st in S5["structure"] for ep in S5["epsilon_expand"] for al in S5["alpha_expand"]] if a_.grid == "expand" else [(al, ep, st, tu) for st in S5["tau_structure"] for tu in S5["tau_values"] for ep in S5["tau_epsilon"] for al in S5["tau_alpha"]] if a_.grid == "tau" else [(al, ep, st, T1_) for st in S5["structure"] for ep in S5["epsilon"] for al in S5["alpha"]]
@@ -29,6 +29,7 @@ sel = np.where(tab.section.values == SEC)[0]; sub = tab.iloc[sel].reset_index(dr
 full = sc.read_h5ad(P(cfg, "intermediate", "h5ad", f"{SEC}_{HD}.h5ad")); pos = full.obs_names.get_indexer(sub.cell.values)
 ad = full[sub.cell.values].copy(); ad.X = ad.layers["counts"].copy(); sc.pp.normalize_total(ad, target_sum=1e4); sc.pp.log1p(ad); X = np.asarray(ad.X.todense() if hasattr(ad.X, "todense") else ad.X, dtype=np.float32)
 xy = sub[["x", "y"]].to_numpy(); n = len(sub); all_xy = full.obsm["spatial"]
+SIM = pd.read_parquet(a_.simvi).reindex(sub.cell.values).to_numpy(dtype=np.float32) if a_.simvi else None
 comp = {g: Z[f"{MODE}__{g}"][sel] for g in GR}; niche = {k: sub[f"niche_{MODE}_k{k}"].values for k in KS}
 G = H["grid"]; tile = lambda p_: (np.clip(np.floor((p_[:, 0] - xy[:, 0].min()) / np.ptp(xy[:, 0]) * G), 0, G - 1).astype(int) * G + np.clip(np.floor((p_[:, 1] - xy[:, 1].min()) / np.ptp(xy[:, 1]) * G), 0, G - 1).astype(int))
 tile_my = tile(xy); tile_all = tile(all_xy)
@@ -40,6 +41,10 @@ def holdout(rep):                                        # identical to step 4
         held |= tile_my == t; tiles.append(int(t))
         if held.mean() >= H["fraction"]: break
     return held, tiles
+def holdout_any(rep):
+    held, tiles = holdout(rep)
+    if a_.holdout == "block": return held, tiles
+    rng = np.random.default_rng(500 + rep); hr_ = np.zeros(n, bool); hr_[rng.choice(n, int(held.sum()), replace=False)] = True; return hr_, []
 def cosine(Y, Yh): return float(np.mean((Y * Yh).sum(1) / np.maximum(np.linalg.norm(Y, axis=1) * np.linalg.norm(Yh, axis=1), 1e-12)))
 def r2(Y, Yh): return float(1 - ((Y - Yh) ** 2).sum() / ((Y - Y.mean(0)) ** 2).sum())
 def hit_rate(true_xy, pred_xy, rng):
@@ -61,16 +66,16 @@ def solve_fgw(Cx, Cy, Cxy, a, b, alpha, eps, tau=1.0):
     return np.asarray(out.matrix, dtype=np.float32), bool(out.converged)
 
 # ---------------- results store (resumable)
-res_path = P(cfg, "results", f"step5_ot_{H5}.csv"); done = set()
+suffix = ("_" + a_.tag) if a_.tag else ""; res_path = P(cfg, "results", f"step5_ot_{H5}{suffix}.csv"); done = set()
 if os.path.exists(res_path):
     d0 = pd.read_csv(res_path)
     if "tau" not in d0: d0["tau"] = 1.0
     done = set(zip(d0.repeat, d0.method, d0.alpha, d0.epsilon, d0.structure, d0.tau, d0.metric.where(d0.metric == "seconds")))
 def have(rep, m, al, ep, st, tu): return (rep, m, al, ep, st, tu, "seconds") in done
-def write(rows): pd.DataFrame(rows).to_csv(res_path, mode="a", header=not os.path.exists(res_path), index=False)
+def write(rows): pd.DataFrame([{**r, "holdout": a_.holdout} for r in rows]).to_csv(res_path, mode="a", header=not os.path.exists(res_path), index=False)
 
 for rep in reps:
-    held, tiles = holdout(rep); tr = np.where(~held)[0]; te = np.where(held)[0]; rng = np.random.default_rng(100 + rep)
+    held, tiles = holdout_any(rep); tr = np.where(~held)[0]; te = np.where(held)[0]; rng = np.random.default_rng(100 + rep)
     mu, sd = X[tr].mean(0), X[tr].std(0) + 1e-6; Xs = np.clip((X - mu) / sd, -10, 10); pcs = PCA(S4["n_pcs"], random_state=0).fit(Xs[tr]).transform(Xs)
     ho = hm.run_harmony(pcs, pd.DataFrame({"batch": np.where(held, "heldout", "train")}), "batch", max_iter_harmony=10, verbose=False)
     E = np.asarray(ho.Z_corr); E = E.T if E.shape[0] == pcs.shape[1] and E.shape[1] == n else E
@@ -102,6 +107,8 @@ for rep in reps:
         Tn = T / T.sum(1, keepdims=True); rows = []
         def rec(metric, v, graph="all", k=""): rows.append(dict(repeat=rep, **label, graph=graph, k=k, metric=metric, value=v))
         loc = Tn @ xy[lm]; rec("neighbor_hit_rate", hit_rate(xy[te], loc, rng)); rec("neighbor_hit_rate_argmax", hit_rate(xy[te], xy[lm][Tn.argmax(1)], rng))
+        rec("loc_err_median_um", float(np.median(np.linalg.norm(loc - xy[te], axis=1)))); rec("loc_err_median_argmax_um", float(np.median(np.linalg.norm(xy[lm][Tn.argmax(1)] - xy[te], axis=1))))
+        if SIM is not None: rec("r2_simvi_s", r2(SIM[te], Tn @ SIM[lm]))
         for g in GR:
             Y = comp[g][te]; Yh = Tn @ comp_l[g]; rec("r2", r2(Y, Yh), g); rec("cosine", cosine(Y, Yh), g)
         for k in KS:
@@ -112,6 +119,18 @@ for rep in reps:
     if knn_key not in done:
         Tk = np.zeros((len(te), nl), np.float32); np.put_along_axis(Tk, nb, 1.0, axis=1)
         write(evaluate(Tk, dict(method="knn-regression-landmarks", alpha=0, epsilon=0, structure="none", tau=1.0), {}) + [dict(repeat=rep, method="knn-regression-landmarks", alpha=0, epsilon=0, structure="none", tau=1.0, graph="all", k="", metric="seconds", value=0.0)]); done.add(knn_key)
+    ref_key = (rep, "permuted-landmarks", 0, 0, "none", 1.0, "seconds")
+    if ref_key not in done:
+        Tp = np.zeros((len(te), nl), np.float32); Tp[np.arange(len(te)), rng.integers(0, nl, len(te))] = 1.0
+        write(evaluate(Tp, dict(method="permuted-landmarks", alpha=0, epsilon=0, structure="none", tau=1.0), {}) + [dict(repeat=rep, method="permuted-landmarks", alpha=0, epsilon=0, structure="none", tau=1.0, graph="all", k="", metric="seconds", value=0.0)]); done.add(ref_key)
+    full_key = (rep, "knn-regression-full", 0, 0, "none", 1.0, "seconds")
+    if full_key not in done:
+        nbf = NearestNeighbors(n_neighbors=S4["knn_regression_k"]).fit(E[tr]).kneighbors(E[te])[1]; nbf = tr[nbf]; rows_ = []
+        def rec_(metric, v, graph="all", k=""): rows_.append(dict(repeat=rep, method="knn-regression-full", alpha=0, epsilon=0, structure="none", tau=1.0, graph=graph, k=k, metric=metric, value=v))
+        locf = xy[nbf].mean(1); rec_("neighbor_hit_rate", hit_rate(xy[te], locf, rng)); rec_("loc_err_median_um", float(np.median(np.linalg.norm(locf - xy[te], axis=1))))
+        for g in GR: rec_("r2", r2(comp[g][te], comp[g][nbf].mean(1)), g)
+        if SIM is not None: rec_("r2_simvi_s", r2(SIM[te], SIM[nbf].mean(1)))
+        rows_.append(dict(repeat=rep, method="knn-regression-full", alpha=0, epsilon=0, structure="none", tau=1.0, graph="all", k="", metric="seconds", value=0.0)); write(rows_); done.add(full_key)
     # ---------------- sweep
     for (alpha, eps, st, tu) in grid:
         for meth in methods:

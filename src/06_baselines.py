@@ -10,8 +10,10 @@ from scipy.spatial import cKDTree
 import matplotlib; matplotlib.use("Agg"); import matplotlib.pyplot as plt
 sys.path.insert(0, os.path.dirname(__file__))
 from common import *
+import argparse
+ap = argparse.ArgumentParser(); ap.add_argument("--section", default=None); ap.add_argument("--tag", default=""); a_ = ap.parse_args()
 cfg = load_config(); S4 = cfg["step4"]; HD = chash(cfg, "data"); HS = chash(cfg, "data", "graph", "niches", "step4"); GR = S4["consensus_graphs"]; MODES = S4["unlabeled_modes"]; KS = S4["fixed_k"]
-H = S4["holdout"]; SEC = S4["baseline_section"]; HK = S4["hit_k"]
+H = S4["holdout"]; SEC = a_.section or S4["baseline_section"]; HK = S4["hit_k"]
 tab = pd.read_parquet(P(cfg, "intermediate", "niches", f"consensus_niches_{HS}.parquet")); Z = np.load(P(cfg, "intermediate", "niches", f"composition_{HS}.npz"), allow_pickle=True)
 sel = np.where(tab.section.values == SEC)[0]; sub = tab.iloc[sel].reset_index(drop=True)
 ad = sc.read_h5ad(P(cfg, "intermediate", "h5ad", f"{SEC}_{HD}.h5ad")); ad = ad[sub.cell.values].copy(); ad.X = ad.layers["counts"].copy()
@@ -81,7 +83,7 @@ for rep in range(H["repeats"]):
         for g in GR: rec(rep, "oracle", mode, g, "", "cosine", 1.0); rec(rep, "oracle", mode, g, "", "r2", 1.0)
         for k in KS: rec(rep, "oracle", mode, "all", k, "niche_accuracy", 1.0); rec(rep, "oracle", mode, "all", k, "niche_macro_f1", 1.0)
     rec(rep, "split", "", "all", "", "n_heldout", len(te)); rec(rep, "split", "", "all", "", "n_train", len(tr)); rec(rep, "split", "", "all", "", "n_tiles_heldout", len(tiles))
-R = pd.DataFrame(rows); R.to_csv(P(cfg, "results", f"step4_baselines_{HS}.csv"), index=False)
+R = pd.DataFrame(rows); R.to_csv(P(cfg, "results", f"step4_baselines_{HS}{a_.tag}.csv"), index=False)
 log_runs(cfg, [dict(step="06_baselines", config_hash=HS, section=SEC, setting=f"{r.method}|{r.mode}|{r.graph}|k{r.k}|rep{r.repeat}", metric=r.metric, value=r.value) for r in R.itertuples()])
 # figure: default mode, delaunay_50
 dm = cfg["reporting"]["default_unlabeled_mode"]; d = R[(R["mode"] == dm)]; meths = ["permuted", "cell-type-only", "nearest-centroid", "knn-regression"]
@@ -90,4 +92,4 @@ for ax, (met, gr, title) in zip(axs, [("cosine", GR[0], f"composition cosine ({G
     v = [d[(d.method == m) & (d.metric == met) & (d.graph == gr)].value for m in meths]; ax.bar(range(len(meths)), [x.mean() for x in v], yerr=[x.std() for x in v], color="#12306b", width=.6)
     if met == "neighbor_hit_rate": ax.axhline(d[(d.method == "chance-hit-rate")].value.mean(), color="#999999", ls="--", lw=1)
     ax.set_xticks(range(len(meths))); ax.set_xticklabels(meths, rotation=25, ha="right"); ax.set_title(title, fontsize=10); ax.spines[["top", "right"]].set_visible(False)
-fig.tight_layout(); save_fig(fig, cfg, "step4_baselines"); plt.close(fig); print("STEP4b done")
+fig.tight_layout(); save_fig(fig, cfg, f"step4_baselines{a_.tag}"); plt.close(fig); print("STEP4b done")
