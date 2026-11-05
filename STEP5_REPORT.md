@@ -8,6 +8,7 @@ Composition of a myeloid cell's neighborhood can be predicted from its expressio
 - **Balanced OT recovers only 45%** (best config of the specified grid, R² 0.183); relaxing the landmark side of the marginal (unbalanced transport) is what lifts OT to the kNN level.
 - **The spatial-structure term contributes nothing**: alpha near zero (no structure) is as good as alpha 0.1; shortest-path structure is no better than Euclidean; on random-cell holdout the coordinate-recovery positive control fails (alpha 0.5 recovers location worse than alpha 0.02); and moscot's own solver reproduces the same plans and errors, so this is a property of the data.
 - **Under random-cell holdout the same pattern holds at higher levels** (kNN 84%, OT 73% of the ceiling).
+- **On the SIMVI spatial-shift target** (ceiling 0.84), kNN regression reaches R² 0.50 (59% of the ceiling) and the OT mapping, with the config chosen on composition and not retuned, 0.36 (43%) in the block regime (random regime: 0.65 and 0.53; see `STEP5B_REPORT.md`), so OT is further below kNN regression on this smoother latent target than on composition.
 - The targets stated for this step (R² above 0.27 and hit rate above 0.009) were set from the kNN floor measured with all training cells (0.270 and 0.0091), which is 66% of the ceiling; matching kNN regression was therefore the realistic best case for an expression-only mapping, and OT reached it to within noise, not above it.
 
 ## Summary (as first written, before the ceiling analysis)

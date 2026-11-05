@@ -7,7 +7,7 @@ Scripts: `src/09_noise_ceiling.py`, `src/07_ot_mapping.py` (extended: `--holdout
 2. **Relative to that ceiling, expression alone recovers about two thirds of the attainable signal under the spatial-block holdout** (kNN regression: R² 0.270 = 66% of the ceiling; fused-GW OT, hierarchical: 0.243 = 61%) and **about 80% under random-cell holdout** (kNN 0.361 = 84%; OT 0.317 = 73%). The best balanced OT config reached 45% and unbalanced transport raised it to 61%.
 3. **Fused-GW OT matches but does not exceed kNN regression in either regime.** Its spatial-structure term adds no information: the positive control on random holdout (coordinate recovery) fails (alpha 0.5 is worse than alpha 0.02), and moscot's own solver gives the same plans and the same errors on identical inputs, so this is a property of the data, not of the implementation.
 4. **Other patients:** the same config and the same 6,000-landmark setup reach 43% to 61% of each patient's own ceiling (kNN regression 48% to 64%); the matched-scRNA mapping works reasonably for SNU18, less well for SNU21 and SNU25, and fails for SNU33 without any abstention signal.
-5. SIMVI spatial shift as a target: pending (training in progress when this section was generated).
+5. **SIMVI spatial shift as a second target (section 5):** its ceiling is much higher than the composition's (split-half reliability 0.84 for block holdout and 0.85 for random holdout; the Delaunay-50 graph reproduces the kNN-10 latent with R² 0.89 and 0.90). Expression alone predicts it well (kNN regression R² 0.50 = 59% of the ceiling in the block regime, 0.65 = 76% in the random regime), but here the OT mapping with the config chosen on composition is clearly below kNN regression (0.36 = 43% and 0.53 = 62%; a difference of 0.14 and 0.12 in R²).
 
 ## 1. Noise ceiling of the composition target (SNU21 held-out cells, 5 repeats per regime)
 Two estimates, computed on exactly the held-out myeloid cells of every repeat. (a) *Split-half*: each cell's labeled Delaunay-50 neighbors (about 5.8 on average) are split at random into two disjoint halves (20 random splits); R² uses the held-out mean as its baseline, as in steps 4 and 5. (b) *Cross-graph*: R² of the radius-75 composition (about 52 labeled neighbors) as a predictor of the Delaunay-50 composition.
@@ -90,7 +90,7 @@ Both implementations give the same plans (correlation 0.93 to 0.99 at epsilon 0.
 | SNU25 (S34) | 44,502 | 0.292 ± 0.025 | 0.143 ± 0.032 | 0.128 ± 0.040 | 43% | 48% | 0.0029 ± 0.0006 | 0.0035 ± 0.0008 | -0.045 ± 0.048 | -0.008 ± 0.032 |
 | SNU33 (SNU33) | 20,407 | 0.601 ± 0.023 | 0.312 ± 0.097 | 0.275 ± 0.078 | 46% | 52% | 0.0088 ± 0.0037 | 0.0097 ± 0.0041 | 0.125 ± 0.059 | 0.015 ± 0.110 |
 
-The ceiling differs a lot between patients (0.29 for SNU25 S34 to 0.60 for SNU33), driven by neighborhood size and composition heterogeneity, so raw R² values are not comparable across patients but fractions are. OT reaches 43% to 61% of the ceiling and kNN regression 48% to 64%; OT is below kNN regression in R² in all four patients and above it in hit rate in three of four (SNU21, SNU18 clearly: 0.0134 against 0.0091 on S6; SNU33 marginally; S34 0.0035 against 0.0029). The nearest-centroid and cell-type-only floors are near zero in three patients (cell-type-only reaches 0.086 on S6).
+The ceiling differs a lot between patients (0.29 for SNU25 S34 to 0.60 for SNU33), driven by neighborhood size and composition heterogeneity, so raw R² values are not comparable across patients but fractions are. OT reaches 43% to 61% of the ceiling and kNN regression 48% to 64%; OT is below kNN regression in R² in all four patients (by 0.015 to 0.037) and above it in hit rate in all four (clearly on S6: 0.0134 against 0.0091; marginally elsewhere, e.g. S34 0.0035 against 0.0029, all within the spread between repeats). The nearest-centroid and cell-type-only floors are at or below 0.13 in every patient (nearest centroid 0.125 on SNU33, cell-type-only 0.086 on S6) and about zero or negative on SNU21 and S34.
 
 **4b. Matched scRNA myeloid cells mapped onto the same patient's Xenium myeloid cells** (all myeloid cells as landmarks; scRNA values converted from the served log2 CPM, renormalized over the 347 shared panel genes, aligned with Harmony; same config). There is no ground truth per scRNA cell, so the comparison is of distributions: mean predicted niche shares of the scRNA cells against the true niche shares of the Xenium cells (consensus niches), with a reference run that maps held-out Xenium cells (spatial-block repeat 0) the same way. Total variation (TV) of 0 means identical shares. Abstention counts use the entropy of each cell's predicted niche distribution (maximum 1.39 nats for k = 4 and 1.61 for k = 5, so the 1.5-nat threshold can only trigger at k = 5):
 | patient | scRNA myeloid cells | k | true Xenium niche shares | scRNA predicted shares | TV scRNA vs true | TV held-out Xenium vs true | mean niche entropy scRNA / held-out | abstain scRNA at 0.5 / 1.0 / 1.5 nats | abstain held-out Xenium at 0.5 / 1.0 / 1.5 nats |
@@ -109,7 +109,28 @@ The ceiling differs a lot between patients (0.29 for SNU25 S34 to 0.60 for SNU33
 - **SNU33 fails and the uncertainty does not warn**: 92% of the scRNA cells go to one niche (true share 38%), TV 0.54 against 0.21 for the Xenium reference, and the mean niche entropy is lower for scRNA than for held-out Xenium (0.17 against 0.52; only 1% abstain at 1.0 nats against 11%). The scRNA microglia (Mg_1_1, 4,119 cells) are mapped to niche 0 (99%), whereas 72% of the Xenium Mg_1_1 cells are in niche 3 (`results/step6_scrna_SNU33_by_subtype.csv`). A platform shift of this kind makes the mapping confidently wrong, so transport-plan entropy alone is not a calibrated abstention signal across platforms; this is relevant to Aim 2.
 
 ## 5. SIMVI spatial shift as a target
-Pending.
+SIMVI (Dong et al. 2025; `simvi` 0.1.2 in its own environment) was trained on all 95,210 annotated SNU21 cells with the 63 myeloid and microglia marker genes (the 285 genes assigned to other cell types in the authors' panel table are excluded as neighbor-type spillover genes), 20 intrinsic and 20 spatial-induced dimensions, kNN-10 neighbor graph, 50 epochs (15 warm-up epochs; 8,603 s on CPU; the tutorial uses 100). The spatial-induced latent `s` (20 dimensions, posterior mean) is the "SIMVI spatial shift" target; the OT mapping and kNN regression predict it for held-out cells by transport-row-weighted (or neighbor-averaged) landmark latents, and R² is pooled over the 20 dimensions with the held-out mean as baseline, exactly as for the composition.
+
+**Ceiling of the target** (same held-out cells and repeats as the composition ceiling): (a) *split-half*: `s` recomputed by the trained model on two disjoint random halves of every cell's 10 neighbors (5 + 5) and compared; (b) *cross-graph*: `s` computed on the Delaunay-50 graph as a predictor of `s` from the kNN-10 graph. The intrinsic latent `z` gives identical values on every graph (R² 1.000 in both comparisons), as it must, since SIMVI's intrinsic encoder uses only the cell's own expression; this is a check of the setup.
+| regime | raw split-half R² | split-half r | Spearman-Brown reliability (ceiling) | R² of the Delaunay-50-graph latent for the kNN-10-graph latent |
+|---|---|---|---|---|
+| block | 0.435 ± 0.102 | 0.718 ± 0.051 | 0.835 ± 0.035 | 0.888 ± 0.012 |
+| random | 0.486 ± 0.006 | 0.743 ± 0.003 | 0.852 ± 0.002 | 0.900 ± 0.003 |
+
+**Prediction from expression alone** (best OT config, no retuning; 5 repeats per regime):
+| regime | method | R² of the SIMVI spatial shift | fraction of the split-half ceiling | fraction of the cross-graph R² |
+|---|---|---|---|---|
+| block | permuted (random landmark) | -1.259 ± 0.366 | -153% ± 52% | -142% |
+| block | kNN regression, all training cells | 0.497 ± 0.049 | 59% ± 4% | 56% |
+| block | kNN regression, 6,000 landmarks | 0.471 ± 0.045 | 56% ± 4% | 53% |
+| block | OT hierarchical (alpha 0.1, epsilon 0.1, tau 0.1) | 0.361 ± 0.048 | 43% ± 6% | 41% |
+| block | OT flat (alpha 0.1, epsilon 0.1, tau 0.1) | 0.336 ± 0.049 | 40% ± 6% | 38% |
+| random | permuted (random landmark) | -0.998 ± 0.029 | -117% ± 4% | -111% |
+| random | kNN regression, all training cells | 0.649 ± 0.003 | 76% ± 0% | 72% |
+| random | kNN regression, 6,000 landmarks | 0.623 ± 0.003 | 73% ± 0% | 69% |
+| random | OT hierarchical (alpha 0.1, epsilon 0.1, tau 0.1) | 0.528 ± 0.002 | 62% ± 0% | 59% |
+| random | OT flat (alpha 0.1, epsilon 0.1, tau 0.1) | 0.500 ± 0.003 | 59% ± 0% | 56% |
+
 
 ## Not done / caveats
 - SIMVI was trained for 50 epochs (15 warm-up) on CPU because of runtime, on all 95,210 annotated SNU21 cells but only the 63 myeloid and microglia marker genes (the 285 genes assigned to other cell types in the authors' panel table are excluded as neighbor-type spillover genes); the other cells therefore contribute only through these 63 genes.
