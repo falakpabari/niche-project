@@ -8,9 +8,13 @@ sys.path.insert(0, os.path.dirname(__file__))
 from common import *
 from mlplib import *
 import otlib
-ap = argparse.ArgumentParser(); ap.add_argument("--train", default="S34"); ap.add_argument("--test", nargs="*", default=["S1", "S2", "S5"]); ap.add_argument("--repeats", type=int, default=5); ap.add_argument("--n-test", type=int, default=7000); ap.add_argument("--threads", type=int, default=4); a = ap.parse_args()
+ap = argparse.ArgumentParser(); ap.add_argument("--train", default="S34"); ap.add_argument("--test", nargs="*", default=["S1", "S2", "S5"]); ap.add_argument("--repeats", type=int, default=5); ap.add_argument("--n-test", type=int, default=7000); ap.add_argument("--threads", type=int, default=4); ap.add_argument("--genes", default="all", choices=["all", "myeloid63"]); a = ap.parse_args()
 cfg = load_config(); ctx = setup(cfg); otlib.configure(cfg); S5 = cfg["step5"]; HG = chash(cfg, "data", "graph"); LV = cfg["niches"]["label_level"]
 tr_d = load_xenium(cfg, ctx, a.train); tests = {s: load_xenium(cfg, ctx, s) for s in a.test}; genes = tr_d["genes"]; types = ctx["types"][:-1]
+if a.genes == "myeloid63":
+    keepg = set(open(os.path.join(cfg["paths"]["root"], "data", "simvi", "genes.txt")).read().split("\n")); cols = [j for j, g in enumerate(genes) if g in keepg]; tr_d["X"] = tr_d["X"][:, cols]
+    for t_ in tests.values(): t_["X"] = t_["X"][:, cols]
+    print("input genes:", len(cols), flush=True)
 def ceiling_sb(section, cell_ids, nperm=10):
     """Spearman-Brown reliability of the Delaunay-50 composition for the given cells (labeled neighbors split at random into halves)."""
     full = sc.read_h5ad(P(cfg, "intermediate", "h5ad", f"{section}_{ctx['HD']}.h5ad"), backed="r"); obs = full.obs; pos = obs.index.get_indexer(cell_ids); tix = {t: i for i, t in enumerate(types)}
@@ -24,7 +28,7 @@ def ceiling_sb(section, cell_ids, nperm=10):
             p = rng.permutation(m); h = m // 2; np.add.at(HA[i], t[p[:h]], 1.0 / h); np.add.at(HB[i], t[p[h:2 * h]], 1.0 / h); ok[i] = True
         Aa, Bb = HA[ok], HB[ok]; rs.append(float(np.corrcoef((Aa - Aa.mean(0)).ravel(), (Bb - Bb.mean(0)).ravel())[0, 1]))
     r = float(np.mean(rs)); return 2 * r / (1 + r)
-res = []; res_path = P(cfg, "results", f"step9_heldout_sections_{a.train}.csv")
+res = []; res_path = P(cfg, "results", f"step9_heldout_sections_{a.train}_{a.genes}.csv")
 for rep in range(a.repeats):
     rng = np.random.default_rng(rep); Xtr = tr_d["X"]; mu, sd = Xtr.mean(0), Xtr.std(0) + 1e-6; z = lambda A: np.clip((A - mu) / sd, -10, 10).astype(np.float32)
     pca = PCA(ctx["S4"]["n_pcs"], random_state=0).fit(z(Xtr)); Ptr = pca.transform(z(Xtr)); comp_tr = tr_d["comp"]; Ym, Ys = comp_tr.mean(0), comp_tr.std(0) + 1e-6

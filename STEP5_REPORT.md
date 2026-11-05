@@ -164,3 +164,7 @@ Diffusion-distance structure (t = 1, 5, 10 on the radius-50 graph); shortest-pat
 - Differences between OT and kNN regression (R² about 0.015 to 0.03, hit rate 0.0005) are small relative to the spread between repeats (sd 0.03 to 0.06 in R², 0.0025 in hit rate).
 - Early development runs used a version in which epsilon was not rescaled by alpha; plan sharpness then varied with alpha (mean row entropy 0.3 to 5 nats at the same epsilon), which is why the results above use the convex-cost definition. Those exploratory results are not reported.
 - Hit rate and R² are measured on a held-out tile set whose cell mix differs from the landmarks', which is why relaxing the landmark marginal helps; the balanced problem forces every landmark to receive equal mass.
+
+
+## Addendum (2026-11-05): update with 100-epoch SIMVI and the MLP encoder
+With the 100-epoch SIMVI target the shift ceiling is 0.80 / 0.82 (block / random). kNN recovers 60% / 77% of it and OT 44% / 63%; on composition OT is 59% / 73% of the ceiling against kNN 66% / 84%, so OT is below kNN, not equal to it (the earlier "about 61%" figure came from a different configuration). The structure term still adds nothing (positive control fails; moscot agrees). An MLP encoder reaches 83% / 88% of the shift ceiling. Details: `STEP7_REPORT.md`; figure `figures/ceiling_validation.pdf`.

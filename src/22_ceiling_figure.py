@@ -10,11 +10,12 @@ bal = pd.read_csv(f"{R}step5_ot_011612f9.csv"); bal["tau"] = bal["tau"].fillna(1
 def otbest(d, m): x = d[(d.method == m) & (d.alpha == 0.1) & (d.epsilon == 0.1) & (d.metric == "r2") & (d.graph == "delaunay_50")].drop_duplicates("repeat"); return mean(x.value)
 balbest = mean(bal[(bal.method == "hier") & (bal.structure == "euclid") & (bal.alpha == 0.3) & (bal.epsilon == 0.1) & (bal.tau == 1.0) & (bal.metric == "r2") & (bal.graph == "delaunay_50")].drop_duplicates("repeat").value)
 cl = pd.read_csv(f"{R}noise_ceiling_{H4}.csv"); ce = {k: cl[cl.holdout == k].splithalf_spearman_brown.mean() for k in ("block", "random")}
-sv = pd.read_csv(f"{R}simvi_ceiling.csv"); sv = sv[sv.latent == "s"]; cs = {k: sv[sv.holdout == k].splithalf_spearman_brown.mean() for k in ("block", "random")}
+sfx = "_e100" if mlp_tag == "e100" else ""
+sv = pd.read_csv(f"{R}simvi_ceiling{sfx}.csv"); sv = sv[sv.latent == "s"]; cs = {k: sv[sv.holdout == k].splithalf_spearman_brown.mean() for k in ("block", "random")}
 comp = {"cell-type only": (r2(s4, "cell-type-only"), np.nan), "nearest centroid": (r2(s4, "nearest-centroid"), np.nan), "OT, balanced (best)": (balbest, np.nan),
         "OT, unbalanced": (otbest(blk, "hier"), otbest(rnd, "hier")), "kNN regression": (r2(s4, "knn-regression"), r2(rnd, "knn-regression-full"))}
 simv = {}
-for reg, f in [("block", f"{R}step5_ot_{H5}_simvi_block.csv"), ("random", f"{R}step5_ot_{H5}_simvi_random.csv")]:
+for reg, f in [("block", f"{R}step5_ot_{H5}_simvi_block{sfx}.csv"), ("random", f"{R}step5_ot_{H5}_simvi_random{sfx}.csv")]:
     if not os.path.exists(f): continue
     d = pd.read_csv(f); g = lambda m: mean(d[(d.method == m) & (d.metric == "r2_simvi_s")].drop_duplicates("repeat").value)
     for nm, m in [("OT, unbalanced", "hier"), ("kNN regression", "knn-regression-full")]: simv.setdefault(nm, [np.nan, np.nan])[0 if reg == "block" else 1] = g(m)

@@ -11,15 +11,17 @@ from sklearn.metrics import roc_auc_score
 sys.path.insert(0, os.path.dirname(__file__))
 from common import *
 from mlplib import *
-ap = argparse.ArgumentParser(); ap.add_argument("--repeats", type=int, default=5); ap.add_argument("--threads", type=int, default=4); ap.add_argument("--variants", nargs="*", default=["none", "mmd"]); ap.add_argument("--alpha", type=float, default=0.1); a = ap.parse_args()
+ap = argparse.ArgumentParser(); ap.add_argument("--repeats", type=int, default=5); ap.add_argument("--threads", type=int, default=4); ap.add_argument("--variants", nargs="*", default=["none", "mmd"]); ap.add_argument("--alpha", type=float, default=0.1); ap.add_argument("--genes", default="all", choices=["all", "myeloid63"]); a = ap.parse_args()
 cfg = load_config(); ctx = setup(cfg); H = ctx["S4"]["holdout"]
 PAT = {"SNU18": (["S6"], ["SNU18"]), "SNU21": (["SNU21"], ["SNU21", "SNU21accutase"]), "SNU25": (["S1", "S2", "S5", "S34"], ["SNU25"]), "SNU33": (["SNU33"], ["SNU33"])}
 D = {}; SC = {}
 for pat, (secs, ids) in PAT.items():
     parts = [load_xenium(cfg, ctx, s) for s in secs]; genes = parts[0]["genes"]; Xs, meta, shared = load_scrna(cfg, ids, genes); gi = [genes.index(g) for g in shared]
+    if a.genes == "myeloid63":
+        keepg = set(open(os.path.join(cfg["paths"]["root"], "data", "simvi", "genes.txt")).read().split("\n")); cols = [j for j, g in enumerate(shared) if g in keepg]; gi = [gi[j] for j in cols]; Xs = Xs[:, cols]
     D[pat] = dict(X=np.vstack([p["X"][:, gi] for p in parts]), comp=np.vstack([p["comp"] for p in parts]), xy=[p["xy"] for p in parts], sizes=[len(p["X"]) for p in parts]); SC[pat] = Xs
     print(pat, "Xenium cells", len(D[pat]["X"]), "scRNA cells", len(Xs), flush=True)
-rows = []; res_path = P(cfg, "results", "step8_conformal_outlier.csv")
+rows = []; res_path = P(cfg, "results", f"step8_conformal_outlier_{a.genes}.csv")
 def knn_score(ref, Q, k=15): return NearestNeighbors(n_neighbors=k).fit(ref).kneighbors(Q)[0].mean(1)
 for test in PAT:
     others = [p for p in PAT if p != test]
