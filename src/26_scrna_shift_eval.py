@@ -8,7 +8,7 @@ import sys, os, time, argparse, numpy as np, pandas as pd
 sys.path.insert(0, os.path.dirname(__file__))
 from common import *
 from mlplib import *
-ap = argparse.ArgumentParser(); ap.add_argument("--simvi", required=True); ap.add_argument("--tag", default="e100"); ap.add_argument("--genes", default="all", choices=["all", "myeloid63"]); ap.add_argument("--repeats", type=int, nargs="*", default=[0, 1, 2, 3, 4]); ap.add_argument("--threads", type=int, default=4); a = ap.parse_args()
+ap = argparse.ArgumentParser(); ap.add_argument("--simvi", required=True); ap.add_argument("--tag", default="e100"); ap.add_argument("--genes", default="all", choices=["all", "myeloid63"]); ap.add_argument("--repeats", type=int, nargs="*", default=[0, 1, 2, 3, 4]); ap.add_argument("--threads", type=int, default=4); ap.add_argument("--variants", nargs="*", default=["none", "mmd"]); a = ap.parse_args()
 cfg = load_config(); ctx = setup(cfg); H = ctx["S4"]["holdout"]; SEC = ctx["S4"]["baseline_section"]
 PAT = {"SNU18": (["S6"], ["SNU18"]), "SNU21": (["SNU21"], ["SNU21", "SNU21accutase"]), "SNU25": (["S1", "S2", "S5", "S34"], ["SNU25"]), "SNU33": (["SNU33"], ["SNU33"])}
 d = load_xenium(cfg, ctx, SEC); S = pd.read_parquet(a.simvi).reindex(d["sub"].cell.values).to_numpy(np.float32); ns = S.shape[1]; Y = np.hstack([S, d["comp"]]); sub21 = d["sub"].subtype.map(norm_sub).values
@@ -22,16 +22,16 @@ for pat, (secs, ids) in PAT.items():
     parts = [load_xenium(cfg, ctx, s) for s in secs]; Xp = np.vstack([p["X"] for p in parts]); sp_ = np.concatenate([p["sub"].subtype.map(norm_sub).values for p in parts]); cp = np.vstack([p["comp"] for p in parts]); k = rng0.choice(len(Xp), min(8000, len(Xp)), replace=False)
     XP[pat] = (Xp[k][:, [genes.index(g) for g in gsh]], sp_[k], cp[k])
 print("genes used", len(G), flush=True)
-res_path = P(cfg, "results", f"step10_scrna_shift_{a.tag}_{a.genes}.csv"); rows = []
+res_path = P(cfg, "results", f"step10_scrna_shift_{a.tag}_{a.genes}{'_cmmd' if 'cmmd' in a.variants else ''}.csv"); rows = []
 def add(pat, var, rep, target, comp_to, ag): rows.append(dict(patient=pat, variant=var, repeat=rep, target=target, reference=comp_to, **ag))
 for rep in a.repeats:
     held = holdout_random(d["xy"], rep, H); tr = np.where(~held)[0]; te = np.where(held)[0]; mu, sd = X21[tr].mean(0), X21[tr].std(0) + 1e-6; z = lambda A: np.clip((A - mu) / sd, -10, 10).astype(np.float32)
     ym, ys = Y[tr].mean(0), Y[tr].std(0) + 1e-6; Ytr = ((Y[tr] - ym) / ys).astype(np.float32); Xtr = z(X21[tr]); Xte = z(X21[te])
-    for var in ["none", "mmd"]:
+    for var in a.variants:
         for pat in PAT:
             if var == "none" and pat != "SNU18":  net_key = "none"
             if var == "none" and pat == "SNU18": net0, _ = train_mlp(Xtr, Ytr, None, "none", 1.0, 40, seed=rep, threads=a.threads)
-            net = net0 if var == "none" else train_mlp(Xtr, Ytr, z(SC[pat][0]) if False else np.clip((SC[pat][0] - mu) / sd, -10, 10).astype(np.float32), "mmd", 1.0, 40, seed=rep, threads=a.threads)[0]
+            net = net0 if var == "none" else train_mlp(Xtr, Ytr, np.clip((SC[pat][0] - mu) / sd, -10, 10).astype(np.float32), var, 1.0, 40, seed=rep, threads=a.threads, Ltr=sub21[tr], Ldom=SC[pat][1])[0]
             Psc = predict(net, np.clip((SC[pat][0] - mu) / sd, -10, 10).astype(np.float32))[0] * ys + ym; subsc = SC[pat][1]
             if pat == "SNU21":
                 Pte = predict(net, Xte)[0] * ys + ym

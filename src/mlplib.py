@@ -93,10 +93,16 @@ def mmd(a, b, scales=(0.5, 1.0, 2.0, 4.0)):
     d = a.shape[1]; a = a / d ** 0.5; b = b / d ** 0.5; x = torch.cat([a, b]); D = torch.cdist(x, x) ** 2; K = sum(torch.exp(-D / (2 * s * s)) for s in scales); n = len(a)
     return K[:n, :n].mean() + K[n:, n:].mean() - 2 * K[:n, n:].mean()
 
-def train_mlp(Xtr, Ytr, Xdom=None, mode="none", lam=1.0, epochs=40, seed=0, batch=256, lr=1e-3, patience=5, threads=4):
-    """Xtr: standardized training inputs, Ytr: standardized targets, Xdom: standardized unlabeled target-domain (scRNA) inputs; mode in none | mmd | dann."""
+def train_mlp(Xtr, Ytr, Xdom=None, mode="none", lam=1.0, epochs=40, seed=0, batch=256, lr=1e-3, patience=5, threads=4, Ltr=None, Ldom=None):
+    """Xtr: standardized training inputs, Ytr: standardized targets, Xdom: standardized unlabeled target-domain (scRNA) inputs; mode in none | mmd | cmmd | dann.
+    cmmd = subtype-conditional MMD: Ltr / Ldom are subtype labels of the Xenium and scRNA cells; each step adds the MMD computed within a few subtypes (drawn by scRNA share among subtypes with >= 20 Xenium and >= 10 scRNA cells)
+    between 64 Xenium and 64 scRNA cells of the same subtype, so that only within-subtype differences are penalized."""
     torch.set_num_threads(threads); torch.manual_seed(seed); rng = np.random.default_rng(seed); n = len(Xtr); perm = rng.permutation(n); nv = max(200, n // 10); va, tr = perm[:nv], perm[nv:]
     net = Net(Xtr.shape[1], Ytr.shape[1]); opt = torch.optim.Adam(net.parameters(), lr=lr, weight_decay=1e-4); Xt = torch.tensor(Xtr); Yt = torch.tensor(Ytr); Xd = torch.tensor(Xdom) if Xdom is not None else None
+    pools = None
+    if mode == "cmmd":
+        Ltr = np.asarray(Ltr); Ldom = np.asarray(Ldom); ts = [t for t in set(Ltr[tr]) & set(Ldom) if (Ltr[tr] == t).sum() >= 20 and (Ldom == t).sum() >= 10]
+        pools = {t: (tr[Ltr[tr] == t], np.where(Ldom == t)[0]) for t in ts}; pw = np.array([len(pools[t][1]) for t in ts], float); pw /= pw.sum(); tlist = ts
     best, best_state, bad = 1e9, None, 0
     for ep in range(epochs):
         net.train(); idx = rng.permutation(tr)
@@ -105,6 +111,11 @@ def train_mlp(Xtr, Ytr, Xdom=None, mode="none", lam=1.0, epochs=40, seed=0, batc
             if Xd is not None and mode != "none":
                 bd = torch.tensor(rng.integers(0, len(Xd), len(b))); _, hd = net(Xd[bd])
                 if mode == "mmd": loss = loss + lam * mmd(h, hd)
+                elif mode == "cmmd" and pools:
+                    lc = 0.0
+                    for t in rng.choice(len(tlist), 4, p=pw):
+                        ix, iz = pools[tlist[t]]; _, hx_ = net(Xt[torch.tensor(rng.choice(ix, 64))]); _, hz_ = net(Xd[torch.tensor(rng.choice(iz, 64))]); lc = lc + mmd(hx_, hz_) / 4
+                    loss = loss + lam * lc
                 else:
                     z = torch.cat([GRL.apply(h, lam), GRL.apply(hd, lam)]); y = torch.cat([torch.zeros(len(h)), torch.ones(len(hd))]); loss = loss + F.binary_cross_entropy_with_logits(net.disc(z).squeeze(1), y)
             opt.zero_grad(); loss.backward(); opt.step()
