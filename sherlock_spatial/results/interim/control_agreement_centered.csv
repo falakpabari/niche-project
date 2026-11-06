@@ -1,0 +1,6 @@
+quantity,n_labels,flat_r,centered_r,per_label_centered_r_median
+observed effects (all SNU21 cells),20,0.8756426871373854,1.0,1.0
+"SHERLOCK predicted effects, retune (fold 0)",20,0.9008067304395223,0.9635096142370778,
+"SHERLOCK predicted effects, retune_dose (fold 0)",20,0.8533851978620317,0.929956178350324,
+"SHERLOCK predicted effects, v1_placebo (fold 0)",20,0.831745204546809,0.8033715204218079,
+"SHERLOCK predicted effects, retune_dose_placebo (fold 0)",20,0.2150637488858836,-0.08969833171732756,

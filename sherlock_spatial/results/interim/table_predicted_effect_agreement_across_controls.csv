@@ -1,0 +1,5 @@
+variant,n_labels,flat_r_predicted_effects
+v1_placebo,20,0.831745204546809
+retune,20,0.9008067304395223
+retune_dose,20,0.8533851978620317
+retune_dose_placebo,20,0.2150637488858836

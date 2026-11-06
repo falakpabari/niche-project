@@ -1,0 +1,22 @@
+{
+ "variant": "v1_placebo",
+ "control": "lowfrac",
+ "fold": 0,
+ "placebo": true,
+ "retune": false,
+ "dose": false,
+ "n_fit": 23271,
+ "n_val": 0,
+ "n_test": 5776,
+ "n_labels_test": 20,
+ "best_val_epoch": 150,
+ "dose_calls_used": 0,
+ "dose_calls_fallback": 0,
+ "val_r_best": NaN,
+ "train_r": 0.07640527188777924,
+ "test_r": -0.07759729772806168,
+ "ceiling_sb": 0.9155776479522741,
+ "test_r_fraction_of_ceiling": -0.08475228496633914,
+ "train_minus_test": 0.1540025696158409,
+ "runtime_s": 519.004828453064
+}

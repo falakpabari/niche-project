@@ -1,6 +1,6 @@
 # sherlock_spatial status (COMS 4762)
 
-Last updated 2026-11-06. Branch `sherlock-week1` (local commits; see "Git" below).
+Last updated 2026-11-06 (after the interim-report runs). The write-up is `INTERIM_REPORT.md`. Branch `sherlock-week1` (local commits; see "Git" below).
 
 ## Dates
 - **Interim report: 2026-11-13** (Falak's figure, not checked on Courseworks; confirm there).
@@ -16,6 +16,7 @@ Steps 1 to 3, the cell-type-only and linear baselines, and one SHERLOCK run on S
 | 3 | Spatial input: 163,469 myeloid cells from the 7 sections, neighbor-type fractions (Delaunay-50) as the descriptor, version-1 pair labels, controls under both definitions, spillover gene masks stored (not applied), 5 block holdouts for SNU21 | `week1/03_build_input.py`, `work/spatial_input_myeloid.h5ad` (untracked, 164 MB), `results/spatial_input/` |
 | 4 | SHERLOCK (combinatorial, version-1 pair labels) on SNU21, holdout rep 0, both control definitions; training curve, held-out R², average-neighborhood-vs-control Pearson r | `week1/04_sherlock_snu21.py`, `week1/05_plot_training_curve.py`, `results/sherlock_snu21/`, `figures/sherlock_snu21_*_training_curve.png` |
 | 5 (partial) | Baselines on the same fold: cell-type-only, linear on neighbor fractions, linear on subtype + fractions, global mean | same scripts and tables |
+| interim | Five-fold baselines + shuffled-neighborhood placebo (`06`), SHERLOCK placebo and retune (validation split, stronger regularization, dose) for both control definitions on fold 0 (`07`), tables and figure (`08`, `09`), report | `week1/06_*` to `09_*`, `results/baselines_folds/`, `results/sherlock_variants/`, `results/interim/`, `figures/interim_effect_r_fraction_of_ceiling.png`, `INTERIM_REPORT.md` |
 
 ## Results
 
@@ -45,7 +46,7 @@ Reconstruction R² of counts at the observed library size, held-out: SHERLOCK 0.
 
 ### What this does and does not show
 - This is one untuned run, one fold, one seed. Do not read it as SHERLOCK being worse than a linear model in general.
-- The cell-type-only baseline already reaches r 0.72 to 0.73, so much of the observed neighborhood-vs-control effect reflects different myeloid-subtype mixes in the label groups and the controls, not a neighborhood effect. Controls are stratified by subtype but the labeled groups are not matched.
+- Correction: the cell-type-only baseline reached 0.72 to 0.73 on fold 0, but that is the most favorable of the five folds. Over five folds it is 0.50 +- 0.15, linear on fractions 0.80 +- 0.02 and linear on subtype + fractions 0.83 +- 0.02 (`INTERIM_REPORT.md`). The first SHERLOCK retune (fold 0) did not improve the held-out r (0.57 vs 0.61) and the train/held-out gap stayed at about 0.28.
 - Linear on fractions adds about 0.06 over subtype alone. Spillover (neighbor-marker transcripts in the cell's own counts) is not excluded yet, so part of that may not be a real niche effect. The masks are built but not applied.
 - The "validation ATE" in the training curve is computed on the training cells' effects (it matches the 0.85 training r), not on the held-out region.
 - The ceiling here is a new split-half ceiling for the expression-effect matrix. The 4480 composition ceiling (0.41 block) and SIMVI-shift ceiling (0.80 block) apply to different targets and are not applicable to this metric.
@@ -53,8 +54,8 @@ Reconstruction R² of counts at the observed library size, held-out: SHERLOCK 0.
 ## Not done (next steps)
 1. NCEM baseline.
 2. SIMVI baseline (the SNU21 model is already trained in `niche_transfer`).
-3. Full 5-fold block evaluation (the holdout masks for reps 0 to 4 are already in the input) and the random-cell regime.
-4. SHERLOCK with neighborhoods shuffled within patient (placebo), and apply the two spillover masks to the response, then recompute the table.
+3. SHERLOCK on folds 1 to 4 and more seeds (the five-fold baselines and the SHERLOCK placebo/retune on fold 0 are done); random-cell regime.
+4. Apply the two spillover masks to the response, then recompute everything.
 5. Hypotheses to test for the SHERLOCK gap, none tested yet: condition on myeloid subtype (use `treatment_key`), merge or drop rare labels, more regularization or fewer epochs, a lower-rank covariance.
 6. The set-composition extension and the set transformer (explicitly not started).
 7. Decide encoder versus ligand-receptor weighting once the baselines are in.
