@@ -1,0 +1,16 @@
+{
+ "control_definition": "avgcomp",
+ "holdout_rep": 0,
+ "epochs": 300,
+ "n_cells": 27648,
+ "n_held": 5279,
+ "n_controls": 3618,
+ "n_labels_evaluated": 20,
+ "min_held_cells_per_label": 30,
+ "sherlock_effect_r_heldout": 0.5859744548797607,
+ "sherlock_effect_r_train": 0.8548462390899658,
+ "noise_ceiling_split_half_r": 0.8277462412793788,
+ "noise_ceiling_spearman_brown": 0.9057561958929005,
+ "sherlock_effect_r_fraction_of_ceiling": 0.646945014052157,
+ "runtime_s": 361.4194769859314
+}

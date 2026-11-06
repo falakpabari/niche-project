@@ -1,0 +1,8 @@
+method,set,r2_counts,r2_log2cpm_pooled,r2_log2cpm_per_gene,effect_pearson_r,effect_r_fraction_of_ceiling
+SHERLOCK reconstruction (encodes the cell's own expression; not a neighborhood prediction),held-out,0.6760658287149366,-0.39887437603662446,-0.6726851023583464,,
+SHERLOCK reconstruction (encodes the cell's own expression; not a neighborhood prediction),train,0.708663649730418,-0.33173989162049566,-0.5887851852114927,,
+cell-type (myeloid subtype) only,held-out,0.2813676192722705,0.023600223914280294,0.01646008729029476,0.7287782810612174,0.7959764883854025
+linear on neighbor fractions,held-out,0.3389768219397076,0.029536589400152247,0.02155251468701703,0.7896427558023796,0.8624530727333144
+linear on subtype + neighbor fractions,held-out,0.35097944003250836,0.05377319896281385,0.03810753680932092,0.8385973748710542,0.9159216334590634
+global mean (no covariates),held-out,0.2331793472461342,-0.02233905328646868,-0.01598239801409976,,
+"SHERLOCK (version 1, pair labels)",held-out,,,,0.6123422384262085,0.6688042677709928

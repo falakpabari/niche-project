@@ -1,0 +1,68 @@
+{
+ "n_cells": 163469,
+ "n_genes": 348,
+ "cells_per_patient": {
+  "SNU25": 85287,
+  "SNU21": 34321,
+  "SNU18": 23454,
+  "SNU33": 20407
+ },
+ "supported_labels": [
+  "astrocyte+neoplastic",
+  "astrocyte+oligodendrocyte",
+  "endothelial",
+  "endothelial+fibroblast",
+  "endothelial+lymphoid",
+  "endothelial+neoplastic",
+  "endothelial+oligodendrocyte",
+  "endothelial+pericytes",
+  "fibroblast",
+  "fibroblast+lymphoid",
+  "fibroblast+neoplastic",
+  "fibroblast+pericytes",
+  "lymphoid",
+  "lymphoid+neoplastic",
+  "lymphoid+pericytes",
+  "neoplastic",
+  "neoplastic+oligodendrocyte",
+  "neoplastic+pericytes",
+  "oligodendrocyte",
+  "pericytes"
+ ],
+ "n_supported_pair_labels": 14,
+ "controls": {
+  "ctrl_lowfrac": 20525,
+  "ctrl_lowfrac_patient": 18421,
+  "ctrl_avgcomp": 17612,
+  "ctrl_avgcomp_patient": 16972
+ },
+ "perturbed_cells_lowfrac": 107501,
+ "perturbed_cells_avgcomp": 104042,
+ "SNU21": {
+  "cells": 34321,
+  "holdout_frac_rep0": 0.20535532181463245,
+  "labels": {
+   "NTC": 4743,
+   "neoplastic+oligodendrocyte": 3726,
+   "fibroblast+lymphoid": 3480,
+   "fibroblast+neoplastic": 2718,
+   "oligodendrocyte": 2056,
+   "fibroblast": 1820,
+   "endothelial+fibroblast": 1644,
+   "neoplastic": 1275,
+   "lymphoid+neoplastic": 1274,
+   "lymphoid": 1081,
+   "fibroblast+pericytes": 816,
+   "endothelial+neoplastic": 769,
+   "endothelial+pericytes": 648,
+   "endothelial+oligodendrocyte": 622,
+   "endothelial+lymphoid": 594,
+   "astrocyte+neoplastic": 454,
+   "astrocyte+oligodendrocyte": 434,
+   "neoplastic+pericytes": 279,
+   "pericytes": 229,
+   "lymphoid+pericytes": 221,
+   "endothelial": 164
+  }
+ }
+}
