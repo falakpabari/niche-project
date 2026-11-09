@@ -1,0 +1,5 @@
+model,n_label_gene_cells,frac_sign_agree_ge3_of_4,n_big_effects,frac_big_effects_sign_agree_ge3_of_4,chance_ge3_of_4
+subtype only,6960,0.5295977011494253,1740,0.6505747126436782,0.3125
+additive: fractions,6960,0.618103448275862,1740,0.7896551724137931,0.3125
+additive: subtype + fractions,6960,0.6415229885057471,1740,0.8235632183908046,0.3125
+NCEM-linear (ridge per subtype on fractions),6960,0.644683908045977,1740,0.8247126436781609,0.3125

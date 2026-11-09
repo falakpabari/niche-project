@@ -1,0 +1,12 @@
+sherlock,vs,mean_diff,sd_diff,folds_sherlock_higher,n_folds
+retune,linear on neighbor fractions,-0.12225476066559078,0.06158677143898248,0,5
+retune,linear on subtype + neighbor fractions,-0.15043940684028306,0.07375192680751218,0,5
+retune,cell-type (myeloid subtype) only,0.1719199709702141,0.20574584689835662,4,5
+retune_set,linear on neighbor fractions,-0.1185309954257054,0.049810367677022724,0,5
+retune_set,linear on subtype + neighbor fractions,-0.14671564160039768,0.06178787176476024,0,5
+retune_set,cell-type (myeloid subtype) only,0.1756437362100995,0.1912452867042282,4,5
+retune_dose,linear on neighbor fractions,-0.22599603243263733,,0,1
+retune_dose,linear on subtype + neighbor fractions,-0.27495065616172387,,0,1
+retune_dose,cell-type (myeloid subtype) only,-0.1651315655610618,,0,1
+retune_set,retune (pair labels),0.0037237652398853793,0.015682506092412087,2,5
+retune_set,retune: train-minus-test gap,-0.018410073551362354,0.014788289365782687,0,5
