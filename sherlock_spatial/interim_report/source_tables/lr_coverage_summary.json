@@ -1,0 +1,18 @@
+{
+ "n_interactions_cellchatdb_human": 3233,
+ "n_ligand_in_panel": 210,
+ "n_receptor_in_panel": 209,
+ "n_cognate_pairs_both_in_panel": 34,
+ "n_unique_ligands": 23,
+ "n_unique_receptors": 25,
+ "by_annotation": {
+  "Cell-Cell Contact": 21,
+  "Secreted Signaling": 11,
+  "Non-protein Signaling": 2
+ },
+ "pairs_with_myeloid_receptor_ge5pct": 28,
+ "unique_myeloid_receptors_ge5pct": 20,
+ "pairs_with_myeloid_receptor_ge10pct": 19,
+ "unique_myeloid_receptors_ge10pct": 13,
+ "panel_size": 348
+}

@@ -1,0 +1,121 @@
+PASS annotated cells: shown 729307, from CSV 7.293e+05
+PASS myeloid cells with a neighbor: shown 163469, from CSV 1.635e+05
+PASS myeloid SNU25: shown 85287, from CSV 8.529e+04
+PASS myeloid SNU21: shown 34321, from CSV 3.432e+04
+PASS myeloid SNU18: shown 23454, from CSV 2.345e+04
+PASS myeloid SNU33: shown 20407, from CSV 2.041e+04
+PASS sections: shown 7, from CSV 7
+PASS patients: shown 4, from CSV 4
+PASS mean degree (cell-weighted, rounded to 0.1): shown 5.8, from CSV 5.8
+PASS mean degree (unweighted, rounded to 0.1): shown 5.8, from CSV 5.8
+PASS isolated cells below 1% (max fraction): shown 0.01, from CSV 0.007444
+PASS myeloid-state genes: shown 63, from CSV 63
+PASS other panel genes: shown 285, from CSV 285
+PASS non-myeloid share 56%: shown 0.56, from CSV 0.5638
+PASS oligodendrocyte mean fraction: shown 0.18, from CSV 0.1793
+PASS neoplastic mean fraction: shown 0.13, from CSV 0.1291
+PASS OPC mean fraction: shown 0.01, from CSV 0.01441
+PASS supported pairs at 0.1: shown 14, from CSV 14
+PASS supported pairs at 0.2: shown 6, from CSV 6
+PASS supported pairs at 0.3: shown 1, from CSV 1
+PASS possible pairs (36): shown 36, from CSV 36
+PASS overlap low end 12%: shown 0.12, from CSV 0.1232
+PASS overlap high end 28%: shown 0.28, from CSV 0.281
+PASS patient-wide lowfrac flag in NE: shown 0.27, from CSV 0.2716
+PASS patient-wide lowfrac flag in IFN: shown 0.19, from CSV 0.1902
+PASS patient-wide lowfrac flag in BS: shown 0.17, from CSV 0.1697
+PASS n_interactions_cellchatdb_human: shown 3233, from CSV 3233
+PASS n_cognate_pairs_both_in_panel: shown 34, from CSV 34
+PASS n_unique_ligands: shown 23, from CSV 23
+PASS n_unique_receptors: shown 25, from CSV 25
+PASS pairs_with_myeloid_receptor_ge10pct: shown 19, from CSV 19
+PASS pairs_with_myeloid_receptor_ge5pct: shown 28, from CSV 28
+PASS ceiling min 0.84: shown 0.84, from CSV 0.8387
+PASS ceiling max 0.94: shown 0.94, from CSV 0.9419
+PASS labels per fold min 16: shown 16, from CSV 16
+PASS labels per fold max 20: shown 20, from CSV 20
+PASS fold 0 ceiling lowfrac: shown 0.916, from CSV 0.9156
+PASS fold 0 ceiling avgcomp: shown 0.906, from CSV 0.9058
+PASS flat r between control definitions: shown 0.88, from CSV 0.8756
+PASS mean abs difference: shown 0.2, from CSV 0.1995
+PASS mean abs effect (lowfrac): shown 0.36, from CSV 0.3559
+PASS cell-type (myeloid subtype) only placebo=False lowfrac r: shown 0.51, from CSV 0.5087
+PASS   sd: shown 0.16, from CSV 0.1551
+PASS   fraction of ceiling: shown 0.56, from CSV 0.5574
+PASS cell-type (myeloid subtype) only placebo=False avgcomp r: shown 0.5, from CSV 0.4967
+PASS   sd: shown 0.15, from CSV 0.1493
+PASS   fraction of ceiling: shown 0.56, from CSV 0.5555
+PASS linear on neighbor fractions placebo=False lowfrac r: shown 0.8, from CSV 0.8029
+PASS   sd: shown 0.02, from CSV 0.01776
+PASS   fraction of ceiling: shown 0.88, from CSV 0.8834
+PASS linear on neighbor fractions placebo=False avgcomp r: shown 0.8, from CSV 0.801
+PASS   sd: shown 0.01, from CSV 0.01426
+PASS   fraction of ceiling: shown 0.9, from CSV 0.8993
+PASS linear on subtype + neighbor fractions placebo=False lowfrac r: shown 0.83, from CSV 0.8311
+PASS   sd: shown 0.02, from CSV 0.01744
+PASS   fraction of ceiling: shown 0.91, from CSV 0.9143
+PASS linear on subtype + neighbor fractions placebo=False avgcomp r: shown 0.83, from CSV 0.8262
+PASS   sd: shown 0.02, from CSV 0.01504
+PASS   fraction of ceiling: shown 0.93, from CSV 0.9274
+PASS linear on neighbor fractions placebo=True lowfrac r: shown -0.07, from CSV -0.06832
+PASS   sd: shown 0.04, from CSV 0.03684
+PASS   fraction of ceiling: shown -0.07, from CSV -0.07443
+PASS linear on neighbor fractions placebo=True avgcomp r: shown -0.01, from CSV -0.005717
+PASS   sd: shown 0.07, from CSV 0.0712
+PASS   fraction of ceiling: shown -0.01, from CSV -0.008881
+PASS linear on subtype + neighbor fractions placebo=True lowfrac r: shown 0.45, from CSV 0.4465
+PASS   sd: shown 0.2, from CSV 0.2038
+PASS   fraction of ceiling: shown 0.49, from CSV 0.4882
+PASS linear on subtype + neighbor fractions placebo=True avgcomp r: shown 0.43, from CSV 0.4312
+PASS   sd: shown 0.22, from CSV 0.2225
+PASS   fraction of ceiling: shown 0.48, from CSV 0.4791
+PASS baseline difference between controls (cell-type (myeloid subtype) only) at most 0.01: shown 0.0, from CSV 0.01204
+PASS baseline difference between controls (linear on neighbor fractions) at most 0.01: shown 0.0, from CSV 0.001918
+PASS baseline difference between controls (linear on subtype + neighbor fractions) at most 0.01: shown 0.0, from CSV 0.00487
+PASS SHERLOCK v1 lowfrac held-out r: shown 0.612, from CSV 0.6123
+PASS SHERLOCK v1 lowfrac fraction: shown 0.67, from CSV 0.6688
+PASS SHERLOCK retune lowfrac held-out r: shown 0.567, from CSV 0.5674
+PASS SHERLOCK retune lowfrac fraction: shown 0.62, from CSV 0.6197
+PASS SHERLOCK retune_dose lowfrac held-out r: shown 0.564, from CSV 0.5636
+PASS SHERLOCK retune_dose lowfrac fraction: shown 0.62, from CSV 0.6156
+PASS SHERLOCK v1 avgcomp held-out r: shown 0.586, from CSV 0.586
+PASS SHERLOCK v1 avgcomp fraction: shown 0.65, from CSV 0.6469
+PASS SHERLOCK retune avgcomp held-out r: shown 0.585, from CSV 0.5854
+PASS SHERLOCK retune avgcomp fraction: shown 0.65, from CSV 0.6463
+PASS SHERLOCK retune_dose avgcomp held-out r: shown 0.534, from CSV 0.5336
+PASS SHERLOCK retune_dose avgcomp fraction: shown 0.59, from CSV 0.5891
+PASS SHERLOCK v1 difference between controls rounds to 0.02 or 0.03: shown 0.025, from CSV 0.02637
+PASS SHERLOCK retune difference between controls rounds to 0.02 or 0.03: shown 0.025, from CSV 0.01801
+PASS SHERLOCK retune_dose difference between controls rounds to 0.02 or 0.03: shown 0.025, from CSV 0.03004
+PASS SHERLOCK v1 train r 0.85: shown 0.85, from CSV 0.8524
+PASS gap retune lowfrac (0.28 to 0.29): shown 0.285, from CSV 0.2851
+PASS gap retune avgcomp (0.28 to 0.29): shown 0.285, from CSV 0.2779
+PASS SHERLOCK placebo held-out r min about -0.17: shown -0.17, from CSV -0.1652
+PASS SHERLOCK placebo held-out r max 0.08: shown 0.08, from CSV 0.08264
+PASS SHERLOCK real fraction min 59%: shown 0.59, from CSV 0.5891
+PASS SHERLOCK real fraction max 67%: shown 0.67, from CSV 0.6688
+PASS PC1 variance 8.9%: shown 0.089, from CSV 0.089
+PASS PC2 variance 6.9%: shown 0.069, from CSV 0.069
+PASS 5-fold retune held-out r mean 0.68: shown 0.68, from CSV 0.681
+PASS 5-fold retune held-out r sd 0.07: shown 0.07, from CSV 0.069
+PASS 5-fold retune fraction of ceiling 0.75: shown 0.75, from CSV 0.75
+PASS 5-fold retune fraction sd 0.08: shown 0.08, from CSV 0.08
+PASS 5-fold retune train-minus-test gap 0.16: shown 0.16, from CSV 0.156
+PASS 5-fold retune gap sd 0.07: shown 0.07, from CSV 0.069
+PASS 5-fold retune, number of folds: shown 5, from CSV 5
+PASS 5-fold retune, number of runs (5 folds x 3 seeds): shown 15, from CSV 15
+PASS retune minus ridge on fractions, mean difference 0.12: shown -0.12, from CSV -0.1223
+PASS retune minus ridge on subtype + fractions, mean difference 0.15: shown -0.15, from CSV -0.1504
+PASS folds in which retune beats ridge on fractions (0 of 5): shown 0, from CSV 0
+PASS folds in which retune beats ridge on subtype + fractions (0 of 5): shown 0, from CSV 0
+PASS folds in which retune beats cell-type only (4 of 5): shown 4, from CSV 4
+PASS pairwise products, lowfrac, additive: fractions: gain positive in all 5 folds: shown 5, from CSV 5
+PASS pairwise products, lowfrac, additive: subtype + fractions: gain positive in all 5 folds: shown 5, from CSV 5
+PASS pairwise products, avgcomp, additive: fractions: gain positive in all 5 folds: shown 5, from CSV 5
+PASS pairwise products, avgcomp, additive: subtype + fractions: gain positive in all 5 folds: shown 5, from CSV 5
+PASS mean gain from pairwise products, lower end 0.006: shown 0.006, from CSV 0.006071
+PASS mean gain from pairwise products, upper end 0.016: shown 0.016, from CSV 0.01554
+PASS pairwise products added (36): shown 36, from CSV 36
+PASS neighbor fractions (9): shown 9, from CSV 9
+
+119 of 119 checks pass

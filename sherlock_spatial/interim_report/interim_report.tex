@@ -1,0 +1,105 @@
+\documentclass[10pt]{article}
+\usepackage[margin=0.8in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{microtype}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage[font=small,skip=2pt]{caption}
+\usepackage[hidelinks]{hyperref}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{2pt}
+\setlength{\textfloatsep}{4pt plus 2pt}\setlength{\floatsep}{4pt plus 2pt}\setlength{\intextsep}{4pt plus 2pt}
+\newcommand{\hd}[1]{\vspace{3pt}\par\noindent{\large\bfseries #1}\par\vspace{0pt}}
+\begin{document}
+\begin{center}
+{\large\bfseries Treating spatial neighborhoods as interventions: extending SHERLOCK to estimate niche effects on glioblastoma myeloid cells}\\[3pt]
+Falak Pabari, MS Computer Science, Azizi Lab \quad COMS 4762 interim report
+\end{center}
+
+\hd{Introduction}
+Microglia and macrophages in glioblastoma look different depending on what surrounds them. Either the neighbors change the cell, or cells in certain states end up in certain places. A second question is whether neighbor types that sit together act additively on a myeloid cell, or whether some combinations do something the single types do not.
+
+The data are the Xenium glioblastoma atlas of Sonpatki et al.\ \cite{sonpatki}, 729,307 annotated cells from four patients measured with a 348-gene panel.
+
+My approach has three parts. First, I treat the neighborhood of a myeloid cell as a perturbation and use SHERLOCK \cite{sherlock}, a variational autoencoder built for perturbation screens, in which control cells define a baseline state, each perturbation is a sparse shift of that state, and a pair of perturbations is a scaled sum of the two shifts plus an interaction term. Second, I compare it with simple baselines and a shuffled-neighborhood placebo; NCEM \cite{ncem} and SIMVI \cite{simvi} are next, and TERRA \cite{terra} stays on the list from the proposal. Third, since tissue has no untreated cells, I use two definitions of a control cell and check how much the answer depends on the choice.
+
+\hd{Data}
+I use seven Xenium sections from four patients: SNU18, SNU21, SNU25 (four sections: S1, S2, S5 and S34) and SNU33. The authors' panel table assigns 63 of the 348 genes to myeloid states, and I treat the other 285 as candidate spillover genes, meaning transcripts of neighboring cells that end up in a cell's own counts. I keep the myeloid and microglia cells that have at least one annotated neighbor, which gives 163,469 cells (SNU25 85,287, SNU21 34,321, SNU18 23,454, SNU33 20,407). Counts are scaled to 10,000 per cell and log2 transformed with a pseudocount of one. Neighbors come from a Delaunay graph with edges longer than 50 microns removed, which gives a mean degree of 5.8 and under 1\% isolated cells. Figure~1a shows the cell types per patient.
+
+\begin{figure}[!htbp]
+\centering\includegraphics[width=0.7\textwidth]{figures/fig_eda.pdf}
+\caption{Myeloid and microglia cells. (a) Cells per major type and patient (log scale). (b) Non-myeloid fraction of a cell's neighbors. (c, d) PCA of log2 CP10K expression (348 genes), colored by patient and by dominant non-myeloid neighbor type.}
+\end{figure}
+
+For each myeloid cell I compute the fraction of its annotated neighbors that belong to each non-myeloid type. On average 56\% of a myeloid cell's neighbors are non-myeloid. The most common neighbors are oligodendrocytes (mean fraction 0.18) and neoplastic cells (0.13), and OPCs are rare (0.01). A neighbor type counts as present at a fraction of at least 0.1. A cell's label is its two most abundant present types, written A+B, a single present type, or none. Of the 36 possible pairs, 14 have at least 200 cells in at least 3 patients at this threshold. Table~1 shows that this falls to 6 and 1 at thresholds of 0.2 and 0.3, so the cutoff decides what counts as a combination.
+
+\begin{table}[!htbp]
+\centering\small
+\begin{tabular}{lccc}\toprule
+presence threshold & 0.1 & 0.2 & 0.3\\\midrule
+pairs with at least 200 cells in at least 3 patients (of 36) & 14 & 6 & 1\\\bottomrule
+\end{tabular}
+\caption{Support for two-type pair labels at three presence thresholds.}
+\end{table}
+
+I define a control in two ways, each taking the lowest 10\% within strata of patient, anatomical region and myeloid subtype (strata with fewer than 20 cells are skipped). The first takes the cells with the lowest total non-myeloid fraction, which I call lowfrac. The second takes the cells whose composition is closest to the patient average, which I call avgcomp. They pick largely different cells: only 12 to 28\% of lowfrac controls are also avgcomp controls. If I flag the lowest 10\% patient-wide instead of within strata, 27\% of the cells in the necrotic region (NE), 19\% in IFN and 17\% in BS are flagged. Having few non-myeloid neighbors therefore concentrates in a few regions and is close to being a niche of its own.
+
+Of 3,233 human CellChatDB interactions, 34 cognate pairs have both genes on the panel (23 ligands and 25 receptors), and 19 involve a receptor detected in at least 10\% of myeloid cells (28 at 5\%). That is right at the threshold of about 20 pairs I set in the proposal for preferring a set encoder over ligand-receptor weighting, so that choice is still open.
+
+In a PCA of the myeloid cells, PC1 and PC2 explain 8.9\% and 6.9\% of the variance. They separate the patients partly (Figure~1c) and do not separate the cells by dominant neighbor type (Figure~1d), so neighbor type is not the main axis of variation in the 348 genes.
+
+\hd{Methods}
+The task is on SNU21. I hold out whole spatial tiles of a 5 by 5 grid until 20\% of the cells are held out, which gives five folds, with the same helper and settings as my other project. For each label with at least 30 held-out cells (16 to 20 per fold), the observed effect is the mean log2 CP10K expression of its held-out cells minus that of the held-out controls. A model is scored by the Pearson $r$ between predicted and observed effects over all labels and 348 genes. I report $r$ raw and as a fraction of a noise ceiling: the held-out cells are split into random halves, the effects of the two halves are correlated, and the Spearman-Brown correction gives the ceiling, which is 0.84 to 0.94 across folds.
+
+The baselines are fit on the training cells and predict log2 CPM per cell, and effects are computed from the predictions in the same way. They are cell-type only (the mean expression of the myeloid subtype), ridge regression on the nine neighbor fractions, and ridge on subtype plus the fractions (alpha 1). For the interaction test I add the 36 pairwise products of the nine fractions to the ridge features. For the placebo I permute the training cells' neighborhoods among the training cells and keep the true neighborhoods for the held-out cells.
+
+I checked the pipeline on SHERLOCK's Norman example at a reduced 60 of 500 epochs. For the spatial data I use combinatorial mode with synergy, pair labels from the top two neighbor types, and all 348 genes. The first setting, v1, trains for 300 epochs with an L0 weight of 0.1 and no validation split. The retune takes a validation block from the training region (15\% of the training cells), picks the epoch with the best validation effect $r$, and uses stronger regularization (L0 weight 0.5, penalties of 1e-2, KL weight 2). SHERLOCK has no per-cell dose input, so I added one: for a pair-labelled cell the scale of each parent is its neighbor fraction divided by the mean fraction among cells carrying that type, clipped to 0 to 2, and it is set to 1 at evaluation. The retune was also run on all five folds with three seeds (lowfrac controls only), averaged over seeds within a fold. The spillover gene masks are built but not applied yet.
+
+\hd{Preliminary results}
+Table~2 gives the five-fold results on SNU21 for the baselines and the fold 0 results for SHERLOCK, one seed of SHERLOCK on fold 0, and the retune over all five folds with three seeds (Figure~2 adds the placebos). Ridge on the neighbor fractions reaches $r$ of 0.80 (88\% of the ceiling) with a standard deviation of 0.02 over folds, ridge on subtype plus fractions 0.83 (91\%), and the cell-type-only model 0.50 $\pm$ 0.15 (56\%) with avgcomp controls. Shuffling the neighborhoods takes the fractions model to about zero ($-$0.07 and $-$0.01 for lowfrac and avgcomp) and SHERLOCK to about zero as well (between $-$0.17 and 0.08 on held-out cells), so both use real neighborhood information. The shuffled subtype plus fractions model keeps 0.45 and 0.43 ($\pm$ 0.20 and 0.22), which is about what subtype alone gives.
+
+\begin{table}[!htbp]
+\centering\footnotesize
+\begin{tabular}{lcc}\toprule
+ & controls: lowfrac & controls: avgcomp\\\midrule
+cell-type only (5 folds) & 0.51 $\pm$ 0.16 (0.56) & 0.50 $\pm$ 0.15 (0.56)\\
+ridge on fractions (5 folds) & 0.80 $\pm$ 0.02 (0.88) & 0.80 $\pm$ 0.01 (0.90)\\
+ridge on subtype + fractions (5 folds) & 0.83 $\pm$ 0.02 (0.91) & 0.83 $\pm$ 0.02 (0.93)\\
+SHERLOCK v1 (fold 0, one seed) & 0.612 (0.67) & 0.586 (0.65)\\
+SHERLOCK retune (fold 0, one seed) & 0.567 (0.62) & 0.585 (0.65)\\
+SHERLOCK retune + dose (fold 0, one seed) & 0.564 (0.62) & 0.534 (0.59)\\
+SHERLOCK retune (5 folds, 3 seeds) & 0.68 $\pm$ 0.07 (0.75) & not run\\\bottomrule
+\end{tabular}
+\caption{Held-out effect $r$ on SNU21 spatial-block holdouts, mean $\pm$ sd over folds (for SHERLOCK over the per-fold means of three seeds); the fraction of the noise ceiling is in brackets. The ceiling on fold 0 is 0.916 (lowfrac) and 0.906 (avgcomp).}
+\end{table}
+
+\begin{figure}[!htbp]
+\centering\includegraphics[width=0.64\textwidth]{figures/fig_results.pdf}
+\caption{Held-out effect $r$ as a fraction of the noise ceiling on SNU21, for both control definitions (dark: lowfrac, light: avgcomp). Values are those of Table 2 (baselines: mean and sd over five folds; SHERLOCK: fold 0 with one seed, and the retune over five folds and three seeds with lowfrac controls only).}
+\end{figure}
+
+On fold 0, SHERLOCK reaches 0.53 to 0.61 (59 to 67\% of the ceiling), and it overfits: v1 has a training $r$ of 0.85 against 0.61 held out, and the retune left a gap of 0.28 to 0.29. Over all five folds and three seeds the retune reaches 0.68 $\pm$ 0.07 (0.75 $\pm$ 0.08 of the ceiling, lowfrac controls), and the gap between training and held-out $r$ is 0.16 $\pm$ 0.07, so the overfitting narrowed. SHERLOCK still trails the ridge models. It is lower than the ridge on fractions by 0.12 and than the ridge on subtype plus fractions by 0.15 in $r$, in all five folds, and higher than the cell-type-only model in four of five.
+
+The linear model nearly saturates the ceiling. A ridge regression on subtype and neighbor fractions reaches 91\% of it, which is early evidence that the effect of the neighborhood on a myeloid cell is close to additive in the fractions once subtype is known. Adding the pairwise products of the neighbor fractions to the ridge models gains 0.006 to 0.016 in held-out $r$ on average (both additive models and both controls, ridge penalty 1), and the gain is positive in all five folds. It is small but consistent, so there is a weak interaction signal that the additive model misses.
+
+The control definition adds the same per-gene offset to every label's effect, so the contrasts between labels are unchanged by construction. The offset is not small: the observed effects under the two definitions correlate at $r$ of 0.88, and their mean absolute difference is 0.20 against a mean absolute effect of 0.36. The scores hardly move: the three real baselines differ by 0.01 or less between the two definitions and SHERLOCK by 0.02 to 0.03, so the choice of control does not drive the results above.
+
+One correction to my week 1 notes. I wrote that the cell-type-only baseline already reaches 0.72 to 0.73. That was fold 0 only, the most favorable of the five folds, and the five-fold mean is 0.50.
+
+\hd{Next steps}
+I will add the set-composition extension, in which all present neighbor types enter with their fractions as doses, and NCEM and SIMVI baselines on the same folds (SIMVI is already trained for SNU21). I will also apply the spillover masks (top 10 markers per neighbor type, and the 285 non-myeloid-state genes) and recompute everything, and then run leave-one-patient-out with a check that effects keep the same sign in at least three of four patients. The set transformer only happens if set composition beats the linear model.
+
+Four things have already caused trouble. The pair-label threshold changes how many pairs exist (14, 6 or 1). Controls with few non-myeloid neighbors are themselves a niche. SHERLOCK overfits, less after the retune (a gap of 0.16 over five folds) but not gone. And only 63 of the 348 panel genes are assigned to myeloid states, so the myeloid-specific part of the response is narrow.
+
+\hd{Question for reviewers}
+The additive ridge reaches 91\% of the ceiling and pairwise products add about 0.01 consistently. Is that gain worth a model built around interactions, or is the right conclusion that the effect is additive to within noise?
+
+\begin{thebibliography}{9}\scriptsize
+\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}
+\bibitem{sherlock} Zhang, M., Myers, J. D., Shi, L. et al. SHERLOCK: Structured representation learning and causal inference of downstream perturbation effects. \emph{bioRxiv} (2026). \url{https://doi.org/10.64898/2026.09.25.754573}
+\bibitem{sonpatki} Sonpatki, P., Park, H. J., Xing, Y. L. et al. A spatially resolved human glioblastoma atlas reveals distinct cellular and molecular patterns of anatomical niches. \emph{Nat. Commun.} (2026). \url{https://doi.org/10.1038/s41467-026-69716-2}
+\bibitem{ncem} Fischer, D. S., Schaar, A. C. \& Theis, F. J. Modeling intercellular communication in tissues using spatial graphs of cells. \emph{Nat. Biotechnol.} \textbf{41}, 332--336 (2023). \url{https://doi.org/10.1038/s41587-022-01467-z}
+\bibitem{simvi} Dong, M., Su, D. G., Kluger, H., Fan, R. \& Kluger, Y. SIMVI disentangles intrinsic and spatial-induced cellular states in spatial omics data. \emph{Nat. Commun.} \textbf{16}, 2990 (2025). \url{https://doi.org/10.1038/s41467-025-58089-7}
+\bibitem{terra} Birk, S., Sanian, M. V., Vahidi, A. et al. Multi-scale modeling of human tissues from spatial transcriptomics with TERRA. \emph{bioRxiv} (2026). \url{https://doi.org/10.64898/2026.07.29.741565}
+\end{thebibliography}
+\end{document}

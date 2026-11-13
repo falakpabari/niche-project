@@ -1,0 +1,96 @@
+{
+ "agreement": {
+  "n_labels": 20,
+  "n_controls_lowfrac": 4743,
+  "n_controls_avgcomp": 3618,
+  "n_cells_in_both": 618,
+  "flat_r_between_definitions": 0.8756426871373854,
+  "per_label_r_median": 0.8905328444439287,
+  "per_label_r_min": 0.4709603614206544,
+  "mean_abs_effect_lowfrac": 0.3559229570330894,
+  "mean_abs_effect_avgcomp": 0.3656591688720132,
+  "mean_abs_diff": 0.19953039205009362
+ },
+ "folds": {
+  "lowfrac_rep0": {
+   "n_cells": 29047,
+   "n_held": 5776,
+   "n_controls": 4743,
+   "n_controls_held": 1373,
+   "n_labels": 20,
+   "ceiling_sb": 0.9155776479522741
+  },
+  "lowfrac_rep1": {
+   "n_cells": 29047,
+   "n_held": 6673,
+   "n_controls": 4743,
+   "n_controls_held": 1029,
+   "n_labels": 19,
+   "ceiling_sb": 0.8996105436743379
+  },
+  "lowfrac_rep2": {
+   "n_cells": 29047,
+   "n_held": 6105,
+   "n_controls": 4743,
+   "n_controls_held": 789,
+   "n_labels": 17,
+   "ceiling_sb": 0.9361257529044508
+  },
+  "lowfrac_rep3": {
+   "n_cells": 29047,
+   "n_held": 5603,
+   "n_controls": 4743,
+   "n_controls_held": 1047,
+   "n_labels": 16,
+   "ceiling_sb": 0.8543316485063517
+  },
+  "lowfrac_rep4": {
+   "n_cells": 29047,
+   "n_held": 6321,
+   "n_controls": 4743,
+   "n_controls_held": 827,
+   "n_labels": 20,
+   "ceiling_sb": 0.941880018647188
+  },
+  "avgcomp_rep0": {
+   "n_cells": 27648,
+   "n_held": 5279,
+   "n_controls": 3618,
+   "n_controls_held": 888,
+   "n_labels": 20,
+   "ceiling_sb": 0.9057561958929006
+  },
+  "avgcomp_rep1": {
+   "n_cells": 27648,
+   "n_held": 6377,
+   "n_controls": 3618,
+   "n_controls_held": 819,
+   "n_labels": 20,
+   "ceiling_sb": 0.8879055838244564
+  },
+  "avgcomp_rep2": {
+   "n_cells": 27648,
+   "n_held": 5859,
+   "n_controls": 3618,
+   "n_controls_held": 660,
+   "n_labels": 19,
+   "ceiling_sb": 0.891725149297018
+  },
+  "avgcomp_rep3": {
+   "n_cells": 27648,
+   "n_held": 5536,
+   "n_controls": 3618,
+   "n_controls_held": 975,
+   "n_labels": 17,
+   "ceiling_sb": 0.8386621564927037
+  },
+  "avgcomp_rep4": {
+   "n_cells": 27648,
+   "n_held": 5972,
+   "n_controls": 3618,
+   "n_controls_held": 530,
+   "n_labels": 20,
+   "ceiling_sb": 0.9348402490688759
+  }
+ }
+}
