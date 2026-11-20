@@ -1,0 +1,6 @@
+layout,position_error_um,neighbor_hit_rate
+true coordinates,0.0,0.8583752193557097
+random layout,453.7398849423871,0.002708497105695705
+"FR, true Delaunay graph",387.6805050552251,0.27073913941097527
+"Kamada-Kawai, true Delaunay graph",22.91664931675945,0.9111760245201966
+"FR, expression kNN graph (k=6)",445.25992142220355,0.0073477214797875124
