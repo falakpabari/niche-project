@@ -1,0 +1,178 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{times}
+\usepackage[T1]{fontenc}
+\usepackage{graphicx,booktabs,array,amsmath,microtype,float}
+\usepackage[numbers,sort&compress]{natbib}
+\usepackage[font=footnotesize,labelfont=bf,skip=2pt]{caption}
+\usepackage[hidelinks]{hyperref}
+\setlength{\parskip}{0pt}\setlength{\parindent}{1.2em}
+\makeatletter\def\@listi{\leftmargin\leftmargini\topsep2pt\parsep0pt\itemsep0pt\partopsep0pt}\makeatother
+\renewcommand{\topfraction}{0.9}\renewcommand{\bottomfraction}{0.8}\renewcommand{\textfraction}{0.08}\renewcommand{\floatpagefraction}{0.75}
+\input{numbers.tex}
+\newcommand{\pc}{\%}
+\newcommand{\attempt}[1]{\paragraph{Attempt: #1.}}
+\newcommand{\verdict}[1]{\textit{Verdict: #1.}}
+\title{\vspace{-1.2em}Estimating tissue niche effects for dissociated myeloid cells:\\ what worked, what did not, and how we checked\\[2pt]\large Progress report for the meeting with Josh, November 20}
+\author{Falak Pabari}
+\date{}
+\begin{document}
+\maketitle\vspace{-1.5em}
+\begin{abstract}\noindent
+We ask whether the tissue niche of a myeloid cell can be estimated from its expression alone, so that dissociated single-cell atlases, which lost the tissue, can carry a niche effect. Using four glioblastoma patients profiled by Xenium with matched scRNA, we find that an expression encoder recovers the SIMVI spatial shift at \nencLo{} to \nencHi{}\pc{} of the split-half noise ceiling on every patient, beats kNN regression and optimal transport, and keeps signal on held-out sections. Transfer to real scRNA works at the distribution level once an MMD term aligns the platforms. Split conformal intervals plus an outlier flag give abstention: the flag marks \nflagLo{} to \nflagHi{}\pc{} of scRNA cells. Four things failed: discrete niches, optimal transport with tissue geometry, transport entropy as a shift detector, and a transcript-depth explanation for SNU33. Several results are single seed or scored on their own labels, and we say so where they appear.
+\end{abstract}
+
+\section{Introduction}
+Microglia and macrophages in glioblastoma change state with their neighborhood. Spatial platforms measure that neighborhood directly, but for a few hundred genes and a few patients. Dissociated atlases such as GBmap cover many more patients with the whole transcriptome, but a cell's position is lost \cite{sonpatki2026}. Our question is whether a niche effect learned where tissue is intact can be carried to cells where it is not, and how far we can trust it when we do.
+
+ENVI and Nicheformer also move spatial information onto dissociated cells \cite{envi2025,nicheformer2025}. They predict a niche descriptor or a niche label. We instead carry an estimated effect of the niche on expression, the spatial-induced latent state from SIMVI \cite{simvi2025}, report every result against a noise ceiling, and let the method abstain. ENVI is not yet a baseline here (Section~\ref{sec:weak}).
+
+The proposal had three aims. Aim~1 mapped dissociated cells onto tissue by optimal transport with the tissue graph as a geometric prior. After testing, the method of Aim~1 changed from transport to an encoder (Section~\ref{sec:results}). The abstention part of Aim~2 was run (conformal intervals and the outlier flag, Section~\ref{sec:results}); the unreprogrammed-cell analysis of Aim~2 and Aim~3 have not been run.
+
+\section{Data and setup}
+We use the four Xenium patients of the atlas of Sonpatki et al.\ \cite{sonpatki2026} with the authors' cell labels, a 348-gene panel, and matched scRNA from the atlas, restricted to myeloid and microglia cells (Table~\ref{tab:data}). We build Delaunay graphs with edges longer than 50 \textmu m removed \cite{squidpy2022}, which gives a mean of \ndegDelaunay{} neighbors. We did not use a fixed radius: cell spacing differs by a factor of \nspacingRatio{} between patients (radius-50 mean degree from \ndegRadiusMin{} to \ndegRadiusMax{}), so the same radius means a different neighborhood in each patient. Holdouts are spatial blocks (a 5 by 5 tile grid held out until about a fifth of cells are left out) or random cells, with five repeats.
+
+\begin{table}[!htbp]\centering\small
+\begin{tabular}{lrrrr}\toprule
+Patient & Xenium sections & Annotated cells & Myeloid cells & scRNA myeloid cells\\\midrule
+SNU18 & 1 & \ncellsEighteenP{} & \nmyelEighteenP{} & \nscrnaEighteenP{}\\
+SNU21 & 1 & \ncellsTwentyoneP{} & \nmyelTwentyoneP{} & \nscrnaTwentyoneP{}\\
+SNU25 & 4 & \ncellsTwentyfiveP{} & \nmyelTwentyfiveP{} & \nscrnaTwentyfiveP{}\\
+SNU33 & 1 & \ncellsThirtythreeP{} & \nmyelThirtythreeP{} & \nscrnaThirtythreeP{}\\\midrule
+Total & \nnSections{} & \ncellsTotal{} & \nmyelTotal{} & \\\bottomrule
+\end{tabular}
+\caption{Data. Counts of annotated Xenium cells and myeloid cells are from the preparation log of each section; scRNA counts are the myeloid cells of the matched patient. The shift analyses of SNU25 use section S34 only.}\label{tab:data}
+\end{table}
+
+\begin{figure}[!htbp]\centering\includegraphics[width=0.9\textwidth]{figures/fig1_overview.png}
+\caption{Study overview. \textbf{a}, SNU21 section; myeloid cells are colored by the magnitude of their SIMVI spatial shift, other cells (25\pc{} sample) are grey; the red square marks the window in b. \textbf{b}, the Delaunay graph (edges up to 50 \textmu m) on a 300 \textmu m window. \textbf{c}, the pipeline: an expression encoder trained on the SIMVI shift, an MMD term fit on the patient's scRNA during training, and split conformal prediction with an outlier flag at test time. Panels a and b come from one section and one SIMVI model.}\label{fig:overview}\end{figure}
+
+\section{Results as a sequence of attempts}\label{sec:results}
+We report the attempts in the order we made them. Ceilings are split-half reliabilities with the Spearman-Brown correction \cite{spearman1910,brown1910}; ``fraction of ceiling'' is mean held-out $R^2$ divided by the mean ceiling.
+
+\attempt{discrete niches}
+We expected composition niches from Leiden clustering, BANKSY and CellCharter to be stable units we could predict. The best silhouette of the default graph (Delaunay-50, five niches) is \nsilDefault{}, and all 56 graph and resolution settings lie between \nsilMin{} and \nsilMax{}. Niches from different graphs and patients agree only weakly, with an adjusted Rand index of \nariLo{} to \nariHi{} (Fig.~S1). \verdict{rejected; composition is a continuum, so we moved to continuous targets}
+
+\attempt{floor baselines on composition}
+On SNU21, predicting a cell's neighborhood composition from its cell type alone gives an $R^2$ of essentially zero, and kNN regression on expression gives \nfloorKnn{}. \verdict{worked as a floor; there is signal beyond cell type}
+
+\attempt{optimal transport with the tissue graph as a geometric prior}
+We mapped held-out cells onto 6{,}000 training landmarks by fused Gromov-Wasserstein transport (hierarchical, then flat), with the tissue graph as the structure term of weight $\alpha$ \cite{moscot2025}. We expected the structure to help. The best $R^2$ is at $\alpha$ near zero (\notRTwoBest{} at \notAlphaBest{}, against \notRTwoAtTenth{} at 0.1 and \notBalAtNine{} at 0.9 for the balanced version; kNN on the same landmarks gives \notKnnLandmarks{}). As a positive control we asked transport to recover cell coordinates: median error rises from \nlocErrLow{} \textmu m at $\alpha=0.02$ to \nlocErrHigh{} \textmu m at $\alpha=0.5$, so structure makes the recovery worse (Fig.~\ref{fig:ot}). The moscot solver gives plans that correlate \nmoscotCorrMin{} to \nmoscotCorrMax{} with ours, so this is a property of the data and not of our solver. On composition, transport is no better than kNN. \verdict{rejected, with a mechanism: the tissue graph adds nothing the expression does not already carry}
+
+\begin{figure}[!htbp]\centering\includegraphics[width=0.9\textwidth]{figures/fig4_ot_geometry.png}
+\caption{Why optimal transport with geometry fails (SNU21). \textbf{a}, held-out composition $R^2$ against the structure weight $\alpha$ for the unbalanced and balanced hierarchical runs (mean and s.d. over repeats; only SNU21 was swept over $\alpha$). \textbf{b}, positive control: median error of recovered cell coordinates under random holdout; the grey lines mark a random-landmark map and kNN. \textbf{c}, correlation between moscot's plan and ours at four settings.}\label{fig:ot}\end{figure}
+
+\attempt{a noise ceiling for each target}
+We split each cell's neighbors into two random halves and correlated the halves. The ceiling on composition is only \nceilComp{} ($\pm\,$\nceilCompSd{} over repeats), the ceiling on the SIMVI shift is \nceilShiftLo{} to \nceilShiftHi{} across patients, and the ceiling on LYNX pseudotime is \nceilLynx{} (Fig.~\ref{fig:ceiling}). Composition is a noisy target, because it is a proportion over about six neighbors. The shift is much less noisy. \verdict{revised; the ceiling changed our target from composition to the SIMVI shift}
+
+\begin{figure}[!htbp]\centering\includegraphics[width=0.9\textwidth]{figures/fig2_ceiling.png}
+\caption{Noise ceilings and recovery under spatial-block holdout. \textbf{a}, ceiling per target (mean and s.d. over five repeats). \textbf{b}, fraction of the ceiling reached by the encoder, kNN regression, optimal transport and a cell-type-only predictor. OT was run on the shift in SNU21 only, and LYNX pseudotime has a kNN result only.}\label{fig:ceiling}\end{figure}
+
+\attempt{SIMVI shift as the target, with an encoder from expression}
+We trained an MLP on expression to predict the SIMVI spatial shift and composition. On SNU21 it reaches \nEncBlockTwentyoneP{}\pc{} of the ceiling under block holdout and \nEncRandomTwentyoneP{}\pc{} under random holdout, against \nknnFullShiftBlock{}\pc{} and \nknnFullShiftRandom{}\pc{} for kNN and \notShiftBlock{}\pc{} and \notShiftRandom{}\pc{} for optimal transport (the kNN of the landmark pipeline; the encoder script's kNN gives \nKnnBlockTwentyoneP{}\pc{} and \nKnnRandomTwentyoneP{}\pc{}). Transport is further below kNN on this smoother target than on composition. \verdict{worked}
+
+\attempt{per-patient replication}
+We trained a separate SIMVI model and encoder for each patient, because latents of separate models are not comparable. The encoder reaches \nEncBlockEighteenP{} and \nEncRandomEighteenP{}\pc{} of the ceiling on SNU18, \nEncBlockTwentyfiveP{} and \nEncRandomTwentyfiveP{}\pc{} on SNU25, and \nEncBlockThirtythreeP{} and \nEncRandomThirtythreeP{}\pc{} on SNU33 (block and random), while kNN reaches \nknnLo{} to \nknnHi{}\pc{} (Fig.~\ref{fig:replication}a). When we train on one SNU25 section and test on another, the encoder reaches \nheldEncLo{} to \nheldEncHi{}\pc{} of each section's composition ceiling, while kNN reaches \nheldKnnSOne{}, \nheldKnnSTwo{} and \nheldKnnSFive{}\pc{} and transport \nheldOtSOne{}, \nheldOtSTwo{} and \nheldOtSFive{}\pc{} on the three test sections (panel b). The encoder reads neighbor-type marker transcripts in a cell's own counts, so we also trained it on the 284 genes SIMVI never saw: it keeps \ndisjBlockTwentyoneP{} to \ndisjRandomTwentyoneP{}\pc{} of the ceiling on SNU21 and \ndisjBlockThirtythreeP{} to \ndisjRandomThirtythreeP{}\pc{} on SNU33 (panel c). The shift is predicted partly from the same genes SIMVI used, so this control matters. \verdict{worked on all four patients; the held-out-section result is within one patient}
+
+\begin{figure}[!htbp]\centering\includegraphics[width=0.9\textwidth]{figures/fig3_replication.png}
+\caption{Replication and generalization. \textbf{a}, fraction of each patient's own shift ceiling for the encoder, kNN regression and (SNU21 only) optimal transport, block and random holdout; error bars are s.d. over five repeats. \textbf{b}, train on one SNU25 section and test on another; fraction of the test section's composition ceiling. \textbf{c}, encoder fraction of the shift ceiling with all 347 shared genes and with the 284 genes SIMVI never saw.}\label{fig:replication}\end{figure}
+
+\attempt{LYNX pseudotime as a second target}
+LYNX pseudotime has a ceiling of \nceilLynx{}, so it is almost noiseless. We ran LYNX with H\&E patches and with a null query as a control, and kNN regression recovers \nlynxKnnBlock{}\pc{} (block) and \nlynxKnnRandom{}\pc{} (random) of the ceiling; we did not train the encoder on this target. H\&E added nothing we can detect: the association of pseudotime with anatomical labels is $\eta^2=\netaHe{}$ with H\&E and \netaNullLo{} to \netaNullHi{} across three null seeds, and we have one H\&E seed (Fig.~S2). \verdict{not pursued}
+
+\attempt{cross-platform transfer with the SNU21 transport model}
+We applied the SNU21 transport model to the scRNA of each patient, using composition niches as a proxy target for the three patients with no true shift. For SNU18 the predicted niche shares match the Xenium shares (total variation \ntvEighteenP{} against \ntvRefEighteenP{} for held-out Xenium). For SNU21 and SNU25 they are biased (\ntvTwentyoneP{} and \ntvTwentyfiveP{} against \ntvRefTwentyoneP{} and \ntvRefTwentyfiveP{}). For SNU33 the model collapses: \ncollapsePred{}\pc{} of scRNA cells go to one niche that holds \ncollapseTrue{}\pc{} of Xenium cells, and the mean niche entropy is lower for scRNA (\nentScrnaThirtythreeP{}) than for held-out Xenium (\nentXenThirtythreeP{}) (niche count $k=4$). The model is confident and wrong. \verdict{rejected; entropy does not warn under platform shift}
+
+\attempt{encoder with an MMD term, per patient, on true targets}
+We added an MMD term \cite{gretton2012} between hidden features of Xenium and of the patient's scRNA. Without a domain term, predicted scRNA shifts sit \nagAllNoneTwentyoneP{} sd from the true Xenium shift on SNU21; with MMD, the distance over all cells is \nmmdAllLo{} to \nmmdAllHi{} sd across the four patients (Fig.~\ref{fig:transfer}). Inside matched subtypes a gap remains: \nmmdSubLo{} to \nmmdSubHi{} sd with plain MMD. Matching within subtypes brings it to \ncmmdSubLo{} to \ncmmdSubHi{} sd, but the subtype labels drive both that penalty and that metric, so this number is scored on the labels it uses. The true shift exists for SNU21 only; for the other three patients the reference is the predicted Xenium shift of the same patient, so those distances measure consistency across platforms and not accuracy. On the norm of the per-cell shift alone, MMD helps SNU21 and SNU33 but not SNU18 or SNU25 (Fig.~\ref{fig:transfer}c, one seed). \verdict{worked at the distribution level only; per-cell transfer is not claimed}
+
+\begin{figure}[!htbp]\centering\includegraphics[width=0.9\textwidth]{figures/fig5_transfer.png}
+\caption{Transfer to scRNA (encoder trained on Xenium; one seed for the per-cell panels a and c, three repeats for b). \textbf{a}, distribution of the per-cell shift norm for scRNA against Xenium (the true SIMVI shift for SNU21, the predicted shift for the others); the number in the legend is the one-dimensional Wasserstein distance over the Xenium s.d. \textbf{b}, distance to Xenium within matched subtypes, averaged over the latent dimensions (mean and s.d. over three repeats). \textbf{c}, the same Wasserstein distance on the shift norm against predicted Xenium cells for every patient, with the distance between two random halves of the Xenium cells as the value perfect transfer would give.}\label{fig:transfer}\end{figure}
+
+\attempt{abstention with conformal intervals and an outlier flag}
+Entropy fails as a detector, so we tried split conformal prediction \cite{vovk2005,angelopoulos2023} on held-out Xenium patients, calibrated on the other three. Coverage at the 0.90 level is \ncovEighteenP{} for SNU18, \ncovTwentyoneP{} for SNU21, \ncovTwentyfiveP{} for SNU25 and \ncovThirtythreeP{} for SNU33, so SNU33 is under-covered. The intervals do not widen on scRNA (width ratio \nwidthLo{} to \nwidthHi{}), so we make no coverage claim for scRNA. An outlier score, the distance to the nearest training cells in the encoder's hidden space, flags \nflagLo{} to \nflagHi{}\pc{} of scRNA cells with MMD (\nflagScrnaThirtythreeP{}\pc{} for SNU33) and \nflagScrnaNoneThirtythreeP{}\pc{} of SNU33 scRNA cells without a domain term. The flag is not specific: it also marks \nflagXenThirtythreeP{}\pc{} of SNU33's held-out Xenium cells (Fig.~\ref{fig:abstain}). \verdict{partly worked; the flag carries the warning across platforms and the interval does not}
+
+\begin{figure}[!htbp]\centering\includegraphics[width=0.9\textwidth]{figures/fig6_abstention.png}
+\caption{Abstention. \textbf{a}, split-conformal coverage on the held-out Xenium patient (target 0.9, dashed). \textbf{b}, width of the score-scaled interval on scRNA over its width on Xenium. \textbf{c}, share of cells flagged by the outlier score, for scRNA and held-out Xenium with the MMD term, and the held-out Xenium flag rate with no domain term at native depth (bars) and after binomial thinning of the Xenium counts (hollow markers: to SNU33's depth, to 100 and to 60 counts). Mean and s.d. over five repeats.}\label{fig:abstain}\end{figure}
+
+\attempt{the transcript-depth explanation for SNU33}
+SNU33 has about half the transcript depth of the others (median \ndepthMedianSnuThreeThree{} counts per cell), which could explain its flags. We thinned the other patients' counts to SNU33's depth. Their flag rates did not rise (by at most \ndepChangeMax{} points in absolute value), and SNU33's own rate stays between \ndepSnuThirtythreeMin{}\pc{} and \ndepSnuThirtythreeMax{}\pc{} across six thinning settings. Only \nsharedSnuThirtythree{}\pc{} of SNU33 scRNA cells fall in subtypes that also occur in its Xenium section, which is a different explanation we have not tested. \verdict{withdrawn; we no longer say that depth explains SNU33}
+
+\section{Validation summary}
+Table~\ref{tab:valid} lists each control, what it rules out and what it showed. It has two placebo-style controls: permuted targets with a retrained encoder, and a permuted-landmark map.
+
+\begin{table}[!htbp]\centering\footnotesize\setlength{\tabcolsep}{3pt}
+\begin{tabular}{p{3.2cm}p{4.7cm}p{7.3cm}}\toprule
+Control & What it rules out & Result\\\midrule
+Spatial-block holdout & neighbors of a test cell in the training set & encoder \nEncBlockTwentyoneP{}\pc{} (block) against \nEncRandomTwentyoneP{}\pc{} (random) of the ceiling on SNU21\\
+Held-out sections & leakage inside one section & encoder \nheldEncLo{} to \nheldEncHi{}\pc{} of each section's ceiling; kNN and OT weaker (one patient)\\
+Per-patient SIMVI truth & a SNU21-only conclusion & encoder \nencLo{} to \nencHi{}\pc{} on all four patients\\
+Noise ceiling & chasing noise & composition \nceilComp{}, shift \nceilShiftLo{} to \nceilShiftHi{}, LYNX pseudotime \nceilLynx{}\\
+Shuffled-neighborhood placebo (SNU21) & signal that does not depend on the true neighborhood & fraction of ceiling \nplShiftBlock{}\pc{} (block), \nplShiftRandom{}\pc{} (random) for the shift and \nplCompBlock{}\pc{}, \nplCompRandom{}\pc{} for composition (five repeats); negative block values come from predicting a training mean on held-out tiles\\
+Permuted-landmark map & a gain that any landmark set would give & shift $R^2$ \npermShiftBlock{} (block) and \npermShiftRandom{} (random) on SNU21\\
+Disjoint genes (284) & the encoder reading the genes SIMVI used & SNU21 \ndisjBlockTwentyoneP{} to \ndisjRandomTwentyoneP{}\pc{}; SNU33 \ndisjBlockThirtythreeP{} to \ndisjRandomThirtythreeP{}\pc{}\\
+Spillover marker removal (63-gene input) & signal from neighbor-type transcripts in the cell's own counts & shift keeps \nshiftSixThreeLo{} to \nshiftSixThreeHi{}\pc{} of the ceiling; composition falls to \ncompSixThreeLo{} to \ncompSixThreeHi{}\pc{} of its all-gene value\\
+Transport positive control and second solver & a solver or structure-weight artifact & location error \nlocErrLow{}$\to$\nlocErrHigh{} \textmu m as $\alpha$ rises; moscot plan correlation \nmoscotCorrMin{} to \nmoscotCorrMax{}\\
+Per-patient conformal coverage & a pooled coverage that hides one patient & \ncovEighteenP{}, \ncovTwentyoneP{}, \ncovTwentyfiveP{}, \ncovThirtythreeP{} at the 0.90 level; SNU33 under-covered\\
+Depth thinning & a depth explanation of the flags & other patients' flag rate changes by at most \ndepChangeMax{} points; SNU33 \ndepSnuThirtythreeMin{} to \ndepSnuThirtythreeMax{}\pc{}\\
+LYNX seed replicates & a pseudotime difference due to H\&E & $\eta^2$ \netaHe{} with H\&E against \netaNullLo{} to \netaNullHi{} across null seeds (one H\&E seed)\\\bottomrule
+\end{tabular}
+\caption{Controls, what each rules out, and the result.}\label{tab:valid}
+\end{table}
+
+\section{What this does and does not show}
+\noindent\textbf{Established with ground truth.}
+\begin{itemize}
+\item The encoder recovers the SIMVI shift of held-out cells at \nencLo{} to \nencHi{}\pc{} of the noise ceiling in each of four patients, each against its own SIMVI model.
+\item The gain over kNN and transport holds under block and random holdout and on the 284 genes SIMVI never used; composition niches are not discrete, and tissue geometry does not help transport.
+\end{itemize}
+\noindent\textbf{Shown with qualifications.}
+\begin{itemize}
+\item Held-out sections: one patient only. Transfer to scRNA: the true shift exists for SNU21 only, so the other three patients are scored against predicted Xenium shifts.
+\item MMD agreement within subtypes is scored on the labels used in the penalty for the conditional variant; MMD results use three repeats and the per-cell panels one seed. Conformal coverage is for held-out Xenium patients; SNU33 is under-covered and the outlier flag is not specific.
+\end{itemize}
+\noindent\textbf{Open.}
+\begin{itemize}
+\item Cross-patient transfer of the shift needs one joint SIMVI model over all patients, which needs a GPU (SNU33 alone took 32.5 h on CPU).
+\item SNU33 is unexplained; one tumor type and one 348-gene panel are used; the unreprogrammed-cell analysis of Aim~2 and Aim~3 have not been run.
+\end{itemize}
+
+\section{Weak points and fixes}\label{sec:weak}
+\begin{table}[H]\centering\footnotesize\setlength{\tabcolsep}{3pt}
+\begin{tabular}{p{4.6cm}p{1.2cm}p{6.3cm}p{3.1cm}}\toprule
+Weakness & Severity & Fix & Cost (estimate)\\\midrule
+Conditional MMD is scored on the subtype labels it uses & High & Report plain MMD as the main claim; score on labels or genes the penalty does not see & Hours\\
+Cross-patient shift transfer is untested & High & One joint SIMVI model over four patients & GPU time; not feasible on CPU\\
+ENVI is not a baseline & Medium & Run ENVI on SNU21 for the same target and ceiling & 1 to 2 days\\
+SNU33 failure is unexplained & Medium & Test the scRNA/Xenium subtype mismatch (\nsharedSnuThirtythree{}\pc{} overlap) by restricting to shared subtypes & 1 day\\
+Few seeds (three for MMD, one for H\&E) & Medium & Five repeats throughout & Hours\\
+Noisy composition ceiling (s.d. \nceilCompSd{}) & Medium & State fractions with the ceiling interval & Hours\\
+Two kNN baselines differ (\nknnFullShiftBlock{} vs \nKnnBlockTwentyoneP{}\pc{}, SNU21 block) & Low & Use one kNN everywhere & Hours\\
+One tumor type, one panel & Medium & State the limit; no fix inside the course project & None\\\bottomrule
+\end{tabular}
+\caption{Weak points, severity, fix and rough cost.}\label{tab:weak}
+\end{table}
+
+\section{Questions for the TA}
+\begin{enumerate}
+\item Should the report lead with the four-patient encoder result, or with the negative geometry result for optimal transport?
+\item Should the noise ceiling sit in the main text, as it does here, or in the supplement?
+\item Is distribution-level transfer plus cell-level abstention an acceptable final claim, given that per-cell transfer is not shown?
+\item Should we run the unreprogrammed-cell analysis (the rest of Aim~2) or drop it and say so?
+\item Should LYNX stay as one sentence, or be dropped?
+\item What length and format do you expect for the final report?
+\item What is the path to a paper, and what is the one thing to add before pitching it to Elham?
+\end{enumerate}
+
+{\small\setlength{\bibsep}{1pt}
+\bibliographystyle{plainnat}
+\bibliography{refs}}
+
+\section*{Supplementary figures}
+\begin{figure}[H]\centering
+\begin{minipage}[t]{0.49\textwidth}\centering\includegraphics[width=\linewidth]{figures/figS1_niche_instability.png}
+\captionof*{figure}{\textbf{Fig.~S1.} Discrete niches are not stable. \textbf{a}, adjusted Rand index between Delaunay-50 (or radius-50) niches and niches from other graphs, each at its best Leiden resolution. \textbf{b}, niches fit on one patient and assigned to another by nearest centroid.}\end{minipage}\hfill
+\begin{minipage}[t]{0.49\textwidth}\centering\includegraphics[width=\linewidth]{figures/figS2_lynx.png}
+\captionof*{figure}{\textbf{Fig.~S2.} LYNX pseudotime on SNU21. \textbf{a}, kNN recovery as a fraction of the split-half $R^2$ for the H\&E run and three null-query seeds. \textbf{b}, $\eta^2$ of pseudotime against anatomical labels (one H\&E seed).}\end{minipage}
+\end{figure}
+\end{document}

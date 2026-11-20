@@ -1,0 +1,16 @@
+{
+ "columns": [
+  "OPC",
+  "astrocyte",
+  "endothelial",
+  "fibroblast",
+  "lymphoid",
+  "microglia",
+  "myeloid",
+  "neoplastic",
+  "neurons",
+  "oligodendrocyte",
+  "pericytes"
+ ],
+ "note": "neighbor-type composition over Delaunay-50 neighbors; unlabeled neighbors are excluded and each row sums to 1 (mode exclude); columns are in this order"
+}

@@ -1,0 +1,283 @@
+cellsEighteenP                     71,779                               runs.csv step 01_prepare n_cells_kept (annotated cells), maximum over config hashes, summed over the patient's sections
+myelEighteenP                      23,539                               runs.csv n_myeloid (myeloid and microglia cells), summed over the patient's sections
+scrnaEighteenP                      4,657                               step6_scrna_SNU18.csv n_scrna
+cellsTwentyoneP                    95,210                               runs.csv step 01_prepare n_cells_kept (annotated cells), maximum over config hashes, summed over the patient's sections
+myelTwentyoneP                     34,420                               runs.csv n_myeloid (myeloid and microglia cells), summed over the patient's sections
+scrnaTwentyoneP                     1,287                               step6_scrna_SNU21.csv n_scrna
+cellsTwentyfiveP                  297,002                               runs.csv step 01_prepare n_cells_kept (annotated cells), maximum over config hashes, summed over the patient's sections
+myelTwentyfiveP                    85,553                               runs.csv n_myeloid (myeloid and microglia cells), summed over the patient's sections
+scrnaTwentyfiveP                    2,900                               step6_scrna_SNU25.csv n_scrna
+cellsThirtythreeP                 265,316                               runs.csv step 01_prepare n_cells_kept (annotated cells), maximum over config hashes, summed over the patient's sections
+myelThirtythreeP                   20,419                               runs.csv n_myeloid (myeloid and microglia cells), summed over the patient's sections
+scrnaThirtythreeP                  10,795                               step6_scrna_SNU33.csv n_scrna
+cellsTotal                        729,307  PASS                         runs.csv n_cells_kept, all seven sections
+myelTotal                         163,931  PASS                         runs.csv n_myeloid, all seven sections
+nSections                               7                               runs.csv
+spacingRatio                          2.3  MISMATCH (brief says 1.7)    graph_metrics_*.csv radius_50 mean degree; spacing taken as 1/sqrt(density), averaged over a patient's sections
+degRadiusMin                           19                               graph_metrics_*.csv radius_50 mean degree, patient mean
+degRadiusMax                           99                               graph_metrics_*.csv radius_50 mean degree, patient mean
+degDelaunay                           5.8                               graph_metrics_*.csv delaunay_50 mean degree, mean of sections
+silDefault                           0.08  PASS                         leiden_silhouette_72afaae2.csv delaunay_50, resolution 0.3 (5 niches)
+silMin                               0.02                               leiden_silhouette_72afaae2.csv, all 56 runs
+silMax                               0.21                               leiden_silhouette_72afaae2.csv, all 56 runs
+ariGraphMax                          0.31                               niche_ari_across_graphs_72afaae2.csv (self-comparisons excluded)
+ariGraphMin                          0.05                               niche_ari_across_graphs_72afaae2.csv
+ariPatMin                            0.05                               niche_ari_across_patients_72afaae2.csv off-diagonal
+ariPatMax                            0.28                               niche_ari_across_patients_72afaae2.csv off-diagonal
+ariAltMin                            0.06                               alt_niches_ari_72afaae2.csv BANKSY and CellCharter vs Delaunay-50 niches
+ariAltMax                            0.33                               alt_niches_ari_72afaae2.csv
+ariLo                                0.05  PASS                         minimum over the three ARI tables
+ariHi                                0.33  MISMATCH (brief says 0.31)   maximum over the three ARI tables
+floorCelltype                       -0.00  PASS                         step4_baselines_afea06ee.csv cell-type-only R2, Delaunay-50, count mode, mean over repeats
+floorKnn                             0.27  PASS                         step4_baselines_afea06ee.csv knn-regression R2, Delaunay-50
+ceilComp                             0.41  PASS                         noise_ceiling_afea06ee.csv block, split-half Spearman-Brown, mean of repeats
+ceilCompSd                           0.10                               same, sd over repeats
+ceilBlockEighteenP                   0.82                               simvi_ceiling_S6_e100.csv latent s, block
+ceilRandomEighteenP                  0.83                               simvi_ceiling_S6_e100.csv latent s, random
+ceilBlockTwentyoneP                  0.80                               simvi_ceiling_e100.csv latent s, block
+ceilRandomTwentyoneP                 0.82                               simvi_ceiling_e100.csv latent s, random
+ceilBlockTwentyfiveP                 0.71                               simvi_ceiling_S34_e100.csv latent s, block
+ceilRandomTwentyfiveP                0.72                               simvi_ceiling_S34_e100.csv latent s, random
+ceilBlockThirtythreeP                0.76                               simvi_ceiling_SNU33_e100.csv latent s, block
+ceilRandomThirtythreeP               0.79                               simvi_ceiling_SNU33_e100.csv latent s, random
+ceilShiftLo                          0.71  PASS                         simvi_ceiling_*e100.csv, lowest of the eight values
+ceilShiftHi                          0.83  PASS                         simvi_ceiling_*e100.csv, highest of the eight values
+ceilLynx                             0.97  PASS                         lynx_snu21_targets.csv t_ceiling_sb mean over 10 rows (both regimes)
+otAlphaBest                          0.05                               step5_ot_d69dc255.csv hier, epsilon 0.1, tau 0.1, Euclidean structure: alpha with the highest R2
+otRTwoBest                           0.26                               same
+otRTwoAtTenth                        0.24                               same, alpha 0.1
+otRTwoAtThird                        0.23                               same, alpha 0.3
+otBalAtTenth                         0.19                               step5_ot_011612f9.csv (balanced) hier, epsilon 0.1, alpha 0.1
+otBalAtHalf                          0.17                               same, alpha 0.5
+otBalAtNine                          0.07                               same, alpha 0.9
+otKnnLandmarks                       0.26                               step5_ot_d69dc255.csv knn-regression-landmarks R2, Delaunay-50
+otShiftBlock                           44  PASS                         step5_ot_d69dc255_simvi_block_e100.csv hier r2_simvi_s / ceiling
+knnFullShiftBlock                      60  PASS                         step5_ot_d69dc255_simvi_block_e100.csv knn-regression-full r2_simvi_s / ceiling
+otShiftRandom                          63  PASS                         step5_ot_d69dc255_simvi_random_e100.csv hier r2_simvi_s / ceiling
+knnFullShiftRandom                     77  PASS                         step5_ot_d69dc255_simvi_random_e100.csv knn-regression-full r2_simvi_s / ceiling
+locErrLow                            1116                               step5_ot_d69dc255_random.csv hier loc_err_median_um at alpha 0.02
+locErrHigh                           1390                               same at alpha 0.5
+moscotCorrMin                        0.79  PASS                         moscot_crosscheck.csv plan_corr
+moscotCorrMax                        0.99  PASS                         moscot_crosscheck.csv plan_corr
+EncBlockEighteenP                      87  PASS                         step7_mlp_e100_snu18_all.csv r2_simvi_s / simvi_ceiling_S6_e100.csv ceiling
+KnnBlockEighteenP                      72                               step7_mlp_e100_snu18_all.csv r2_simvi_s / simvi_ceiling_S6_e100.csv ceiling
+EncMmdBlockEighteenP                   85                               step7_mlp_e100_snu18_all.csv r2_simvi_s / simvi_ceiling_S6_e100.csv ceiling
+EncRandomEighteenP                     89  PASS                         step7_mlp_e100_snu18_all.csv r2_simvi_s / simvi_ceiling_S6_e100.csv ceiling
+KnnRandomEighteenP                     77                               step7_mlp_e100_snu18_all.csv r2_simvi_s / simvi_ceiling_S6_e100.csv ceiling
+EncMmdRandomEighteenP                  88                               step7_mlp_e100_snu18_all.csv r2_simvi_s / simvi_ceiling_S6_e100.csv ceiling
+EncBlockTwentyoneP                     83  PASS                         step7_mlp_e100_all.csv r2_simvi_s / simvi_ceiling_e100.csv ceiling
+KnnBlockTwentyoneP                     66  PASS                         step7_mlp_e100_all.csv r2_simvi_s / simvi_ceiling_e100.csv ceiling
+EncMmdBlockTwentyoneP                  82                               step7_mlp_e100_all.csv r2_simvi_s / simvi_ceiling_e100.csv ceiling
+EncRandomTwentyoneP                    88  PASS                         step7_mlp_e100_all.csv r2_simvi_s / simvi_ceiling_e100.csv ceiling
+KnnRandomTwentyoneP                    77  PASS                         step7_mlp_e100_all.csv r2_simvi_s / simvi_ceiling_e100.csv ceiling
+EncMmdRandomTwentyoneP                 87                               step7_mlp_e100_all.csv r2_simvi_s / simvi_ceiling_e100.csv ceiling
+EncBlockTwentyfiveP                    89  PASS                         step7_mlp_e100_snu25_all.csv r2_simvi_s / simvi_ceiling_S34_e100.csv ceiling
+KnnBlockTwentyfiveP                    68                               step7_mlp_e100_snu25_all.csv r2_simvi_s / simvi_ceiling_S34_e100.csv ceiling
+EncMmdBlockTwentyfiveP                 88                               step7_mlp_e100_snu25_all.csv r2_simvi_s / simvi_ceiling_S34_e100.csv ceiling
+EncRandomTwentyfiveP                   90  PASS                         step7_mlp_e100_snu25_all.csv r2_simvi_s / simvi_ceiling_S34_e100.csv ceiling
+KnnRandomTwentyfiveP                   72                               step7_mlp_e100_snu25_all.csv r2_simvi_s / simvi_ceiling_S34_e100.csv ceiling
+EncMmdRandomTwentyfiveP                90                               step7_mlp_e100_snu25_all.csv r2_simvi_s / simvi_ceiling_S34_e100.csv ceiling
+EncBlockThirtythreeP                   78  PASS                         step7_mlp_e100_snu33_all.csv r2_simvi_s / simvi_ceiling_SNU33_e100.csv ceiling
+KnnBlockThirtythreeP                   54                               step7_mlp_e100_snu33_all.csv r2_simvi_s / simvi_ceiling_SNU33_e100.csv ceiling
+EncMmdBlockThirtythreeP                77                               step7_mlp_e100_snu33_all.csv r2_simvi_s / simvi_ceiling_SNU33_e100.csv ceiling
+EncRandomThirtythreeP                  86  PASS                         step7_mlp_e100_snu33_all.csv r2_simvi_s / simvi_ceiling_SNU33_e100.csv ceiling
+KnnRandomThirtythreeP                  72                               step7_mlp_e100_snu33_all.csv r2_simvi_s / simvi_ceiling_SNU33_e100.csv ceiling
+EncMmdRandomThirtythreeP               85                               step7_mlp_e100_snu33_all.csv r2_simvi_s / simvi_ceiling_SNU33_e100.csv ceiling
+encLo                                  78  PASS                         min over patients and regimes of the encoder fraction
+encHi                                  90  MISMATCH (brief says 89)     max over patients and regimes
+knnLo                                  54  MISMATCH (brief says 55)     min over patients and regimes of the encoder-script kNN fraction
+knnHi                                  77  PASS                         max
+heldEncSOne                            60                               step9_heldout_sections_S34_all.csv MLP encoder fraction of the test section's ceiling
+heldKnnSOne                            31                               same, kNN
+heldOtSOne                             21                               same, OT
+heldCtSOne                            -11                               same, cell-type-only
+heldEncSTwo                            67                               step9_heldout_sections_S34_all.csv MLP encoder fraction of the test section's ceiling
+heldKnnSTwo                             6                               same, kNN
+heldOtSTwo                            -12                               same, OT
+heldCtSTwo                            -49                               same, cell-type-only
+heldEncSFive                           41                               step9_heldout_sections_S34_all.csv MLP encoder fraction of the test section's ceiling
+heldKnnSFive                          -24                               same, kNN
+heldOtSFive                           -43                               same, OT
+heldCtSFive                           -72                               same, cell-type-only
+heldEncLo                              41  PASS                         min over the three test sections
+heldEncHi                              67  PASS                         max
+disjBlockEighteenP                     63                               step7_mlp_e100_snu18_excluded.csv r2_simvi_s / ceiling
+disjRandomEighteenP                    67                               step7_mlp_e100_snu18_excluded.csv r2_simvi_s / ceiling
+shiftSixThreeBlockEighteenP            88                               step7_mlp_e100_snu18_myeloid63.csv r2_simvi_s / ceiling
+compSixThreeRatioEighteenP             69                               63-gene composition R2 as percent of all-gene composition R2, block
+disjBlockTwentyoneP                    55                               step7_mlp_e100_excluded.csv r2_simvi_s / ceiling
+disjRandomTwentyoneP                   66                               step7_mlp_e100_excluded.csv r2_simvi_s / ceiling
+shiftSixThreeBlockTwentyoneP           84                               step7_mlp_e100_myeloid63.csv r2_simvi_s / ceiling
+compSixThreeRatioTwentyoneP            51                               63-gene composition R2 as percent of all-gene composition R2, block
+disjBlockTwentyfiveP                   57                               step7_mlp_e100_snu25_excluded.csv r2_simvi_s / ceiling
+disjRandomTwentyfiveP                  61                               step7_mlp_e100_snu25_excluded.csv r2_simvi_s / ceiling
+shiftSixThreeBlockTwentyfiveP          89                               step7_mlp_e100_snu25_myeloid63.csv r2_simvi_s / ceiling
+compSixThreeRatioTwentyfiveP           38                               63-gene composition R2 as percent of all-gene composition R2, block
+disjBlockThirtythreeP                  41                               step7_mlp_e100_snu33_excluded.csv r2_simvi_s / ceiling
+disjRandomThirtythreeP                 60                               step7_mlp_e100_snu33_excluded.csv r2_simvi_s / ceiling
+shiftSixThreeBlockThirtythreeP         81                               step7_mlp_e100_snu33_myeloid63.csv r2_simvi_s / ceiling
+compSixThreeRatioThirtythreeP          40                               63-gene composition R2 as percent of all-gene composition R2, block
+disjLo                                 41                               min over patients and regimes of the disjoint-gene fraction
+disjSnuTwoOneBlock                     55  PASS                         SNU21 block
+disjSnuTwoOneRandom                    66  PASS                         SNU21 random
+disjSnuThreeThreeBlock                 41  PASS                         SNU33 block
+disjSnuThreeThreeRandom                60  PASS                         SNU33 random
+nGenesDisjoint                        284                               STEP7_REPORT.md section 6c: 347 shared genes minus SIMVI's 63 (not stored in a CSV)
+etaHe                                0.43  PASS                         lynx_he_on_stats.csv eta squared of pseudotime vs anatomical label, all cells (H&E, seed 42)
+etaNullLo                            0.22  PASS                         lynx_null_on*_stats.csv, three null seeds
+etaNullHi                            0.49  PASS                         same
+lynxKnnBlock                           65                               lynx_he_on_targets.csv t_knn_r2 / split-half R2 ceiling, block
+lynxKnnRandom                          78  PASS                         same, random
+agAllNoneEighteenP                   0.76                               fig3_scrna_agreement_table.csv all scRNA cells, none
+agSubNoneEighteenP                   0.56                               fig3_scrna_agreement_table.csv within matched subtypes, none
+agAllMmdEighteenP                    0.23                               fig3_scrna_agreement_table.csv all scRNA cells, mmd
+agSubMmdEighteenP                    0.58                               fig3_scrna_agreement_table.csv within matched subtypes, mmd
+agAllCmmdEighteenP                   0.59                               fig3_scrna_agreement_table.csv all scRNA cells, cmmd
+agSubCmmdEighteenP                   0.25                               fig3_scrna_agreement_table.csv within matched subtypes, cmmd
+agAllNoneTwentyoneP                  0.90                               fig3_scrna_agreement_table.csv all scRNA cells, none
+agSubNoneTwentyoneP                  0.63                               fig3_scrna_agreement_table.csv within matched subtypes, none
+agAllMmdTwentyoneP                   0.15                               fig3_scrna_agreement_table.csv all scRNA cells, mmd
+agSubMmdTwentyoneP                   0.66                               fig3_scrna_agreement_table.csv within matched subtypes, mmd
+agAllCmmdTwentyoneP                  0.64                               fig3_scrna_agreement_table.csv all scRNA cells, cmmd
+agSubCmmdTwentyoneP                  0.23                               fig3_scrna_agreement_table.csv within matched subtypes, cmmd
+agAllNoneTwentyfiveP                 0.57                               fig3_scrna_agreement_table.csv all scRNA cells, none
+agSubNoneTwentyfiveP                 0.80                               fig3_scrna_agreement_table.csv within matched subtypes, none
+agAllMmdTwentyfiveP                  0.15                               fig3_scrna_agreement_table.csv all scRNA cells, mmd
+agSubMmdTwentyfiveP                  0.34                               fig3_scrna_agreement_table.csv within matched subtypes, mmd
+agAllCmmdTwentyfiveP                 0.25                               fig3_scrna_agreement_table.csv all scRNA cells, cmmd
+agSubCmmdTwentyfiveP                 0.23                               fig3_scrna_agreement_table.csv within matched subtypes, cmmd
+agAllNoneThirtythreeP                0.72                               fig3_scrna_agreement_table.csv all scRNA cells, none
+agSubNoneThirtythreeP                0.54                               fig3_scrna_agreement_table.csv within matched subtypes, none
+agAllMmdThirtythreeP                 0.22                               fig3_scrna_agreement_table.csv all scRNA cells, mmd
+agSubMmdThirtythreeP                 0.50                               fig3_scrna_agreement_table.csv within matched subtypes, mmd
+agAllCmmdThirtythreeP                0.52                               fig3_scrna_agreement_table.csv all scRNA cells, cmmd
+agSubCmmdThirtythreeP                0.21                               fig3_scrna_agreement_table.csv within matched subtypes, cmmd
+mmdAllLo                             0.15  PASS                         fig3_scrna_agreement_table.csv, MMD, all cells
+mmdAllHi                             0.23  PASS                         same
+mmdSubLo                             0.34  PASS                         fig3_scrna_agreement_table.csv, MMD, within subtypes
+mmdSubHi                             0.66  PASS                         same
+cmmdSubLo                            0.21  PASS                         fig3_scrna_agreement_table.csv, conditional MMD, within subtypes
+cmmdSubHi                            0.25  PASS                         same
+noneAllSnuTwentyone                  0.90                               fig3_scrna_agreement_table.csv, no domain term, SNU21 all cells
+tvEighteenP                          0.05                               step6_scrna_SNU18.csv k = 4, total variation of predicted scRNA niche shares vs true Xenium shares
+tvRefEighteenP                       0.15                               step6_scrna_SNU18.csv k = 4, same for held-out Xenium cells
+entScrnaEighteenP                    1.10                               step6_scrna_SNU18.csv k = 4 mean niche entropy, scRNA
+entXenEighteenP                      0.81                               step6_scrna_SNU18.csv k = 4 mean niche entropy, held-out Xenium
+tvTwentyoneP                         0.20                               step6_scrna_SNU21.csv k = 4, total variation of predicted scRNA niche shares vs true Xenium shares
+tvRefTwentyoneP                      0.10                               step6_scrna_SNU21.csv k = 4, same for held-out Xenium cells
+entScrnaTwentyoneP                   0.44                               step6_scrna_SNU21.csv k = 4 mean niche entropy, scRNA
+entXenTwentyoneP                     0.47                               step6_scrna_SNU21.csv k = 4 mean niche entropy, held-out Xenium
+tvTwentyfiveP                        0.18                               step6_scrna_SNU25.csv k = 4, total variation of predicted scRNA niche shares vs true Xenium shares
+tvRefTwentyfiveP                     0.07                               step6_scrna_SNU25.csv k = 4, same for held-out Xenium cells
+entScrnaTwentyfiveP                  0.84                               step6_scrna_SNU25.csv k = 4 mean niche entropy, scRNA
+entXenTwentyfiveP                    1.03                               step6_scrna_SNU25.csv k = 4 mean niche entropy, held-out Xenium
+tvThirtythreeP                       0.54                               step6_scrna_SNU33.csv k = 4, total variation of predicted scRNA niche shares vs true Xenium shares
+tvRefThirtythreeP                    0.21                               step6_scrna_SNU33.csv k = 4, same for held-out Xenium cells
+entScrnaThirtythreeP                 0.17                               step6_scrna_SNU33.csv k = 4 mean niche entropy, scRNA
+entXenThirtythreeP                   0.52                               step6_scrna_SNU33.csv k = 4 mean niche entropy, held-out Xenium
+collapsePred                           92  PASS                         step6_scrna_SNU33.csv k = 4, share of scRNA cells assigned to niche 0
+collapseTrue                           38  PASS                         step6_scrna_SNU33.csv k = 4, true share of that niche in Xenium
+sharedSnuThirtythree                   53  PASS                         scrna_diagnosis.csv share_of_scrna_in_shared_subtypes (share of scRNA CELLS, not of subtypes)
+covEighteenP                         0.81  PASS                         fig4_coverage_flags_table.csv coverage_plain, no domain term
+covSdEighteenP                       0.01                               same, sd over five repeats
+flagScrnaEighteenP                     25                               fig4_coverage_flags_table.csv flagged_scrna_test, MMD variant
+flagScrnaNoneEighteenP                 29                               same, no domain term
+flagXenEighteenP                       28                               fig4_coverage_flags_table.csv flagged_xenium_test, MMD variant
+flagXenNoneEighteenP                   21                               same, no domain term
+covTwentyoneP                        0.90  PASS                         fig4_coverage_flags_table.csv coverage_plain, no domain term
+covSdTwentyoneP                      0.01                               same, sd over five repeats
+flagScrnaTwentyoneP                    17                               fig4_coverage_flags_table.csv flagged_scrna_test, MMD variant
+flagScrnaNoneTwentyoneP                19                               same, no domain term
+flagXenTwentyoneP                       7                               fig4_coverage_flags_table.csv flagged_xenium_test, MMD variant
+flagXenNoneTwentyoneP                   8                               same, no domain term
+covTwentyfiveP                       0.87  PASS                         fig4_coverage_flags_table.csv coverage_plain, no domain term
+covSdTwentyfiveP                     0.02                               same, sd over five repeats
+flagScrnaTwentyfiveP                   19                               fig4_coverage_flags_table.csv flagged_scrna_test, MMD variant
+flagScrnaNoneTwentyfiveP                4                               same, no domain term
+flagXenTwentyfiveP                     29                               fig4_coverage_flags_table.csv flagged_xenium_test, MMD variant
+flagXenNoneTwentyfiveP                 28                               same, no domain term
+covThirtythreeP                      0.79  PASS                         fig4_coverage_flags_table.csv coverage_plain, no domain term
+covSdThirtythreeP                    0.02                               same, sd over five repeats
+flagScrnaThirtythreeP                  28                               fig4_coverage_flags_table.csv flagged_scrna_test, MMD variant
+flagScrnaNoneThirtythreeP              81                               same, no domain term
+flagXenThirtythreeP                    44                               fig4_coverage_flags_table.csv flagged_xenium_test, MMD variant
+flagXenNoneThirtythreeP                48                               same, no domain term
+flagLo                                 17  PASS                         min of flagged_scrna_test, MMD variant
+flagHi                                 28  PASS                         max, MMD variant
+flagNoneHi                             81                               SNU33 flagged_scrna_test, no domain term
+flagNoneLo                              4                               min, no domain term
+widthLo                              0.96  PASS                         step8_conformal_outlier_all_native.csv width_scaled_scrna / radius_scaled (scaled interval width on scRNA over width on Xenium), mean of repeats
+widthHi                              1.05  PASS                         same
+entropyFlagSnuThirtythree               1                               step6_scrna_SNU33.csv k = 4, share of scRNA cells with niche entropy above 1.0 nats (entropy abstention)
+entropyFlagHeld                        11                               same for held-out Xenium
+depnativeEighteenP                     21                               step8_conformal_outlier_all_native.csv flagged_xenium_test, no domain term, hidden space
+depnativeTwentyoneP                     8                               step8_conformal_outlier_all_native.csv flagged_xenium_test, no domain term, hidden space
+depnativeTwentyfiveP                   28                               step8_conformal_outlier_all_native.csv flagged_xenium_test, no domain term, hidden space
+depnativeThirtythreeP                  48                               step8_conformal_outlier_all_native.csv flagged_xenium_test, no domain term, hidden space
+depthinSnuEighteenP                    20                               step8_conformal_outlier_all_thin_snu33.csv flagged_xenium_test, no domain term, hidden space
+depthinSnuTwentyoneP                    7                               step8_conformal_outlier_all_thin_snu33.csv flagged_xenium_test, no domain term, hidden space
+depthinSnuTwentyfiveP                  25                               step8_conformal_outlier_all_thin_snu33.csv flagged_xenium_test, no domain term, hidden space
+depthinSnuThirtythreeP                 42                               step8_conformal_outlier_all_thin_snu33.csv flagged_xenium_test, no domain term, hidden space
+depthinOneZeroZeroEighteenP            19                               step8_conformal_outlier_all_thin_100.csv flagged_xenium_test, no domain term, hidden space
+depthinOneZeroZeroTwentyoneP            6                               step8_conformal_outlier_all_thin_100.csv flagged_xenium_test, no domain term, hidden space
+depthinOneZeroZeroTwentyfiveP          26                               step8_conformal_outlier_all_thin_100.csv flagged_xenium_test, no domain term, hidden space
+depthinOneZeroZeroThirtythreeP         36                               step8_conformal_outlier_all_thin_100.csv flagged_xenium_test, no domain term, hidden space
+depthinSixZeroEighteenP                20                               step8_conformal_outlier_all_thin_60.csv flagged_xenium_test, no domain term, hidden space
+depthinSixZeroTwentyoneP                9                               step8_conformal_outlier_all_thin_60.csv flagged_xenium_test, no domain term, hidden space
+depthinSixZeroTwentyfiveP              23                               step8_conformal_outlier_all_thin_60.csv flagged_xenium_test, no domain term, hidden space
+depthinSixZeroThirtythreeP             33                               step8_conformal_outlier_all_thin_60.csv flagged_xenium_test, no domain term, hidden space
+depthinScrnaEighteenP                  22                               step8_conformal_outlier_all_thin_scrna.csv flagged_xenium_test, no domain term, hidden space
+depthinScrnaTwentyoneP                  6                               step8_conformal_outlier_all_thin_scrna.csv flagged_xenium_test, no domain term, hidden space
+depthinScrnaTwentyfiveP                25                               step8_conformal_outlier_all_thin_scrna.csv flagged_xenium_test, no domain term, hidden space
+depthinScrnaThirtythreeP               34                               step8_conformal_outlier_all_thin_scrna.csv flagged_xenium_test, no domain term, hidden space
+deponlyOneFourFiveEighteenP            22                               step8_conformal_outlier_all_testonly_145.csv flagged_xenium_test, no domain term, hidden space
+deponlyOneFourFiveTwentyoneP            8                               step8_conformal_outlier_all_testonly_145.csv flagged_xenium_test, no domain term, hidden space
+deponlyOneFourFiveTwentyfiveP          26                               step8_conformal_outlier_all_testonly_145.csv flagged_xenium_test, no domain term, hidden space
+deponlyOneFourFiveThirtythreeP         46                               step8_conformal_outlier_all_testonly_145.csv flagged_xenium_test, no domain term, hidden space
+deponlySixZeroEighteenP                21                               step8_conformal_outlier_all_testonly_60.csv flagged_xenium_test, no domain term, hidden space
+deponlySixZeroTwentyoneP                9                               step8_conformal_outlier_all_testonly_60.csv flagged_xenium_test, no domain term, hidden space
+deponlySixZeroTwentyfiveP              22                               step8_conformal_outlier_all_testonly_60.csv flagged_xenium_test, no domain term, hidden space
+deponlySixZeroThirtythreeP             47                               step8_conformal_outlier_all_testonly_60.csv flagged_xenium_test, no domain term, hidden space
+depthMedianSnuThreeThree              145                               STEP7_REPORT.md section 4: median counts per cell in SNU33 Xenium (from raw counts, not in a CSV)
+permShiftBlock                      -1.30                               step5_ot_d69dc255_simvi_block_e100.csv permuted-landmarks r2_simvi_s (shift predicted from randomly chosen landmarks), SNU21
+permShiftRandom                     -1.00                               step5_ot_d69dc255_simvi_random_e100.csv permuted-landmarks r2_simvi_s, SNU21
+shiftSixThreeLo                        81                               min over patients of the 63-gene (spillover genes removed) encoder fraction, block
+shiftSixThreeHi                        89                               max
+compSixThreeLo                         38                               min over patients of 63-gene composition R2 as percent of all-gene composition R2, block
+compSixThreeHi                         69                               max
+depChangeMax                            3                               largest change in held-out Xenium flag rate (percentage points) for SNU18, SNU21, SNU25 when all patients are thinned to SNU33's depth
+depSnuThirtythreeMin                   33                               lowest SNU33 held-out Xenium flag rate over the six depth settings
+depSnuThirtythreeMax                   47                               highest SNU33 flag rate over the six settings
+knnLandBlock                           56                               step5_ot_d69dc255_simvi_block_e100.csv knn-regression-landmarks / ceiling
+plShiftBlock                          -11                               placebo_snu21.csv shift permuted across cells, block holdout: held-out R2 against the true target over the ceiling, mean of five repeats
+plShiftRBlock                       -0.09                               placebo_snu21.csv shift, block: mean held-out R2 against the true target
+plShiftRandom                          -1                               placebo_snu21.csv shift permuted across cells, random holdout: held-out R2 against the true target over the ceiling, mean of five repeats
+plShiftRRandom                      -0.01                               placebo_snu21.csv shift, random: mean held-out R2 against the true target
+plCompBlock                           -11                               placebo_snu21.csv composition permuted across cells, block holdout: held-out R2 against the true target over the ceiling, mean of five repeats
+plCompRBlock                        -0.05                               placebo_snu21.csv composition, block: mean held-out R2 against the true target
+plCompRandom                           -4                               placebo_snu21.csv composition permuted across cells, random holdout: held-out R2 against the true target over the ceiling, mean of five repeats
+plCompRRandom                       -0.02                               placebo_snu21.csv composition, random: mean held-out R2 against the true target
+wOneScNoneEighteenP                  0.20                               cell_shift_norms_e100.csv: 1-D Wasserstein of per-cell shift norm, scRNA vs predicted Xenium, over the Xenium sd (one seed)
+wOneRefNoneEighteenP                 0.04                               cell_shift_norms_e100.csv: same between two random halves of predicted Xenium cells (what perfect transfer would score; 20 splits)
+wOneScMmdEighteenP                   0.27                               cell_shift_norms_e100.csv: 1-D Wasserstein of per-cell shift norm, scRNA vs predicted Xenium, over the Xenium sd (one seed)
+wOneRefMmdEighteenP                  0.03                               cell_shift_norms_e100.csv: same between two random halves of predicted Xenium cells (what perfect transfer would score; 20 splits)
+wOneScNoneTwentyoneP                 0.66                               cell_shift_norms_e100.csv: 1-D Wasserstein of per-cell shift norm, scRNA vs predicted Xenium, over the Xenium sd (one seed)
+wOneRefNoneTwentyoneP                0.04                               cell_shift_norms_e100.csv: same between two random halves of predicted Xenium cells (what perfect transfer would score; 20 splits)
+wOneScMmdTwentyoneP                  0.20                               cell_shift_norms_e100.csv: 1-D Wasserstein of per-cell shift norm, scRNA vs predicted Xenium, over the Xenium sd (one seed)
+wOneRefMmdTwentyoneP                 0.04                               cell_shift_norms_e100.csv: same between two random halves of predicted Xenium cells (what perfect transfer would score; 20 splits)
+wOneScNoneTwentyfiveP                0.62                               cell_shift_norms_e100.csv: 1-D Wasserstein of per-cell shift norm, scRNA vs predicted Xenium, over the Xenium sd (one seed)
+wOneRefNoneTwentyfiveP               0.03                               cell_shift_norms_e100.csv: same between two random halves of predicted Xenium cells (what perfect transfer would score; 20 splits)
+wOneScMmdTwentyfiveP                 0.62                               cell_shift_norms_e100.csv: 1-D Wasserstein of per-cell shift norm, scRNA vs predicted Xenium, over the Xenium sd (one seed)
+wOneRefMmdTwentyfiveP                0.03                               cell_shift_norms_e100.csv: same between two random halves of predicted Xenium cells (what perfect transfer would score; 20 splits)
+wOneScNoneThirtythreeP               0.33                               cell_shift_norms_e100.csv: 1-D Wasserstein of per-cell shift norm, scRNA vs predicted Xenium, over the Xenium sd (one seed)
+wOneRefNoneThirtythreeP              0.03                               cell_shift_norms_e100.csv: same between two random halves of predicted Xenium cells (what perfect transfer would score; 20 splits)
+wOneScMmdThirtythreeP                0.20                               cell_shift_norms_e100.csv: 1-D Wasserstein of per-cell shift norm, scRNA vs predicted Xenium, over the Xenium sd (one seed)
+wOneRefMmdThirtythreeP               0.03                               cell_shift_norms_e100.csv: same between two random halves of predicted Xenium cells (what perfect transfer would score; 20 splits)
+normTrue                             2.67                               cell_shift_norms_e100.csv median L2 norm of the true SIMVI shift, held-out SNU21 Xenium
+normPred                             2.41                               same, encoder-predicted
+
+277 numbers written to numbers.tex; 55 checked against the brief and passed; 4 mismatches
+MISMATCH spacingRatio: CSV gives 2.3, brief says 1.7 (graph_metrics_*.csv radius_50 mean degree; spacing taken as 1/sqrt(density), averaged over a patient's sections)
+MISMATCH ariHi: CSV gives 0.33, brief says 0.31 (maximum over the three ARI tables)
+MISMATCH encHi: CSV gives 90, brief says 89 (max over patients and regimes)
+MISMATCH knnLo: CSV gives 54, brief says 55 (min over patients and regimes of the encoder-script kNN fraction)

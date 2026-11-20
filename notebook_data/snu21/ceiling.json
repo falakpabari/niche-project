@@ -1,0 +1,31 @@
+{
+ "definition": "split-half reliability with Spearman-Brown correction (splithalf_spearman_brown), mean and s.d. over the five repeats of each holdout regime",
+ "source": [
+  "results/noise_ceiling_afea06ee.csv",
+  "results/simvi_ceiling_e100.csv"
+ ],
+ "composition": {
+  "block": {
+   "mean": 0.4106430585495371,
+   "sd": 0.09514944493556843,
+   "n_repeats": 5
+  },
+  "random": {
+   "mean": 0.43185802027222486,
+   "sd": 0.005412821143195547,
+   "n_repeats": 5
+  }
+ },
+ "shift": {
+  "block": {
+   "mean": 0.7993696328716007,
+   "sd": 0.043977761522316465,
+   "n_repeats": 5
+  },
+  "random": {
+   "mean": 0.8227225534712919,
+   "sd": 0.0014296534024986992,
+   "n_repeats": 5
+  }
+ }
+}
