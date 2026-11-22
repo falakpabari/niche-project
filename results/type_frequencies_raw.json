@@ -1,0 +1,124 @@
+{
+ "types": [
+  "OPC",
+  "astrocyte",
+  "endothelial",
+  "fibroblast",
+  "lymphoid",
+  "microglia",
+  "myeloid",
+  "neoplastic",
+  "neurons",
+  "oligodendrocyte",
+  "pericytes"
+ ],
+ "xenium": {
+  "SNU18": {
+   "OPC": 14.0,
+   "astrocyte": 1214.0,
+   "endothelial": 1756.0,
+   "fibroblast": 1761.0,
+   "lymphoid": 4094.0,
+   "microglia": 4506.0,
+   "myeloid": 19033.0,
+   "neoplastic": 18546.0,
+   "neurons": 681.0,
+   "oligodendrocyte": 6477.0,
+   "pericytes": 9076.0
+  },
+  "SNU18_n_labeled": 67158.0,
+  "SNU21": {
+   "OPC": 283.0,
+   "astrocyte": 1905.0,
+   "endothelial": 6083.0,
+   "fibroblast": 9772.0,
+   "lymphoid": 5593.0,
+   "microglia": 3086.0,
+   "myeloid": 31334.0,
+   "neoplastic": 14370.0,
+   "neurons": 2346.0,
+   "oligodendrocyte": 13372.0,
+   "pericytes": 5721.0
+  },
+  "SNU21_n_labeled": 93865.0,
+  "SNU25": {
+   "OPC": 2189.0,
+   "astrocyte": 4179.0,
+   "endothelial": 5137.0,
+   "fibroblast": 1702.0,
+   "lymphoid": 5875.0,
+   "microglia": 15122.0,
+   "myeloid": 29513.0,
+   "neoplastic": 13351.0,
+   "neurons": 3819.0,
+   "oligodendrocyte": 20275.0,
+   "pericytes": 2580.0
+  },
+  "SNU25_n_labeled": 103742.0,
+  "SNU33": {
+   "OPC": 104.0,
+   "astrocyte": 5970.0,
+   "endothelial": 8773.0,
+   "fibroblast": 10049.0,
+   "lymphoid": 4005.0,
+   "microglia": 7236.0,
+   "myeloid": 13183.0,
+   "neoplastic": 186901.0,
+   "neurons": 6177.0,
+   "oligodendrocyte": 8090.0,
+   "pericytes": 12691.0
+  },
+  "SNU33_n_labeled": 263179.0
+ },
+ "scrna": {},
+ "scrna_labels_seen": {
+  "SNU18": {
+   "microglia": 4203,
+   "tumor cell": 610,
+   "lymphocyte": 298,
+   "macrophage": 281,
+   "DC": 84,
+   "oligodendrocyte": 60,
+   "granulocyte": 51,
+   "monocyte": 38,
+   "endothelial": 5,
+   "stromal cell": 3
+  },
+  "SNU21": {
+   "tumor cell": 1717,
+   "microglia": 939,
+   "oligodendrocyte": 362,
+   "granulocyte": 245,
+   "lymphocyte": 128,
+   "macrophage": 82,
+   "monocyte": 17,
+   "endothelial": 9,
+   "stromal cell": 5,
+   "DC": 4
+  },
+  "SNU25": {
+   "microglia": 1996,
+   "tumor cell": 1117,
+   "macrophage": 725,
+   "lymphocyte": 445,
+   "oligodendrocyte": 84,
+   "monocyte": 72,
+   "granulocyte": 65,
+   "DC": 42,
+   "stromal cell": 3,
+   "endothelial": 1
+  },
+  "SNU33": {
+   "microglia": 10176,
+   "oligodendrocyte": 1503,
+   "lymphocyte": 872,
+   "tumor cell": 666,
+   "macrophage": 241,
+   "monocyte": 174,
+   "DC": 113,
+   "granulocyte": 91,
+   "stromal cell": 25,
+   "endothelial": 2
+  }
+ }
+}
