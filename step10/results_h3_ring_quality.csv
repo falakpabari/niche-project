@@ -1,0 +1,81 @@
+unseen,repeat,variant,ring,r2,spearman
+SNU18,0,(a) mapped to pooled training distribution,ann,-0.598362922668457,0.3741030925982729
+SNU18,0,(a) mapped to pooled training distribution,ring,-0.6880075931549072,0.4061397809505261
+SNU18,1,(a) mapped to pooled training distribution,ann,-0.7412071228027344,0.43936821338484205
+SNU18,1,(a) mapped to pooled training distribution,ring,-0.7879467010498047,0.46721736300150757
+SNU18,2,(a) mapped to pooled training distribution,ann,-0.982742190361023,0.3632022387995131
+SNU18,2,(a) mapped to pooled training distribution,ring,-1.072997808456421,0.39968162360732085
+SNU18,3,(a) mapped to pooled training distribution,ann,-0.9145102500915527,0.34316534481658095
+SNU18,3,(a) mapped to pooled training distribution,ring,-1.087597131729126,0.3432217056924416
+SNU18,4,(a) mapped to pooled training distribution,ann,-1.4192168712615967,0.39256923052264264
+SNU18,4,(a) mapped to pooled training distribution,ring,-1.8310248851776123,0.39327242276175833
+SNU18,0,(b) mapped to the unseen patient's true distribution (G0e),ann,-0.07540178298950195,0.35490202253246655
+SNU18,0,(b) mapped to the unseen patient's true distribution (G0e),ring,0.006962895393371582,0.39715781232730046
+SNU18,1,(b) mapped to the unseen patient's true distribution (G0e),ann,-0.10468423366546631,0.42561559562238893
+SNU18,1,(b) mapped to the unseen patient's true distribution (G0e),ring,0.008284568786621094,0.4536221441083066
+SNU18,2,(b) mapped to the unseen patient's true distribution (G0e),ann,-0.2703772783279419,0.34703681235226297
+SNU18,2,(b) mapped to the unseen patient's true distribution (G0e),ring,-0.14223599433898926,0.3871596898084102
+SNU18,3,(b) mapped to the unseen patient's true distribution (G0e),ann,-0.18298566341400146,0.3372982768912616
+SNU18,3,(b) mapped to the unseen patient's true distribution (G0e),ring,-0.10928404331207275,0.3397393585144022
+SNU18,4,(b) mapped to the unseen patient's true distribution (G0e),ann,-0.4015258550643921,0.3822106283055918
+SNU18,4,(b) mapped to the unseen patient's true distribution (G0e),ring,-0.4530971050262451,0.39494894128858565
+SNU21,0,(a) mapped to pooled training distribution,ann,-0.49920809268951416,0.38231479545118746
+SNU21,0,(a) mapped to pooled training distribution,ring,-0.6951420307159424,0.3367355428586993
+SNU21,1,(a) mapped to pooled training distribution,ann,-0.3300691843032837,0.4007353769107315
+SNU21,1,(a) mapped to pooled training distribution,ring,-0.3416118621826172,0.4183147751348709
+SNU21,2,(a) mapped to pooled training distribution,ann,-0.4084501266479492,0.3771623754207256
+SNU21,2,(a) mapped to pooled training distribution,ring,-0.4486091136932373,0.39330193152209336
+SNU21,3,(a) mapped to pooled training distribution,ann,-1.9649441242218018,0.2043478562542176
+SNU21,3,(a) mapped to pooled training distribution,ring,-3.2107744216918945,0.19622308449938244
+SNU21,4,(a) mapped to pooled training distribution,ann,-0.44870197772979736,0.38944532211124483
+SNU21,4,(a) mapped to pooled training distribution,ring,-0.994476318359375,0.3559817576320699
+SNU21,0,(b) mapped to the unseen patient's true distribution (G0e),ann,-0.03627490997314453,0.39002246713003497
+SNU21,0,(b) mapped to the unseen patient's true distribution (G0e),ring,-0.030944466590881348,0.35848068361876834
+SNU21,1,(b) mapped to the unseen patient's true distribution (G0e),ann,0.10521471500396729,0.4307230722292589
+SNU21,1,(b) mapped to the unseen patient's true distribution (G0e),ring,0.17748188972473145,0.4269039019394319
+SNU21,2,(b) mapped to the unseen patient's true distribution (G0e),ann,0.056482911109924316,0.40811108579594035
+SNU21,2,(b) mapped to the unseen patient's true distribution (G0e),ring,0.03372013568878174,0.404192761784002
+SNU21,3,(b) mapped to the unseen patient's true distribution (G0e),ann,-0.7012144327163696,0.19850569779935254
+SNU21,3,(b) mapped to the unseen patient's true distribution (G0e),ring,-1.088529348373413,0.19707738655986676
+SNU21,4,(b) mapped to the unseen patient's true distribution (G0e),ann,-0.046005845069885254,0.406962603516749
+SNU21,4,(b) mapped to the unseen patient's true distribution (G0e),ring,-0.4138977527618408,0.36478742884778376
+SNU25,0,(a) mapped to pooled training distribution,ann,-1.2732963562011719,0.35304562742014634
+SNU25,0,(a) mapped to pooled training distribution,ring,-1.769902229309082,0.38613245079972547
+SNU25,1,(a) mapped to pooled training distribution,ann,-2.5698115825653076,0.19811805999452936
+SNU25,1,(a) mapped to pooled training distribution,ring,-4.6880412101745605,0.1892007686708128
+SNU25,2,(a) mapped to pooled training distribution,ann,-2.257835626602173,0.2572560279499881
+SNU25,2,(a) mapped to pooled training distribution,ring,-4.211359024047852,0.27808971168243113
+SNU25,3,(a) mapped to pooled training distribution,ann,-1.9524023532867432,0.18036755263520013
+SNU25,3,(a) mapped to pooled training distribution,ring,-2.89825177192688,0.18159033844519004
+SNU25,4,(a) mapped to pooled training distribution,ann,-1.8547418117523193,0.25145361375281844
+SNU25,4,(a) mapped to pooled training distribution,ring,-2.7542083263397217,0.28185614283166316
+SNU25,0,(b) mapped to the unseen patient's true distribution (G0e),ann,-0.08291792869567871,0.3817898386316332
+SNU25,0,(b) mapped to the unseen patient's true distribution (G0e),ring,0.020571529865264893,0.4042221877478551
+SNU25,1,(b) mapped to the unseen patient's true distribution (G0e),ann,-0.507902979850769,0.22454002665804665
+SNU25,1,(b) mapped to the unseen patient's true distribution (G0e),ring,-0.7814643383026123,0.21167532132733233
+SNU25,2,(b) mapped to the unseen patient's true distribution (G0e),ann,-0.43407297134399414,0.2813663586124698
+SNU25,2,(b) mapped to the unseen patient's true distribution (G0e),ring,-0.6420571804046631,0.2931990558488555
+SNU25,3,(b) mapped to the unseen patient's true distribution (G0e),ann,-0.33408093452453613,0.20178258995755388
+SNU25,3,(b) mapped to the unseen patient's true distribution (G0e),ring,-0.3168097734451294,0.21435530943261957
+SNU25,4,(b) mapped to the unseen patient's true distribution (G0e),ann,-0.2816227674484253,0.2874467858513526
+SNU25,4,(b) mapped to the unseen patient's true distribution (G0e),ring,-0.27314138412475586,0.30920145345203015
+SNU33,0,(a) mapped to pooled training distribution,ann,-0.07967507839202881,0.42966125101584
+SNU33,0,(a) mapped to pooled training distribution,ring,-0.27354252338409424,0.3484889978352041
+SNU33,1,(a) mapped to pooled training distribution,ann,0.18721163272857666,0.39062880705426706
+SNU33,1,(a) mapped to pooled training distribution,ring,0.11824870109558105,0.326285722588847
+SNU33,2,(a) mapped to pooled training distribution,ann,0.06305617094039917,0.45233689605536065
+SNU33,2,(a) mapped to pooled training distribution,ring,-0.0351177453994751,0.4050434861557744
+SNU33,3,(a) mapped to pooled training distribution,ann,-0.04291415214538574,0.5068435106993228
+SNU33,3,(a) mapped to pooled training distribution,ring,-0.24311935901641846,0.44556414358785545
+SNU33,4,(a) mapped to pooled training distribution,ann,-0.008824706077575684,0.5229014573754426
+SNU33,4,(a) mapped to pooled training distribution,ring,-0.19164299964904785,0.4488206891238897
+SNU33,0,(b) mapped to the unseen patient's true distribution (G0e),ann,0.029307067394256592,0.43176533890133945
+SNU33,0,(b) mapped to the unseen patient's true distribution (G0e),ring,-0.0837697982788086,0.34626120368352514
+SNU33,1,(b) mapped to the unseen patient's true distribution (G0e),ann,0.12141329050064087,0.3938675270657033
+SNU33,1,(b) mapped to the unseen patient's true distribution (G0e),ring,-0.02003622055053711,0.3307996809654476
+SNU33,2,(b) mapped to the unseen patient's true distribution (G0e),ann,0.07269740104675293,0.45529873837732066
+SNU33,2,(b) mapped to the unseen patient's true distribution (G0e),ring,-0.12831783294677734,0.4009767338606151
+SNU33,3,(b) mapped to the unseen patient's true distribution (G0e),ann,0.0226212739944458,0.4997924721597102
+SNU33,3,(b) mapped to the unseen patient's true distribution (G0e),ring,-0.11146748065948486,0.4382907735175898
+SNU33,4,(b) mapped to the unseen patient's true distribution (G0e),ann,0.06230968236923218,0.5155254850152029
+SNU33,4,(b) mapped to the unseen patient's true distribution (G0e),ring,-0.08686602115631104,0.4413630288156723

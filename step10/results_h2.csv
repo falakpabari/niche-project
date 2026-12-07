@@ -1,0 +1,41 @@
+variant,unseen,repeat,lopo,sp_lopo
+own factorization of the unseen patient (as specified),SNU18,0,0.3044174123131835,0.31813346225008016
+own factorization of the unseen patient (as specified),SNU18,1,0.19504228188127007,0.34310534370371665
+own factorization of the unseen patient (as specified),SNU18,2,0.1664543324298407,0.30033654067791915
+own factorization of the unseen patient (as specified),SNU18,3,0.09954610025629683,0.3316789173546467
+own factorization of the unseen patient (as specified),SNU18,4,0.08929300510340128,0.32073727781867695
+own factorization of the unseen patient (as specified),SNU21,0,0.6317080043468829,0.39975021200475785
+own factorization of the unseen patient (as specified),SNU21,1,0.6593658108324789,0.39637619619985054
+own factorization of the unseen patient (as specified),SNU21,2,0.6310291400197976,0.3998702263055043
+own factorization of the unseen patient (as specified),SNU21,3,0.0586209579479693,0.3057242886948181
+own factorization of the unseen patient (as specified),SNU21,4,0.7369496832871274,0.40818721803401226
+own factorization of the unseen patient (as specified),SNU25,0,0.5729787215527135,0.38548553832248833
+own factorization of the unseen patient (as specified),SNU25,1,0.17758032251302786,0.2995211606482665
+own factorization of the unseen patient (as specified),SNU25,2,0.17307816476619448,0.3402941621450937
+own factorization of the unseen patient (as specified),SNU25,3,0.3477580862264579,0.29804646297247306
+own factorization of the unseen patient (as specified),SNU25,4,0.09247418122751294,0.3276509419433324
+own factorization of the unseen patient (as specified),SNU33,0,0.3698295058399865,0.44198025346964337
+own factorization of the unseen patient (as specified),SNU33,1,0.5937516485136304,0.4065886605476779
+own factorization of the unseen patient (as specified),SNU33,2,0.59426837225164,0.4411368734684789
+own factorization of the unseen patient (as specified),SNU33,3,0.5718723524239496,0.5057097830205323
+own factorization of the unseen patient (as specified),SNU33,4,0.5183231634809814,0.4999411020446193
+projection onto the training reference programs (control),SNU18,0,0.299095158609581,0.32967057609190414
+projection onto the training reference programs (control),SNU18,1,0.19176537792763015,0.34919758520868444
+projection onto the training reference programs (control),SNU18,2,0.1637081403297882,0.3046716192862843
+projection onto the training reference programs (control),SNU18,3,0.07040809957029377,0.33622135999133174
+projection onto the training reference programs (control),SNU18,4,0.05236627893583475,0.32456354727699255
+projection onto the training reference programs (control),SNU21,0,0.6678198997498959,0.399926344397366
+projection onto the training reference programs (control),SNU21,1,0.6989779870239595,0.39874347454620074
+projection onto the training reference programs (control),SNU21,2,0.6940899316297054,0.3983189705608771
+projection onto the training reference programs (control),SNU21,3,0.27824467169872097,0.30794550994407155
+projection onto the training reference programs (control),SNU21,4,0.8042023931707631,0.4095661098009718
+projection onto the training reference programs (control),SNU25,0,0.5699870191428654,0.3852658303323443
+projection onto the training reference programs (control),SNU25,1,0.18820396050995636,0.2979807166419711
+projection onto the training reference programs (control),SNU25,2,0.21152134669182515,0.34525522188696667
+projection onto the training reference programs (control),SNU25,3,0.29991719638267983,0.30012900647413593
+projection onto the training reference programs (control),SNU25,4,-0.0005457656065483533,0.3360217053926849
+projection onto the training reference programs (control),SNU33,0,0.377094062834102,0.4409742979697702
+projection onto the training reference programs (control),SNU33,1,0.5878901936834465,0.4025233203176818
+projection onto the training reference programs (control),SNU33,2,0.5885054259361439,0.43903605534431805
+projection onto the training reference programs (control),SNU33,3,0.5859381592631214,0.5083377293285397
+projection onto the training reference programs (control),SNU33,4,0.530254784340476,0.5012406563282736

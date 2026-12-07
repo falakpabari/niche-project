@@ -1,0 +1,61 @@
+variant,unseen,repeat,lopo,sp_lopo
+raw predicted rings (G0c i),SNU18,0,0.3458129368930012,0.3154835180372298
+raw predicted rings (G0c i),SNU18,1,0.2545976253476515,0.3472141820063626
+raw predicted rings (G0c i),SNU18,2,0.1748977940560993,0.2995919059206581
+raw predicted rings (G0c i),SNU18,3,0.1463865014264054,0.3372133332828074
+raw predicted rings (G0c i),SNU18,4,0.0679200461642756,0.3225627409336465
+(a) mapped to pooled training distribution,SNU18,0,0.3119812123854499,0.3249066484737556
+(a) mapped to pooled training distribution,SNU18,1,0.15927059323608733,0.3558901385820866
+(a) mapped to pooled training distribution,SNU18,2,0.19945236144835274,0.30566230128476307
+(a) mapped to pooled training distribution,SNU18,3,0.11266506744665275,0.3467060653764435
+(a) mapped to pooled training distribution,SNU18,4,0.05823872401445284,0.32774373933160306
+(b) mapped to the unseen patient's true distribution (G0e),SNU18,0,0.3405428154337965,0.32034660258869196
+(b) mapped to the unseen patient's true distribution (G0e),SNU18,1,0.15892108297391488,0.3468470781161358
+(b) mapped to the unseen patient's true distribution (G0e),SNU18,2,0.15006084367335767,0.30127104337135413
+(b) mapped to the unseen patient's true distribution (G0e),SNU18,3,-0.08150315849830238,0.33815122982307605
+(b) mapped to the unseen patient's true distribution (G0e),SNU18,4,-0.048320984939094834,0.3242193817989897
+raw predicted rings (G0c i),SNU21,0,0.6670072075610246,0.4051478578442948
+raw predicted rings (G0c i),SNU21,1,0.7288782085168554,0.39937217221684645
+raw predicted rings (G0c i),SNU21,2,0.6800735677757399,0.4003240800144107
+raw predicted rings (G0c i),SNU21,3,0.17228580895686676,0.3034152183610658
+raw predicted rings (G0c i),SNU21,4,0.7700593059209649,0.40801034212763143
+(a) mapped to pooled training distribution,SNU21,0,0.6722288165630704,0.40112645724680573
+(a) mapped to pooled training distribution,SNU21,1,0.7078714435526845,0.39749120778540886
+(a) mapped to pooled training distribution,SNU21,2,0.7299213981509718,0.40459347758292713
+(a) mapped to pooled training distribution,SNU21,3,0.24592466247932526,0.30496828142079424
+(a) mapped to pooled training distribution,SNU21,4,0.7751256049315672,0.4102930864289931
+(b) mapped to the unseen patient's true distribution (G0e),SNU21,0,0.6650410120992546,0.40209412815469325
+(b) mapped to the unseen patient's true distribution (G0e),SNU21,1,0.714644410674869,0.3991882081756286
+(b) mapped to the unseen patient's true distribution (G0e),SNU21,2,0.6666328669367884,0.40228177544643623
+(b) mapped to the unseen patient's true distribution (G0e),SNU21,3,0.26334623418307107,0.30338424176501855
+(b) mapped to the unseen patient's true distribution (G0e),SNU21,4,0.7917829643876961,0.4095645165550348
+raw predicted rings (G0c i),SNU25,0,0.5569352144054255,0.386581728679276
+raw predicted rings (G0c i),SNU25,1,0.26585995190817663,0.3028821636543804
+raw predicted rings (G0c i),SNU25,2,0.3003158994006373,0.34491916518993954
+raw predicted rings (G0c i),SNU25,3,0.32915283048735494,0.3020510236401774
+raw predicted rings (G0c i),SNU25,4,0.009423648124746024,0.33610541721072107
+(a) mapped to pooled training distribution,SNU25,0,0.5754606069887797,0.38485262996899006
+(a) mapped to pooled training distribution,SNU25,1,0.2972641464337814,0.30461411457660215
+(a) mapped to pooled training distribution,SNU25,2,0.28848798220602573,0.3466875053110962
+(a) mapped to pooled training distribution,SNU25,3,0.40550057760790226,0.3016828295277589
+(a) mapped to pooled training distribution,SNU25,4,0.10261006163894838,0.3357190084188255
+(b) mapped to the unseen patient's true distribution (G0e),SNU25,0,0.5875093223198729,0.3888866442176353
+(b) mapped to the unseen patient's true distribution (G0e),SNU25,1,0.2508093214874723,0.3016912246470007
+(b) mapped to the unseen patient's true distribution (G0e),SNU25,2,0.32695853411342196,0.34998770143329466
+(b) mapped to the unseen patient's true distribution (G0e),SNU25,3,0.36823634743414174,0.3018364795516075
+(b) mapped to the unseen patient's true distribution (G0e),SNU25,4,0.11620068736069776,0.33750707621782955
+raw predicted rings (G0c i),SNU33,0,0.3719758815050828,0.43876664481653815
+raw predicted rings (G0c i),SNU33,1,0.5614270803605171,0.39947445287027966
+raw predicted rings (G0c i),SNU33,2,0.5780562888505053,0.4389765725889794
+raw predicted rings (G0c i),SNU33,3,0.5738075393115817,0.5060622976760543
+raw predicted rings (G0c i),SNU33,4,0.58318854282448,0.502860089629129
+(a) mapped to pooled training distribution,SNU33,0,0.35852104548386826,0.43906045914760783
+(a) mapped to pooled training distribution,SNU33,1,0.5703786699960093,0.4012652166860225
+(a) mapped to pooled training distribution,SNU33,2,0.600462119888411,0.44059106785711355
+(a) mapped to pooled training distribution,SNU33,3,0.5630232354284846,0.5040008956211692
+(a) mapped to pooled training distribution,SNU33,4,0.5069157981976415,0.4942069603593911
+(b) mapped to the unseen patient's true distribution (G0e),SNU33,0,0.298508746587307,0.4343177365977287
+(b) mapped to the unseen patient's true distribution (G0e),SNU33,1,0.6233118338612122,0.4024225032216833
+(b) mapped to the unseen patient's true distribution (G0e),SNU33,2,0.5975164774517291,0.43814683908143554
+(b) mapped to the unseen patient's true distribution (G0e),SNU33,3,0.5404816330976996,0.49974047865383464
+(b) mapped to the unseen patient's true distribution (G0e),SNU33,4,0.5116591714758069,0.4914425974875257

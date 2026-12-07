@@ -1,0 +1,61 @@
+variant,unseen,repeat,lopo,sp_lopo
+(i) own true rings (G0b),SNU18,0,0.6486134087872009,0.4022955659922736
+(ii) G0e: K = 50 draws from the unseen patient's distribution,SNU18,0,0.357232000522751,0.3215044351121613
+(iii) control: K = 50 draws from the training patients' distribution,SNU18,0,0.34053048307490674,0.3205257976609333
+(i) own true rings (G0b),SNU18,1,0.6176063550271828,0.41405849825986446
+(ii) G0e: K = 50 draws from the unseen patient's distribution,SNU18,1,0.24812607987978438,0.3419762010884513
+(iii) control: K = 50 draws from the training patients' distribution,SNU18,1,0.1729418539080878,0.3381177862516312
+(i) own true rings (G0b),SNU18,2,0.572914166691413,0.38501060734082954
+(ii) G0e: K = 50 draws from the unseen patient's distribution,SNU18,2,0.23565610307600446,0.30146389571961596
+(iii) control: K = 50 draws from the training patients' distribution,SNU18,2,0.15585985516040465,0.2957790223150067
+(i) own true rings (G0b),SNU18,3,0.5091265818787576,0.406912804198415
+(ii) G0e: K = 50 draws from the unseen patient's distribution,SNU18,3,0.25546075032949594,0.3448826551122289
+(iii) control: K = 50 draws from the training patients' distribution,SNU18,3,0.16891253592172786,0.341519451496486
+(i) own true rings (G0b),SNU18,4,0.4144163078521255,0.3674905426660805
+(ii) G0e: K = 50 draws from the unseen patient's distribution,SNU18,4,0.28566507963814136,0.32123384921845655
+(iii) control: K = 50 draws from the training patients' distribution,SNU18,4,0.12400691369289939,0.31330225908862697
+(i) own true rings (G0b),SNU21,0,1.0052222923389769,0.4363924263879985
+(ii) G0e: K = 50 draws from the unseen patient's distribution,SNU21,0,0.5970336698366331,0.3918892231450226
+(iii) control: K = 50 draws from the training patients' distribution,SNU21,0,0.44218830202172493,0.392597803974068
+(i) own true rings (G0b),SNU21,1,0.9736782524786999,0.42586070313609253
+(ii) G0e: K = 50 draws from the unseen patient's distribution,SNU21,1,0.6436166519524827,0.38081582701762906
+(iii) control: K = 50 draws from the training patients' distribution,SNU21,1,0.6184424989842606,0.3840396180497827
+(i) own true rings (G0b),SNU21,2,0.9828969890923079,0.4324841642536944
+(ii) G0e: K = 50 draws from the unseen patient's distribution,SNU21,2,0.6738912140696149,0.39063240249648495
+(iii) control: K = 50 draws from the training patients' distribution,SNU21,2,0.6300284791964222,0.3911782810691609
+(i) own true rings (G0b),SNU21,3,0.588817335840697,0.32174222775702144
+(ii) G0e: K = 50 draws from the unseen patient's distribution,SNU21,3,0.48568584069073834,0.30040985929949804
+(iii) control: K = 50 draws from the training patients' distribution,SNU21,3,0.09899807213469042,0.29945886390883575
+(i) own true rings (G0b),SNU21,4,0.9623686369615929,0.43009739306850886
+(ii) G0e: K = 50 draws from the unseen patient's distribution,SNU21,4,0.7479636292223928,0.40129825314019185
+(iii) control: K = 50 draws from the training patients' distribution,SNU21,4,0.6877900068085625,0.40060952821545137
+(i) own true rings (G0b),SNU25,0,0.8602479225557923,0.4119242359312341
+(ii) G0e: K = 50 draws from the unseen patient's distribution,SNU25,0,0.6420035687758163,0.3720642027173992
+(iii) control: K = 50 draws from the training patients' distribution,SNU25,0,0.4460044740561626,0.3620750932595185
+(i) own true rings (G0b),SNU25,1,0.5920607051831651,0.3244424511228996
+(ii) G0e: K = 50 draws from the unseen patient's distribution,SNU25,1,0.4398010881143662,0.29566237597553874
+(iii) control: K = 50 draws from the training patients' distribution,SNU25,1,0.12568132223852274,0.29333534079278334
+(i) own true rings (G0b),SNU25,2,0.6754844096044813,0.38044608900514804
+(ii) G0e: K = 50 draws from the unseen patient's distribution,SNU25,2,0.5572185141420581,0.34542224400559624
+(iii) control: K = 50 draws from the training patients' distribution,SNU25,2,0.35013845762567736,0.34016801428708177
+(i) own true rings (G0b),SNU25,3,0.7445215120433001,0.3338565172775709
+(ii) G0e: K = 50 draws from the unseen patient's distribution,SNU25,3,0.46834307700952105,0.29393830188150133
+(iii) control: K = 50 draws from the training patients' distribution,SNU25,3,0.3810814475331735,0.287234496259409
+(i) own true rings (G0b),SNU25,4,0.6693751845701021,0.37472051180314003
+(ii) G0e: K = 50 draws from the unseen patient's distribution,SNU25,4,0.3853862963069808,0.3304683650457403
+(iii) control: K = 50 draws from the training patients' distribution,SNU25,4,0.3767406501265996,0.3264574996297381
+(i) own true rings (G0b),SNU33,0,0.6790866809760676,0.49907107402274475
+(ii) G0e: K = 50 draws from the unseen patient's distribution,SNU33,0,0.2664386752809926,0.42943752594852214
+(iii) control: K = 50 draws from the training patients' distribution,SNU33,0,0.1478021159755114,0.4337541010094583
+(i) own true rings (G0b),SNU33,1,0.751465762591272,0.42037510085747026
+(ii) G0e: K = 50 draws from the unseen patient's distribution,SNU33,1,0.37978263174251453,0.38885668077994867
+(iii) control: K = 50 draws from the training patients' distribution,SNU33,1,0.54564104133025,0.39068291776881486
+(i) own true rings (G0b),SNU33,2,0.7620619687270076,0.4735719760969836
+(ii) G0e: K = 50 draws from the unseen patient's distribution,SNU33,2,0.38469289469747464,0.426498800662854
+(iii) control: K = 50 draws from the training patients' distribution,SNU33,2,0.5015718599305353,0.4309757609856904
+(i) own true rings (G0b),SNU33,3,0.732955378421403,0.5357325313389601
+(ii) G0e: K = 50 draws from the unseen patient's distribution,SNU33,3,0.4922026496905222,0.4940374793964207
+(iii) control: K = 50 draws from the training patients' distribution,SNU33,3,0.41259746309699585,0.49806641313704964
+(i) own true rings (G0b),SNU33,4,0.7385240825952615,0.5368509749984197
+(ii) G0e: K = 50 draws from the unseen patient's distribution,SNU33,4,0.4866424683861438,0.48806294488166896
+(iii) control: K = 50 draws from the training patients' distribution,SNU33,4,0.4145025226320474,0.49075561144550134
