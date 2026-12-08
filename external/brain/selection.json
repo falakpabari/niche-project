@@ -1,0 +1,26 @@
+{
+ "sections": [
+  "Zhuang-ABCA-1.078",
+  "Zhuang-ABCA-1.092",
+  "Zhuang-ABCA-2.036",
+  "Zhuang-ABCA-2.044"
+ ],
+ "pairs": [
+  {
+   "animal1": "Zhuang-ABCA-1.078",
+   "animal2": "Zhuang-ABCA-2.036",
+   "z1": 6.563512354140034,
+   "z2": 6.623366510799895,
+   "microglia1": 1413,
+   "microglia2": 1619
+  },
+  {
+   "animal1": "Zhuang-ABCA-1.092",
+   "animal2": "Zhuang-ABCA-2.044",
+   "z1": 8.10849157920948,
+   "z2": 8.218838094766614,
+   "microglia1": 1446,
+   "microglia2": 1390
+  }
+ ]
+}

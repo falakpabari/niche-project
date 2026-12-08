@@ -1,0 +1,24 @@
+cell_type,coarse
+B-cell,B/plasma
+NK,T/NK
+T CD4 memory,T/NK
+T CD4 naive,T/NK
+T CD8 memory,T/NK
+T CD8 naive,T/NK
+Treg,T/NK
+endothelial,endothelial
+epithelial,epithelial
+fibroblast,fibroblast
+mDC,myeloid
+macrophage,myeloid
+mast,mast
+monocyte,myeloid
+neutrophil,neutrophil
+pDC,myeloid
+plasmablast,B/plasma
+tumor 12,tumor
+tumor 13,tumor
+tumor 5,tumor
+tumor 6,tumor
+tumor 9,tumor
+unlabeled,"unlabeled (kept in graph, not counted)"

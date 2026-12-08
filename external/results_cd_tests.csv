@@ -1,0 +1,361 @@
+setting,model,sample,repeat,n_test,n_train,r2,fraction,spearman,group,dataset,variant
+within sample,DM head,Zhuang-ABCA-1.078,0,336,1077,0.12319439649581909,0.2363816221316486,0.21707881905918558,,brain,"baseline: microglia, 10 coarse types"
+within sample,DM head,Zhuang-ABCA-1.078,1,285,1128,0.18396413326263428,0.38545327696306464,0.2103013769216715,,brain,"baseline: microglia, 10 coarse types"
+within sample,DM head,Zhuang-ABCA-1.078,2,298,1115,0.12796467542648315,0.23234165608511684,0.17953109802604209,,brain,"baseline: microglia, 10 coarse types"
+within sample,DM head,Zhuang-ABCA-1.078,3,335,1078,0.14410465955734253,0.2897509850574909,0.23826763007304022,,brain,"baseline: microglia, 10 coarse types"
+within sample,DM head,Zhuang-ABCA-1.078,4,349,1064,0.14582788944244385,0.3416019501289785,0.19558132118198507,,brain,"baseline: microglia, 10 coarse types"
+within sample,DM head,Zhuang-ABCA-1.092,0,325,1121,0.14834541082382202,0.3325591456036714,0.20939528204924054,,brain,"baseline: microglia, 10 coarse types"
+within sample,DM head,Zhuang-ABCA-1.092,1,347,1099,0.1355491280555725,0.2947272162253104,0.18711802712997821,,brain,"baseline: microglia, 10 coarse types"
+within sample,DM head,Zhuang-ABCA-1.092,2,319,1127,0.1575031876564026,0.34856240855800924,0.18251148521826735,,brain,"baseline: microglia, 10 coarse types"
+within sample,DM head,Zhuang-ABCA-1.092,3,304,1142,0.08353525400161743,0.23404771717886083,0.2094453392489658,,brain,"baseline: microglia, 10 coarse types"
+within sample,DM head,Zhuang-ABCA-1.092,4,347,1099,0.1484023928642273,0.3468945977041897,0.17327658495400464,,brain,"baseline: microglia, 10 coarse types"
+within sample,DM head,Zhuang-ABCA-2.036,0,384,1235,0.15798544883728027,0.3691319897016547,0.23184082246349547,,brain,"baseline: microglia, 10 coarse types"
+within sample,DM head,Zhuang-ABCA-2.036,1,363,1256,0.183973491191864,0.38072256502253965,0.24476333938752712,,brain,"baseline: microglia, 10 coarse types"
+within sample,DM head,Zhuang-ABCA-2.036,2,395,1224,0.16177904605865479,0.3134297242711941,0.2392095153642066,,brain,"baseline: microglia, 10 coarse types"
+within sample,DM head,Zhuang-ABCA-2.036,3,386,1233,0.14977800846099854,0.3193165832501619,0.2531299999847547,,brain,"baseline: microglia, 10 coarse types"
+within sample,DM head,Zhuang-ABCA-2.036,4,344,1275,0.09078043699264526,0.22451937957483295,0.2240083053834249,,brain,"baseline: microglia, 10 coarse types"
+within sample,DM head,Zhuang-ABCA-2.044,0,314,1075,0.12856918573379517,0.27624861427776126,0.20281919018959718,,brain,"baseline: microglia, 10 coarse types"
+within sample,DM head,Zhuang-ABCA-2.044,1,293,1096,0.15127217769622803,0.3677982537474056,0.20257361088664794,,brain,"baseline: microglia, 10 coarse types"
+within sample,DM head,Zhuang-ABCA-2.044,2,320,1069,0.13471698760986328,0.31396134325383646,0.18356431349750446,,brain,"baseline: microglia, 10 coarse types"
+within sample,DM head,Zhuang-ABCA-2.044,3,305,1084,0.1332070231437683,0.30022892521395306,0.18899848420504753,,brain,"baseline: microglia, 10 coarse types"
+within sample,DM head,Zhuang-ABCA-2.044,4,282,1107,0.0640181303024292,0.16341292257372056,0.1689312499070513,,brain,"baseline: microglia, 10 coarse types"
+LOSO DM,DM head,Zhuang-ABCA-1.078,0,336,3008,0.1327165961265564,0.2546525261581272,0.20202884742083935,animal 1,brain,"baseline: microglia, 10 coarse types"
+LOSO DM,DM head,Zhuang-ABCA-1.092,0,325,3008,0.2066020369529724,0.4631582231462281,0.20684500544015655,animal 1,brain,"baseline: microglia, 10 coarse types"
+LOSO DM,DM head,Zhuang-ABCA-1.078,1,285,3008,0.2011505365371704,0.4214633151367625,0.2513012010029241,animal 1,brain,"baseline: microglia, 10 coarse types"
+LOSO DM,DM head,Zhuang-ABCA-1.092,1,347,3008,0.21617257595062256,0.47002841293129394,0.24091766452532554,animal 1,brain,"baseline: microglia, 10 coarse types"
+LOSO DM,DM head,Zhuang-ABCA-1.078,2,298,3008,0.20462238788604736,0.3715267851466468,0.243217932217009,animal 1,brain,"baseline: microglia, 10 coarse types"
+LOSO DM,DM head,Zhuang-ABCA-1.092,2,319,3008,0.21872663497924805,0.48405295053757613,0.259219641263937,animal 1,brain,"baseline: microglia, 10 coarse types"
+LOSO DM,DM head,Zhuang-ABCA-1.078,3,335,3008,0.22210019826889038,0.4465764773155527,0.2762632134103913,animal 1,brain,"baseline: microglia, 10 coarse types"
+LOSO DM,DM head,Zhuang-ABCA-1.092,3,304,3008,0.10650861263275146,0.29841410006487074,0.21214043086678036,animal 1,brain,"baseline: microglia, 10 coarse types"
+LOSO DM,DM head,Zhuang-ABCA-1.078,4,349,3008,0.19246941804885864,0.4508597689856128,0.25784345062992464,animal 1,brain,"baseline: microglia, 10 coarse types"
+LOSO DM,DM head,Zhuang-ABCA-1.092,4,347,3008,0.16733241081237793,0.3911440254520608,0.22924169614747367,animal 1,brain,"baseline: microglia, 10 coarse types"
+LOSO DM,DM head,Zhuang-ABCA-2.036,0,384,2859,0.1527823805809021,0.3569750540334301,0.23448282107120758,animal 2,brain,"baseline: microglia, 10 coarse types"
+LOSO DM,DM head,Zhuang-ABCA-2.044,0,314,2859,0.14424991607666016,0.3099408244551573,0.2200537060512593,animal 2,brain,"baseline: microglia, 10 coarse types"
+LOSO DM,DM head,Zhuang-ABCA-2.036,1,363,2859,0.22417837381362915,0.4639242585873214,0.28343048493748707,animal 2,brain,"baseline: microglia, 10 coarse types"
+LOSO DM,DM head,Zhuang-ABCA-2.044,1,293,2859,0.15331685543060303,0.3727696167014677,0.21034098404207255,animal 2,brain,"baseline: microglia, 10 coarse types"
+LOSO DM,DM head,Zhuang-ABCA-2.036,2,395,2859,0.22842586040496826,0.4425508506038646,0.2723653472370467,animal 2,brain,"baseline: microglia, 10 coarse types"
+LOSO DM,DM head,Zhuang-ABCA-2.044,2,320,2859,0.14819562435150146,0.3453736467184175,0.2139312785360542,animal 2,brain,"baseline: microglia, 10 coarse types"
+LOSO DM,DM head,Zhuang-ABCA-2.036,3,386,2859,0.205330491065979,0.4377507186666808,0.24922069528956334,animal 2,brain,"baseline: microglia, 10 coarse types"
+LOSO DM,DM head,Zhuang-ABCA-2.044,3,305,2859,0.1707984209060669,0.3849543749770956,0.2091206750499212,animal 2,brain,"baseline: microglia, 10 coarse types"
+LOSO DM,DM head,Zhuang-ABCA-2.036,4,344,2859,0.16400295495986938,0.4056142811805624,0.24271632040567293,animal 2,brain,"baseline: microglia, 10 coarse types"
+LOSO DM,DM head,Zhuang-ABCA-2.044,4,282,2859,0.14155668020248413,0.3613381195677266,0.21203433044733883,animal 2,brain,"baseline: microglia, 10 coarse types"
+within sample,DM head,Zhuang-ABCA-1.078,0,311,1186,0.008689403533935547,0.05585558553127135,0.081244603309778,,brain,(c) second focal class: 007 L2/3 IT CTX Glut
+within sample,DM head,Zhuang-ABCA-1.078,1,337,1160,-0.11278152465820312,-1.297040765830712,0.030718663079930125,,brain,(c) second focal class: 007 L2/3 IT CTX Glut
+within sample,DM head,Zhuang-ABCA-1.078,2,484,1013,-0.125282883644104,-1.7177164663401217,-0.012098131512245964,,brain,(c) second focal class: 007 L2/3 IT CTX Glut
+within sample,DM head,Zhuang-ABCA-1.078,3,315,1182,-0.05272197723388672,-0.5930003459946763,0.015874730299672124,,brain,(c) second focal class: 007 L2/3 IT CTX Glut
+within sample,DM head,Zhuang-ABCA-1.078,4,496,1001,-0.062403082847595215,-0.4715026820506372,0.02481595866180418,,brain,(c) second focal class: 007 L2/3 IT CTX Glut
+within sample,DM head,Zhuang-ABCA-1.092,0,242,889,-0.10593938827514648,-48.71507423061206,0.003564258489285511,,brain,(c) second focal class: 007 L2/3 IT CTX Glut
+within sample,DM head,Zhuang-ABCA-1.092,1,366,765,-0.043920040130615234,-0.40368603511861084,0.04520855819214009,,brain,(c) second focal class: 007 L2/3 IT CTX Glut
+within sample,DM head,Zhuang-ABCA-1.092,2,234,897,-0.12000656127929688,-0.5848216765725421,0.04176244638694017,,brain,(c) second focal class: 007 L2/3 IT CTX Glut
+within sample,DM head,Zhuang-ABCA-1.092,3,247,884,-0.0461883544921875,-0.40593189863204615,0.047876375463765844,,brain,(c) second focal class: 007 L2/3 IT CTX Glut
+within sample,DM head,Zhuang-ABCA-1.092,4,402,729,-0.09186089038848877,-2.0740044961575195,0.009923858461280596,,brain,(c) second focal class: 007 L2/3 IT CTX Glut
+within sample,DM head,Zhuang-ABCA-2.036,0,451,978,-0.032471418380737305,-0.7490274969895296,0.023598605136329182,,brain,(c) second focal class: 007 L2/3 IT CTX Glut
+within sample,DM head,Zhuang-ABCA-2.036,1,313,1116,-0.12630462646484375,-1.2707121085995732,0.0077454413737449955,,brain,(c) second focal class: 007 L2/3 IT CTX Glut
+within sample,DM head,Zhuang-ABCA-2.036,2,399,1030,-0.17522859573364258,-3.099594759071336,0.011030689727788066,,brain,(c) second focal class: 007 L2/3 IT CTX Glut
+within sample,DM head,Zhuang-ABCA-2.036,3,597,832,-0.05555868148803711,-0.4668047569873477,0.03552568750344761,,brain,(c) second focal class: 007 L2/3 IT CTX Glut
+within sample,DM head,Zhuang-ABCA-2.036,4,439,990,-0.07132434844970703,-1.277259894298156,0.007098915172141471,,brain,(c) second focal class: 007 L2/3 IT CTX Glut
+within sample,DM head,Zhuang-ABCA-2.044,0,308,732,-0.11928510665893555,-1.2731801184893985,-0.008050442358785211,,brain,(c) second focal class: 007 L2/3 IT CTX Glut
+within sample,DM head,Zhuang-ABCA-2.044,1,242,798,-0.13176286220550537,-1.227984507290848,0.017447553232804267,,brain,(c) second focal class: 007 L2/3 IT CTX Glut
+within sample,DM head,Zhuang-ABCA-2.044,2,313,727,-0.0964052677154541,-3.40587536622302,-0.0033782514735387465,,brain,(c) second focal class: 007 L2/3 IT CTX Glut
+within sample,DM head,Zhuang-ABCA-2.044,3,233,807,-0.15583014488220215,-1.256595738275224,0.010628698793967967,,brain,(c) second focal class: 007 L2/3 IT CTX Glut
+within sample,DM head,Zhuang-ABCA-2.044,4,359,681,-0.14325487613677979,-2.0652943781162647,0.005177252186668964,,brain,(c) second focal class: 007 L2/3 IT CTX Glut
+LOSO DM,DM head,Zhuang-ABCA-1.078,0,311,2469,0.011020779609680176,0.0708416976730026,0.11966004997685821,animal 1,brain,(c) second focal class: 007 L2/3 IT CTX Glut
+LOSO DM,DM head,Zhuang-ABCA-1.092,0,242,2469,-0.08279573917388916,-38.07271917937482,0.03582055756510333,animal 1,brain,(c) second focal class: 007 L2/3 IT CTX Glut
+LOSO DM,DM head,Zhuang-ABCA-1.078,1,337,2469,-0.07131087779998779,-0.8201087530432586,0.001865722924096088,animal 1,brain,(c) second focal class: 007 L2/3 IT CTX Glut
+LOSO DM,DM head,Zhuang-ABCA-1.092,1,366,2469,-0.032091617584228516,-0.29496643957047375,0.04810830612649591,animal 1,brain,(c) second focal class: 007 L2/3 IT CTX Glut
+LOSO DM,DM head,Zhuang-ABCA-1.078,2,484,2469,-0.05178654193878174,-0.7100299197754378,0.036632027223337714,animal 1,brain,(c) second focal class: 007 L2/3 IT CTX Glut
+LOSO DM,DM head,Zhuang-ABCA-1.092,2,234,2469,-0.08147525787353516,-0.39704909798962135,0.03896162065630224,animal 1,brain,(c) second focal class: 007 L2/3 IT CTX Glut
+LOSO DM,DM head,Zhuang-ABCA-1.078,3,315,2469,-0.03490734100341797,-0.3926268774206019,0.05937811551399294,animal 1,brain,(c) second focal class: 007 L2/3 IT CTX Glut
+LOSO DM,DM head,Zhuang-ABCA-1.092,3,247,2469,-0.008321762084960938,-0.07313680515905258,0.04902875503917694,animal 1,brain,(c) second focal class: 007 L2/3 IT CTX Glut
+LOSO DM,DM head,Zhuang-ABCA-1.078,4,496,2469,-0.03465390205383301,-0.26183654743159873,0.05388694383780847,animal 1,brain,(c) second focal class: 007 L2/3 IT CTX Glut
+LOSO DM,DM head,Zhuang-ABCA-1.092,4,402,2469,-0.06477737426757812,-1.4625219166944943,0.03302930952750301,animal 1,brain,(c) second focal class: 007 L2/3 IT CTX Glut
+LOSO DM,DM head,Zhuang-ABCA-2.036,0,451,2628,-0.02292323112487793,-0.5287767300785807,0.012398296554566039,animal 2,brain,(c) second focal class: 007 L2/3 IT CTX Glut
+LOSO DM,DM head,Zhuang-ABCA-2.044,0,308,2628,-0.022583603858947754,-0.2410443033702806,0.07433500175160768,animal 2,brain,(c) second focal class: 007 L2/3 IT CTX Glut
+LOSO DM,DM head,Zhuang-ABCA-2.036,1,313,2628,-0.04101705551147461,-0.4126600153640391,0.03372616337797923,animal 2,brain,(c) second focal class: 007 L2/3 IT CTX Glut
+LOSO DM,DM head,Zhuang-ABCA-2.044,1,242,2628,-0.08703899383544922,-0.8111734533621072,0.013407185199415767,animal 2,brain,(c) second focal class: 007 L2/3 IT CTX Glut
+LOSO DM,DM head,Zhuang-ABCA-2.036,2,399,2628,-0.028571248054504395,-0.5053929146615093,0.05030592292314271,animal 2,brain,(c) second focal class: 007 L2/3 IT CTX Glut
+LOSO DM,DM head,Zhuang-ABCA-2.044,2,313,2628,-0.0618739128112793,-2.1859265624132025,0.007312083933206908,animal 2,brain,(c) second focal class: 007 L2/3 IT CTX Glut
+LOSO DM,DM head,Zhuang-ABCA-2.036,3,597,2628,-0.018863797187805176,-0.15849386677774296,0.0577130257296854,animal 2,brain,(c) second focal class: 007 L2/3 IT CTX Glut
+LOSO DM,DM head,Zhuang-ABCA-2.044,3,233,2628,-0.0663689374923706,-0.5351912113655032,0.03658451651950136,animal 2,brain,(c) second focal class: 007 L2/3 IT CTX Glut
+LOSO DM,DM head,Zhuang-ABCA-2.036,4,439,2628,-0.021370649337768555,-0.3827006331994518,0.040051678440432795,animal 2,brain,(c) second focal class: 007 L2/3 IT CTX Glut
+LOSO DM,DM head,Zhuang-ABCA-2.044,4,359,2628,-0.07157254219055176,-1.0318557594681712,0.031297004909988144,animal 2,brain,(c) second focal class: 007 L2/3 IT CTX Glut
+within sample,DM head,Zhuang-ABCA-1.078,0,336,1077,0.11928385496139526,0.20396647478696658,0.24878756156146498,,brain,"(d) microglia, 28 class labels as the target"
+within sample,DM head,Zhuang-ABCA-1.078,1,285,1128,0.1920149326324463,0.3500996382089414,0.2897384118870114,,brain,"(d) microglia, 28 class labels as the target"
+within sample,DM head,Zhuang-ABCA-1.078,2,298,1115,0.08615267276763916,0.14207878063658544,0.2333720249657673,,brain,"(d) microglia, 28 class labels as the target"
+within sample,DM head,Zhuang-ABCA-1.078,3,335,1078,0.21250665187835693,0.3944532023770062,0.2702426208101367,,brain,"(d) microglia, 28 class labels as the target"
+within sample,DM head,Zhuang-ABCA-1.078,4,349,1064,0.10488903522491455,0.20869733212415445,0.25341350674905566,,brain,"(d) microglia, 28 class labels as the target"
+within sample,DM head,Zhuang-ABCA-1.092,0,325,1121,0.15100246667861938,0.3009474373453371,0.18303033491156523,,brain,"(d) microglia, 28 class labels as the target"
+within sample,DM head,Zhuang-ABCA-1.092,1,347,1099,0.15869766473770142,0.3088860019686833,0.27885928197906845,,brain,"(d) microglia, 28 class labels as the target"
+within sample,DM head,Zhuang-ABCA-1.092,2,319,1127,0.14458608627319336,0.29359179977239236,0.18372272526135636,,brain,"(d) microglia, 28 class labels as the target"
+within sample,DM head,Zhuang-ABCA-1.092,3,304,1142,0.10437297821044922,0.2442897497047514,0.23084290971474086,,brain,"(d) microglia, 28 class labels as the target"
+within sample,DM head,Zhuang-ABCA-1.092,4,347,1099,0.16643446683883667,0.3496227687396392,0.20677761187194116,,brain,"(d) microglia, 28 class labels as the target"
+within sample,DM head,Zhuang-ABCA-2.036,0,384,1235,0.18568134307861328,0.35910641784043584,0.18421804733375438,,brain,"(d) microglia, 28 class labels as the target"
+within sample,DM head,Zhuang-ABCA-2.036,1,363,1256,0.17266368865966797,0.32357762730174644,0.2233619019363358,,brain,"(d) microglia, 28 class labels as the target"
+within sample,DM head,Zhuang-ABCA-2.036,2,395,1224,0.14842957258224487,0.2645537179257155,0.23157613836879165,,brain,"(d) microglia, 28 class labels as the target"
+within sample,DM head,Zhuang-ABCA-2.036,3,386,1233,0.23565757274627686,0.4663393175580551,0.2556338396882385,,brain,"(d) microglia, 28 class labels as the target"
+within sample,DM head,Zhuang-ABCA-2.036,4,344,1275,0.02772587537765503,0.0627053170215455,0.19452460692746376,,brain,"(d) microglia, 28 class labels as the target"
+within sample,DM head,Zhuang-ABCA-2.044,0,314,1075,0.13906347751617432,0.2569225064773643,0.19575439820804758,,brain,"(d) microglia, 28 class labels as the target"
+within sample,DM head,Zhuang-ABCA-2.044,1,293,1096,0.1861690878868103,0.41388996030110303,0.2376852191203494,,brain,"(d) microglia, 28 class labels as the target"
+within sample,DM head,Zhuang-ABCA-2.044,2,320,1069,0.11629992723464966,0.2550018542200421,0.15358178886994872,,brain,"(d) microglia, 28 class labels as the target"
+within sample,DM head,Zhuang-ABCA-2.044,3,305,1084,0.10742843151092529,0.21425531776070922,0.17877489589852721,,brain,"(d) microglia, 28 class labels as the target"
+within sample,DM head,Zhuang-ABCA-2.044,4,282,1107,0.10029929876327515,0.2372898877830868,0.16865288540189555,,brain,"(d) microglia, 28 class labels as the target"
+LOSO DM,DM head,Zhuang-ABCA-1.078,0,336,3008,0.17715829610824585,0.30292744267997473,0.26967020098742406,animal 1,brain,"(d) microglia, 28 class labels as the target"
+LOSO DM,DM head,Zhuang-ABCA-1.092,0,325,3008,0.1969585418701172,0.392537749500742,0.2205265150737144,animal 1,brain,"(d) microglia, 28 class labels as the target"
+LOSO DM,DM head,Zhuang-ABCA-1.078,1,285,3008,0.25460100173950195,0.46421243064078094,0.31478999031192323,animal 1,brain,"(d) microglia, 28 class labels as the target"
+LOSO DM,DM head,Zhuang-ABCA-1.092,1,347,3008,0.270855188369751,0.5271871919872761,0.33634500398926676,animal 1,brain,"(d) microglia, 28 class labels as the target"
+LOSO DM,DM head,Zhuang-ABCA-1.078,2,298,3008,0.14258313179016113,0.23514113785801224,0.25192187625128604,animal 1,brain,"(d) microglia, 28 class labels as the target"
+LOSO DM,DM head,Zhuang-ABCA-1.092,2,319,3008,0.18601471185684204,0.37771541816965626,0.22959510831944588,animal 1,brain,"(d) microglia, 28 class labels as the target"
+LOSO DM,DM head,Zhuang-ABCA-1.078,3,335,3008,0.2507393956184387,0.4654205253790522,0.3164401507127057,animal 1,brain,"(d) microglia, 28 class labels as the target"
+LOSO DM,DM head,Zhuang-ABCA-1.092,3,304,3008,0.19557905197143555,0.4577617547451693,0.31083918529802257,animal 1,brain,"(d) microglia, 28 class labels as the target"
+LOSO DM,DM head,Zhuang-ABCA-1.078,4,349,3008,0.21379607915878296,0.4253892815713892,0.292790487201514,animal 1,brain,"(d) microglia, 28 class labels as the target"
+LOSO DM,DM head,Zhuang-ABCA-1.092,4,347,3008,0.1882449984550476,0.39543935106286116,0.2418579415373757,animal 1,brain,"(d) microglia, 28 class labels as the target"
+LOSO DM,DM head,Zhuang-ABCA-2.036,0,384,2859,0.2197747826576233,0.4250428913497541,0.2220931717841075,animal 2,brain,"(d) microglia, 28 class labels as the target"
+LOSO DM,DM head,Zhuang-ABCA-2.044,0,314,2859,0.15225309133529663,0.2812905771052778,0.20065959745184647,animal 2,brain,"(d) microglia, 28 class labels as the target"
+LOSO DM,DM head,Zhuang-ABCA-2.036,1,363,2859,0.2098853588104248,0.3933323036038952,0.2548758337019061,animal 2,brain,"(d) microglia, 28 class labels as the target"
+LOSO DM,DM head,Zhuang-ABCA-2.044,1,293,2859,0.16060179471969604,0.3570489128744894,0.24832116008912017,animal 2,brain,"(d) microglia, 28 class labels as the target"
+LOSO DM,DM head,Zhuang-ABCA-2.036,2,395,2859,0.17094284296035767,0.304680286220564,0.2543444433606259,animal 2,brain,"(d) microglia, 28 class labels as the target"
+LOSO DM,DM head,Zhuang-ABCA-2.044,2,320,2859,0.12577694654464722,0.2757813813787532,0.1816097058099835,animal 2,brain,"(d) microglia, 28 class labels as the target"
+LOSO DM,DM head,Zhuang-ABCA-2.036,3,386,2859,0.22968363761901855,0.4545175848722942,0.28502129001144283,animal 2,brain,"(d) microglia, 28 class labels as the target"
+LOSO DM,DM head,Zhuang-ABCA-2.044,3,305,2859,0.12599951028823853,0.2512934866014016,0.22180466834535922,animal 2,brain,"(d) microglia, 28 class labels as the target"
+LOSO DM,DM head,Zhuang-ABCA-2.036,4,344,2859,0.09455275535583496,0.21384213912418296,0.2307697587080722,animal 2,brain,"(d) microglia, 28 class labels as the target"
+LOSO DM,DM head,Zhuang-ABCA-2.044,4,282,2859,0.1185334324836731,0.28042852980437366,0.1962237675293667,animal 2,brain,"(d) microglia, 28 class labels as the target"
+within sample,DM head,Lung5_Rep1,0,3307,13033,0.1332722306251526,0.3243770539005982,0.3114948317205764,,nsclc,"baseline: myeloid, 9 coarse types"
+within sample,DM head,Lung5_Rep1,1,3284,13056,0.206862211227417,0.4468741884768946,0.3575338633130318,,nsclc,"baseline: myeloid, 9 coarse types"
+within sample,DM head,Lung5_Rep1,2,3420,12920,0.16992723941802979,0.38197156057841813,0.32680455301236505,,nsclc,"baseline: myeloid, 9 coarse types"
+within sample,DM head,Lung5_Rep1,3,3604,12736,0.18972128629684448,0.43479137390427197,0.3579377391496295,,nsclc,"baseline: myeloid, 9 coarse types"
+within sample,DM head,Lung5_Rep1,4,3544,12796,0.16375470161437988,0.3662336393774597,0.3339400544928433,,nsclc,"baseline: myeloid, 9 coarse types"
+within sample,DM head,Lung5_Rep2,0,3626,11523,0.1495487093925476,0.34995388503730446,0.325306398536861,,nsclc,"baseline: myeloid, 9 coarse types"
+within sample,DM head,Lung5_Rep2,1,3047,12102,0.2208092212677002,0.4752007536480176,0.349877682734977,,nsclc,"baseline: myeloid, 9 coarse types"
+within sample,DM head,Lung5_Rep2,2,3869,11280,0.19190722703933716,0.45609875048901044,0.33310036260394976,,nsclc,"baseline: myeloid, 9 coarse types"
+within sample,DM head,Lung5_Rep2,3,3831,11318,0.19050925970077515,0.463728971563031,0.3292782598713427,,nsclc,"baseline: myeloid, 9 coarse types"
+within sample,DM head,Lung5_Rep2,4,3348,11801,0.19116348028182983,0.421883790973533,0.3425864236097312,,nsclc,"baseline: myeloid, 9 coarse types"
+within sample,DM head,Lung5_Rep3,0,3995,12514,0.10508310794830322,0.25011001205748734,0.3056583017963403,,nsclc,"baseline: myeloid, 9 coarse types"
+within sample,DM head,Lung5_Rep3,1,3831,12678,0.19691723585128784,0.44356693078635284,0.3571562362065625,,nsclc,"baseline: myeloid, 9 coarse types"
+within sample,DM head,Lung5_Rep3,2,3381,13128,0.16408222913742065,0.38792219544343987,0.323084771777705,,nsclc,"baseline: myeloid, 9 coarse types"
+within sample,DM head,Lung5_Rep3,3,3549,12960,0.19749826192855835,0.4682091072880468,0.3487370485914323,,nsclc,"baseline: myeloid, 9 coarse types"
+within sample,DM head,Lung5_Rep3,4,3794,12715,0.16240054368972778,0.3859628242804815,0.33173444074211506,,nsclc,"baseline: myeloid, 9 coarse types"
+within sample,DM head,Lung6,0,2416,6133,0.23291760683059692,0.3851036102040492,0.3103345416202405,,nsclc,"baseline: myeloid, 9 coarse types"
+within sample,DM head,Lung6,1,1806,6743,0.2885285019874573,0.5269293576814802,0.2805787858336016,,nsclc,"baseline: myeloid, 9 coarse types"
+within sample,DM head,Lung6,2,1721,6828,0.2775796055793762,0.5212807166287112,0.2795113777493201,,nsclc,"baseline: myeloid, 9 coarse types"
+within sample,DM head,Lung6,3,1814,6735,0.23148953914642334,0.3893293597723799,0.3226913261354942,,nsclc,"baseline: myeloid, 9 coarse types"
+within sample,DM head,Lung6,4,2443,6106,0.24030619859695435,0.3961995337401946,0.30201253758041574,,nsclc,"baseline: myeloid, 9 coarse types"
+within sample,DM head,Lung9_Rep1,0,1583,6257,0.21531713008880615,0.40342222578116704,0.34026285695495395,,nsclc,"baseline: myeloid, 9 coarse types"
+within sample,DM head,Lung9_Rep1,1,2504,5336,0.15407228469848633,0.3342108457271738,0.26030062516935343,,nsclc,"baseline: myeloid, 9 coarse types"
+within sample,DM head,Lung9_Rep1,2,2623,5217,0.14705771207809448,0.3012343188543662,0.2803785396310461,,nsclc,"baseline: myeloid, 9 coarse types"
+within sample,DM head,Lung9_Rep1,3,1860,5980,0.16810214519500732,0.3685564943419133,0.29461112723802674,,nsclc,"baseline: myeloid, 9 coarse types"
+within sample,DM head,Lung9_Rep1,4,1911,5929,0.18704724311828613,0.38771828056708224,0.3037958530952688,,nsclc,"baseline: myeloid, 9 coarse types"
+within sample,DM head,Lung9_Rep2,0,715,2712,-0.015845417976379395,-0.03353475723980873,0.1899207254470537,,nsclc,"baseline: myeloid, 9 coarse types"
+within sample,DM head,Lung9_Rep2,1,759,2668,0.06374883651733398,0.125114993102465,0.20309851254312322,,nsclc,"baseline: myeloid, 9 coarse types"
+within sample,DM head,Lung9_Rep2,2,702,2725,0.06441372632980347,0.14002791520383104,0.20261636872490035,,nsclc,"baseline: myeloid, 9 coarse types"
+within sample,DM head,Lung9_Rep2,3,869,2558,0.0816527009010315,0.16071160103687443,0.20137007351287414,,nsclc,"baseline: myeloid, 9 coarse types"
+within sample,DM head,Lung9_Rep2,4,721,2706,0.07373160123825073,0.15903092887723286,0.18983863172086474,,nsclc,"baseline: myeloid, 9 coarse types"
+within sample,DM head,Lung12,0,584,2037,0.03557014465332031,0.08125255620405519,0.1781793357987984,,nsclc,"baseline: myeloid, 9 coarse types"
+within sample,DM head,Lung12,1,605,2016,0.05939680337905884,0.11177698115783374,0.21031273858596114,,nsclc,"baseline: myeloid, 9 coarse types"
+within sample,DM head,Lung12,2,597,2024,0.028775155544281006,0.0646685193136846,0.2030969162803183,,nsclc,"baseline: myeloid, 9 coarse types"
+within sample,DM head,Lung12,3,626,1995,0.05772757530212402,0.12621664207459485,0.19334795523206255,,nsclc,"baseline: myeloid, 9 coarse types"
+within sample,DM head,Lung12,4,585,2036,0.0764957070350647,0.15584617235165665,0.2265463818785777,,nsclc,"baseline: myeloid, 9 coarse types"
+within sample,DM head,Lung13,0,4610,16510,0.21033626794815063,0.4180874231921454,0.3065237168400185,,nsclc,"baseline: myeloid, 9 coarse types"
+within sample,DM head,Lung13,1,4639,16481,0.25808167457580566,0.4627171664739476,0.32429189529961266,,nsclc,"baseline: myeloid, 9 coarse types"
+within sample,DM head,Lung13,2,4781,16339,0.25229281187057495,0.4657467973332992,0.3132071767781799,,nsclc,"baseline: myeloid, 9 coarse types"
+within sample,DM head,Lung13,3,5154,15966,0.2791292071342468,0.5109178857694836,0.3435637696394009,,nsclc,"baseline: myeloid, 9 coarse types"
+within sample,DM head,Lung13,4,4299,16821,0.26547956466674805,0.5089939102361515,0.32528001033143483,,nsclc,"baseline: myeloid, 9 coarse types"
+LOSO DM,DM head,Lung5_Rep1,0,3307,43557,-0.01164257526397705,-0.028337368154113394,0.22208050947519478,Lung5,nsclc,"baseline: myeloid, 9 coarse types"
+LOSO DM,DM head,Lung5_Rep2,0,3626,43557,-0.02487647533416748,-0.05821259992538865,0.2106894842111056,Lung5,nsclc,"baseline: myeloid, 9 coarse types"
+LOSO DM,DM head,Lung5_Rep3,0,3995,43557,-0.05857264995574951,-0.1394097155356171,0.2114006798195557,Lung5,nsclc,"baseline: myeloid, 9 coarse types"
+LOSO DM,DM head,Lung5_Rep1,1,3284,43557,0.0049860477447509766,0.01077111197072678,0.2675537690387375,Lung5,nsclc,"baseline: myeloid, 9 coarse types"
+LOSO DM,DM head,Lung5_Rep2,1,3047,43557,-0.046839237213134766,-0.1008021345131921,0.2728372839186628,Lung5,nsclc,"baseline: myeloid, 9 coarse types"
+LOSO DM,DM head,Lung5_Rep3,1,3831,43557,-0.060022830963134766,-0.13520473610310244,0.2647460851676169,Lung5,nsclc,"baseline: myeloid, 9 coarse types"
+LOSO DM,DM head,Lung5_Rep1,2,3420,43557,-0.011829972267150879,-0.026592046007213484,0.2534556573269845,Lung5,nsclc,"baseline: myeloid, 9 coarse types"
+LOSO DM,DM head,Lung5_Rep2,2,3869,43557,-0.02765977382659912,-0.06573795305027544,0.23914888878749496,Lung5,nsclc,"baseline: myeloid, 9 coarse types"
+LOSO DM,DM head,Lung5_Rep3,2,3381,43557,-0.06058335304260254,-0.1432307900932313,0.23971229665052332,Lung5,nsclc,"baseline: myeloid, 9 coarse types"
+LOSO DM,DM head,Lung5_Rep1,3,3604,43557,-0.04992365837097168,-0.11441191674970903,0.20040975074333098,Lung5,nsclc,"baseline: myeloid, 9 coarse types"
+LOSO DM,DM head,Lung5_Rep2,3,3831,43557,-0.06802499294281006,-0.1655833426023407,0.17910967663114108,Lung5,nsclc,"baseline: myeloid, 9 coarse types"
+LOSO DM,DM head,Lung5_Rep3,3,3549,43557,-0.08068227767944336,-0.19127346659852315,0.1949945018357248,Lung5,nsclc,"baseline: myeloid, 9 coarse types"
+LOSO DM,DM head,Lung5_Rep1,4,3544,43557,-0.016025662422180176,-0.03584102694120296,0.2501480208104333,Lung5,nsclc,"baseline: myeloid, 9 coarse types"
+LOSO DM,DM head,Lung5_Rep2,4,3348,43557,-0.007902026176452637,-0.017439192646937825,0.25855319297547397,Lung5,nsclc,"baseline: myeloid, 9 coarse types"
+LOSO DM,DM head,Lung5_Rep3,4,3794,43557,-0.0475233793258667,-0.11294455848009792,0.25992424233598554,Lung5,nsclc,"baseline: myeloid, 9 coarse types"
+LOSO DM,DM head,Lung6,0,2416,83006,0.06425875425338745,0.10624477293463049,0.26449614205384064,Lung6,nsclc,"baseline: myeloid, 9 coarse types"
+LOSO DM,DM head,Lung6,1,1806,83006,-0.014423012733459473,-0.026340236001377734,0.20665046048395574,Lung6,nsclc,"baseline: myeloid, 9 coarse types"
+LOSO DM,DM head,Lung6,2,1721,83006,-0.07333183288574219,-0.13771354101677832,0.21209794937822793,Lung6,nsclc,"baseline: myeloid, 9 coarse types"
+LOSO DM,DM head,Lung6,3,1814,83006,0.018957436084747314,0.03188345564562208,0.27522924279955935,Lung6,nsclc,"baseline: myeloid, 9 coarse types"
+LOSO DM,DM head,Lung6,4,2443,83006,0.04823791980743408,0.0795312041382544,0.2582849940273913,Lung6,nsclc,"baseline: myeloid, 9 coarse types"
+LOSO DM,DM head,Lung9_Rep1,0,1583,80288,0.09733724594116211,0.18237289523967115,0.2778689783220824,Lung9,nsclc,"baseline: myeloid, 9 coarse types"
+LOSO DM,DM head,Lung9_Rep2,0,715,80288,-0.10905981063842773,-0.2308108425938069,0.2171948708164553,Lung9,nsclc,"baseline: myeloid, 9 coarse types"
+LOSO DM,DM head,Lung9_Rep1,1,2504,80288,0.0648769736289978,0.14072997143645216,0.23479977473314173,Lung9,nsclc,"baseline: myeloid, 9 coarse types"
+LOSO DM,DM head,Lung9_Rep2,1,759,80288,-0.2748246192932129,-0.5393773788782534,0.2480386195019738,Lung9,nsclc,"baseline: myeloid, 9 coarse types"
+LOSO DM,DM head,Lung9_Rep1,2,2623,80288,0.08568626642227173,0.17552050644701714,0.24806684890178657,Lung9,nsclc,"baseline: myeloid, 9 coarse types"
+LOSO DM,DM head,Lung9_Rep2,2,702,80288,-0.2509653568267822,-0.5455693639723496,0.20552399081148173,Lung9,nsclc,"baseline: myeloid, 9 coarse types"
+LOSO DM,DM head,Lung9_Rep1,3,1860,80288,0.047185540199279785,0.10345220317862121,0.24795216237957154,Lung9,nsclc,"baseline: myeloid, 9 coarse types"
+LOSO DM,DM head,Lung9_Rep2,3,869,80288,-0.10588324069976807,-0.20840296705503716,0.22770719748179172,Lung9,nsclc,"baseline: myeloid, 9 coarse types"
+LOSO DM,DM head,Lung9_Rep1,4,1911,80288,0.04403775930404663,0.09128305786680037,0.25060058920339334,Lung9,nsclc,"baseline: myeloid, 9 coarse types"
+LOSO DM,DM head,Lung9_Rep2,4,721,80288,-0.18593227863311768,-0.401035410634013,0.20815667716720554,Lung9,nsclc,"baseline: myeloid, 9 coarse types"
+LOSO DM,DM head,Lung12,0,584,88934,-0.14135003089904785,-0.3228845831808487,0.17909067589640199,Lung12,nsclc,"baseline: myeloid, 9 coarse types"
+LOSO DM,DM head,Lung12,1,605,88934,-0.049012184143066406,-0.09223449195576254,0.2080128114388651,Lung12,nsclc,"baseline: myeloid, 9 coarse types"
+LOSO DM,DM head,Lung12,2,597,88934,-0.20701920986175537,-0.4652494667021674,0.17596223482460246,Lung12,nsclc,"baseline: myeloid, 9 coarse types"
+LOSO DM,DM head,Lung12,3,626,88934,-0.14026570320129395,-0.30667953683562515,0.18560304208959058,Lung12,nsclc,"baseline: myeloid, 9 coarse types"
+LOSO DM,DM head,Lung12,4,585,88934,-0.13235557079315186,-0.2696505450701465,0.1985778952741832,Lung12,nsclc,"baseline: myeloid, 9 coarse types"
+LOSO DM,DM head,Lung13,0,4610,70435,-0.1471346616744995,-0.29246098241556484,0.24445821094931,Lung13,nsclc,"baseline: myeloid, 9 coarse types"
+LOSO DM,DM head,Lung13,1,4639,70435,-0.34299516677856445,-0.614959399759393,0.23186688567303712,Lung13,nsclc,"baseline: myeloid, 9 coarse types"
+LOSO DM,DM head,Lung13,2,4781,70435,-0.3049205541610718,-0.5629005855880961,0.2307826772351279,Lung13,nsclc,"baseline: myeloid, 9 coarse types"
+LOSO DM,DM head,Lung13,3,5154,70435,-0.16556155681610107,-0.3030437460903328,0.260510910795891,Lung13,nsclc,"baseline: myeloid, 9 coarse types"
+LOSO DM,DM head,Lung13,4,4299,70435,-0.18966889381408691,-0.3636449834991364,0.2558253925334176,Lung13,nsclc,"baseline: myeloid, 9 coarse types"
+within sample,DM head,Lung5_Rep1,0,3176,9975,0.15477609634399414,0.3660288949352156,0.35284746806818135,,nsclc,(c) second focal class: fibroblast
+within sample,DM head,Lung5_Rep1,1,3117,10034,0.1476806402206421,0.35370354414707417,0.35856532295624155,,nsclc,(c) second focal class: fibroblast
+within sample,DM head,Lung5_Rep1,2,2928,10223,0.15626245737075806,0.3583593882318822,0.33535951149602505,,nsclc,(c) second focal class: fibroblast
+within sample,DM head,Lung5_Rep1,3,2857,10294,0.08516669273376465,0.23523932056451693,0.2940454431323562,,nsclc,(c) second focal class: fibroblast
+within sample,DM head,Lung5_Rep1,4,3308,9843,0.15659207105636597,0.367680547744309,0.35606366856646027,,nsclc,(c) second focal class: fibroblast
+within sample,DM head,Lung5_Rep2,0,3045,9625,0.11687439680099487,0.27511738317369866,0.32175771758042615,,nsclc,(c) second focal class: fibroblast
+within sample,DM head,Lung5_Rep2,1,3079,9591,0.1272985339164734,0.3083623998748124,0.32724628868675265,,nsclc,(c) second focal class: fibroblast
+within sample,DM head,Lung5_Rep2,2,2814,9856,0.1405317783355713,0.3447761616816637,0.3160555377629042,,nsclc,(c) second focal class: fibroblast
+within sample,DM head,Lung5_Rep2,3,2876,9794,0.11298280954360962,0.30500817245940165,0.30512149095481217,,nsclc,(c) second focal class: fibroblast
+within sample,DM head,Lung5_Rep2,4,2611,10059,0.1534038782119751,0.37294788200013784,0.3428431334053384,,nsclc,(c) second focal class: fibroblast
+within sample,DM head,Lung5_Rep3,0,2976,9314,0.1518973708152771,0.37819494120883573,0.3498704757219529,,nsclc,(c) second focal class: fibroblast
+within sample,DM head,Lung5_Rep3,1,2976,9314,0.14429080486297607,0.34362385605418583,0.3609122680740903,,nsclc,(c) second focal class: fibroblast
+within sample,DM head,Lung5_Rep3,2,2822,9468,0.130487859249115,0.3268778020336163,0.32903349515972713,,nsclc,(c) second focal class: fibroblast
+within sample,DM head,Lung5_Rep3,3,2592,9698,0.11774677038192749,0.28947752010347255,0.3188376565918527,,nsclc,(c) second focal class: fibroblast
+within sample,DM head,Lung5_Rep3,4,3079,9211,0.17210638523101807,0.4033801988523931,0.3773598205852633,,nsclc,(c) second focal class: fibroblast
+within sample,DM head,Lung6,0,743,2508,-0.04911243915557861,-0.09142929244434868,0.2068307216627631,,nsclc,(c) second focal class: fibroblast
+within sample,DM head,Lung6,1,723,2528,0.08802247047424316,0.21932665405565496,0.20298155910413251,,nsclc,(c) second focal class: fibroblast
+within sample,DM head,Lung6,2,704,2547,0.1005064845085144,0.2427258240862922,0.20041975018608257,,nsclc,(c) second focal class: fibroblast
+within sample,DM head,Lung6,3,717,2534,0.10746884346008301,0.24273046210089838,0.22505401896146524,,nsclc,(c) second focal class: fibroblast
+within sample,DM head,Lung6,4,745,2506,0.0713701844215393,0.1660831647373652,0.21949702188942005,,nsclc,(c) second focal class: fibroblast
+within sample,DM head,Lung9_Rep1,0,3067,10882,0.12007015943527222,0.3021954910471209,0.26036699444646716,,nsclc,(c) second focal class: fibroblast
+within sample,DM head,Lung9_Rep1,1,3373,10576,0.1056908369064331,0.28624942597868996,0.27074274868631704,,nsclc,(c) second focal class: fibroblast
+within sample,DM head,Lung9_Rep1,2,3015,10934,0.13413387537002563,0.3469559556096529,0.2942194644921754,,nsclc,(c) second focal class: fibroblast
+within sample,DM head,Lung9_Rep1,3,3248,10701,0.1191028356552124,0.3117152193192606,0.2693109174019678,,nsclc,(c) second focal class: fibroblast
+within sample,DM head,Lung9_Rep1,4,3037,10912,0.09915608167648315,0.2899298906436356,0.24206507009136122,,nsclc,(c) second focal class: fibroblast
+within sample,DM head,Lung9_Rep2,0,1704,6207,0.0056604743003845215,0.0159343674519586,0.13981976769473567,,nsclc,(c) second focal class: fibroblast
+within sample,DM head,Lung9_Rep2,1,1707,6204,0.02018028497695923,0.05122564835027937,0.13452452970694273,,nsclc,(c) second focal class: fibroblast
+within sample,DM head,Lung9_Rep2,2,1724,6187,0.02412724494934082,0.07770544752852668,0.13705488906309513,,nsclc,(c) second focal class: fibroblast
+within sample,DM head,Lung9_Rep2,3,1831,6080,0.03431367874145508,0.08637604280320729,0.1347375541228503,,nsclc,(c) second focal class: fibroblast
+within sample,DM head,Lung9_Rep2,4,1719,6192,0.02916264533996582,0.08324718441655209,0.1422230160576795,,nsclc,(c) second focal class: fibroblast
+within sample,DM head,Lung12,0,3824,12720,0.07817542552947998,0.20918704288794207,0.20824592416151796,,nsclc,(c) second focal class: fibroblast
+within sample,DM head,Lung12,1,3633,12911,0.11215215921401978,0.28605237454255417,0.21437017569971914,,nsclc,(c) second focal class: fibroblast
+within sample,DM head,Lung12,2,4443,12101,0.0627831220626831,0.17634293881994909,0.18588511678436329,,nsclc,(c) second focal class: fibroblast
+within sample,DM head,Lung12,3,4034,12510,0.08344799280166626,0.23795386737846422,0.19106851989795723,,nsclc,(c) second focal class: fibroblast
+within sample,DM head,Lung12,4,3921,12623,0.10674136877059937,0.28405345056778747,0.2082069837443466,,nsclc,(c) second focal class: fibroblast
+within sample,DM head,Lung13,0,3020,10586,0.10823321342468262,0.30616190129301385,0.2187093187657624,,nsclc,(c) second focal class: fibroblast
+within sample,DM head,Lung13,1,2938,10668,0.20630180835723877,0.4391658815099357,0.27420215565479505,,nsclc,(c) second focal class: fibroblast
+within sample,DM head,Lung13,2,2999,10607,0.19180679321289062,0.42832547339820454,0.2725256604140569,,nsclc,(c) second focal class: fibroblast
+within sample,DM head,Lung13,3,2808,10798,0.1531829833984375,0.3876937278962213,0.24927213963615313,,nsclc,(c) second focal class: fibroblast
+within sample,DM head,Lung13,4,2808,10798,0.11460751295089722,0.31748056105543315,0.21410949513757116,,nsclc,(c) second focal class: fibroblast
+LOSO DM,DM head,Lung5_Rep1,0,3176,55261,0.0332411527633667,0.07861176693141178,0.2453696483800648,Lung5,nsclc,(c) second focal class: fibroblast
+LOSO DM,DM head,Lung5_Rep2,0,3045,55261,0.020414113998413086,0.0480539602922269,0.22912510408869727,Lung5,nsclc,(c) second focal class: fibroblast
+LOSO DM,DM head,Lung5_Rep3,0,2976,55261,0.013769268989562988,0.034282804554459596,0.24609949360316868,Lung5,nsclc,(c) second focal class: fibroblast
+LOSO DM,DM head,Lung5_Rep1,1,3117,55261,0.008613407611846924,0.0206296017876269,0.2424712164271513,Lung5,nsclc,(c) second focal class: fibroblast
+LOSO DM,DM head,Lung5_Rep2,1,3079,55261,-0.03980708122253418,-0.09642693218954458,0.21787100568275436,Lung5,nsclc,(c) second focal class: fibroblast
+LOSO DM,DM head,Lung5_Rep3,1,2976,55261,-0.007976055145263672,-0.018994715759739943,0.23723969619391636,Lung5,nsclc,(c) second focal class: fibroblast
+LOSO DM,DM head,Lung5_Rep1,2,2928,55261,0.05213475227355957,0.1195615264519048,0.2607806012334869,Lung5,nsclc,(c) second focal class: fibroblast
+LOSO DM,DM head,Lung5_Rep2,2,2814,55261,0.01878124475479126,0.04607730404363481,0.23299208534079913,Lung5,nsclc,(c) second focal class: fibroblast
+LOSO DM,DM head,Lung5_Rep3,2,2822,55261,0.012435555458068848,0.031151611027968148,0.23381333131573057,Lung5,nsclc,(c) second focal class: fibroblast
+LOSO DM,DM head,Lung5_Rep1,3,2857,55261,-0.1294170618057251,-0.3574634720618339,0.1636903296493479,Lung5,nsclc,(c) second focal class: fibroblast
+LOSO DM,DM head,Lung5_Rep2,3,2876,55261,-0.14265906810760498,-0.385122142244718,0.17292599430662423,Lung5,nsclc,(c) second focal class: fibroblast
+LOSO DM,DM head,Lung5_Rep3,3,2592,55261,-0.09656941890716553,-0.23741352575875263,0.18663310380987513,Lung5,nsclc,(c) second focal class: fibroblast
+LOSO DM,DM head,Lung5_Rep1,4,3308,55261,0.00905752182006836,0.0212671980231363,0.2552705339838668,Lung5,nsclc,(c) second focal class: fibroblast
+LOSO DM,DM head,Lung5_Rep2,4,2611,55261,0.026982545852661133,0.06559862399838613,0.2658840750829601,Lung5,nsclc,(c) second focal class: fibroblast
+LOSO DM,DM head,Lung5_Rep3,4,3079,55261,-0.0036885738372802734,-0.008645220489446973,0.253057973129919,Lung5,nsclc,(c) second focal class: fibroblast
+LOSO DM,DM head,Lung6,0,743,90121,-0.06146597862243652,-0.11442703786400087,0.22869476015984955,Lung6,nsclc,(c) second focal class: fibroblast
+LOSO DM,DM head,Lung6,1,723,90121,-0.20515453815460205,-0.5111860434654423,0.20927597676444257,Lung6,nsclc,(c) second focal class: fibroblast
+LOSO DM,DM head,Lung6,2,704,90121,-0.18720686435699463,-0.45210953947765237,0.21671829525696282,Lung6,nsclc,(c) second focal class: fibroblast
+LOSO DM,DM head,Lung6,3,717,90121,-0.25596654415130615,-0.578129209767608,0.21501145735886762,Lung6,nsclc,(c) second focal class: fibroblast
+LOSO DM,DM head,Lung6,4,745,90121,-0.44384682178497314,-1.032861066818577,0.21668198056473137,Lung6,nsclc,(c) second focal class: fibroblast
+LOSO DM,DM head,Lung9_Rep1,0,3067,71512,-0.07866275310516357,-0.19798032594891463,0.21368535076900985,Lung9,nsclc,(c) second focal class: fibroblast
+LOSO DM,DM head,Lung9_Rep2,0,1704,71512,-0.07039737701416016,-0.19817026161950624,0.17039796799535478,Lung9,nsclc,(c) second focal class: fibroblast
+LOSO DM,DM head,Lung9_Rep1,1,3373,71512,-0.0799330472946167,-0.21648791488960967,0.19051414833697072,Lung9,nsclc,(c) second focal class: fibroblast
+LOSO DM,DM head,Lung9_Rep2,1,1707,71512,-0.18892443180084229,-0.4795658990572161,0.12343883074793877,Lung9,nsclc,(c) second focal class: fibroblast
+LOSO DM,DM head,Lung9_Rep1,2,3015,71512,-0.0028074979782104492,-0.0072619846494038475,0.21224721204409924,Lung9,nsclc,(c) second focal class: fibroblast
+LOSO DM,DM head,Lung9_Rep2,2,1724,71512,-0.13256239891052246,-0.42693728829899635,0.11426955989169486,Lung9,nsclc,(c) second focal class: fibroblast
+LOSO DM,DM head,Lung9_Rep1,3,3248,71512,0.0033478140830993652,0.008761878719448923,0.21699556379251364,Lung9,nsclc,(c) second focal class: fibroblast
+LOSO DM,DM head,Lung9_Rep2,3,1831,71512,-0.1184377670288086,-0.2981372446678928,0.15313379315335796,Lung9,nsclc,(c) second focal class: fibroblast
+LOSO DM,DM head,Lung9_Rep1,4,3037,71512,-0.09454977512359619,-0.27646116605741267,0.1812733891963288,Lung9,nsclc,(c) second focal class: fibroblast
+LOSO DM,DM head,Lung9_Rep2,4,1719,71512,-0.10716426372528076,-0.3059092589579504,0.13465743234951133,Lung9,nsclc,(c) second focal class: fibroblast
+LOSO DM,DM head,Lung12,0,3824,76828,-0.14671814441680908,-0.3925982437663167,0.14019830317551832,Lung12,nsclc,(c) second focal class: fibroblast
+LOSO DM,DM head,Lung12,1,3633,76828,-0.13193440437316895,-0.33650845350897846,0.12233965705323548,Lung12,nsclc,(c) second focal class: fibroblast
+LOSO DM,DM head,Lung12,2,4443,76828,-0.204545259475708,-0.5745192496420094,0.12005986716203824,Lung12,nsclc,(c) second focal class: fibroblast
+LOSO DM,DM head,Lung12,3,4034,76828,-0.22355175018310547,-0.637462948230818,0.11049037889068572,Lung12,nsclc,(c) second focal class: fibroblast
+LOSO DM,DM head,Lung12,4,3921,76828,-0.14995551109313965,-0.39905222172300675,0.11859684901297103,Lung12,nsclc,(c) second focal class: fibroblast
+LOSO DM,DM head,Lung13,0,3020,79766,-0.11982202529907227,-0.3389434529528397,0.1788399153188416,Lung13,nsclc,(c) second focal class: fibroblast
+LOSO DM,DM head,Lung13,1,2938,79766,-0.060099244117736816,-0.12793653013134434,0.19019359557103488,Lung13,nsclc,(c) second focal class: fibroblast
+LOSO DM,DM head,Lung13,2,2999,79766,-0.11558544635772705,-0.25811489885118916,0.18735896492753967,Lung13,nsclc,(c) second focal class: fibroblast
+LOSO DM,DM head,Lung13,3,2808,79766,-0.12105560302734375,-0.3063819295014117,0.1898631986308195,Lung13,nsclc,(c) second focal class: fibroblast
+LOSO DM,DM head,Lung13,4,2808,79766,-0.16671228408813477,-0.46181884698789666,0.19320445606344863,Lung13,nsclc,(c) second focal class: fibroblast
+within sample,DM head,Lung5_Rep1,0,3307,13033,0.15610426664352417,0.37562172257415266,0.25062197304286665,,nsclc,"(d) myeloid, 22 author labels as the target"
+within sample,DM head,Lung5_Rep1,1,3284,13056,0.24547362327575684,0.499496050868629,0.23840466152891285,,nsclc,"(d) myeloid, 22 author labels as the target"
+within sample,DM head,Lung5_Rep1,2,3420,12920,0.22966408729553223,0.48618211246262166,0.2431728035628664,,nsclc,"(d) myeloid, 22 author labels as the target"
+within sample,DM head,Lung5_Rep1,3,3604,12736,0.24052447080612183,0.5091438871494047,0.25825611818623107,,nsclc,"(d) myeloid, 22 author labels as the target"
+within sample,DM head,Lung5_Rep1,4,3544,12796,0.21957135200500488,0.4583233588508956,0.24039590491634058,,nsclc,"(d) myeloid, 22 author labels as the target"
+within sample,DM head,Lung5_Rep2,0,3626,11523,0.19263464212417603,0.4423352584985323,0.23290574544049472,,nsclc,"(d) myeloid, 22 author labels as the target"
+within sample,DM head,Lung5_Rep2,1,3047,12102,0.24131757020950317,0.5064250701256796,0.21766654174020705,,nsclc,"(d) myeloid, 22 author labels as the target"
+within sample,DM head,Lung5_Rep2,2,3869,11280,0.2505069375038147,0.5498618539868955,0.23244599048184103,,nsclc,"(d) myeloid, 22 author labels as the target"
+within sample,DM head,Lung5_Rep2,3,3831,11318,0.2414587140083313,0.528876761318207,0.24845987327967803,,nsclc,"(d) myeloid, 22 author labels as the target"
+within sample,DM head,Lung5_Rep2,4,3348,11801,0.23478221893310547,0.5014380490965485,0.2500234076912654,,nsclc,"(d) myeloid, 22 author labels as the target"
+within sample,DM head,Lung5_Rep3,0,3995,12514,0.1265299916267395,0.29692439956218625,0.22678643665054374,,nsclc,"(d) myeloid, 22 author labels as the target"
+within sample,DM head,Lung5_Rep3,1,3831,12678,0.2180536985397339,0.4728613820594032,0.22628044903800185,,nsclc,"(d) myeloid, 22 author labels as the target"
+within sample,DM head,Lung5_Rep3,2,3381,13128,0.20495837926864624,0.46412457490553927,0.21638282387625726,,nsclc,"(d) myeloid, 22 author labels as the target"
+within sample,DM head,Lung5_Rep3,3,3549,12960,0.26607221364974976,0.5675591527546257,0.24896251906965386,,nsclc,"(d) myeloid, 22 author labels as the target"
+within sample,DM head,Lung5_Rep3,4,3794,12715,0.22253090143203735,0.48602494118635864,0.22984724562090095,,nsclc,"(d) myeloid, 22 author labels as the target"
+within sample,DM head,Lung6,0,2416,6133,0.2335054874420166,0.40507663391628956,0.19031353822782604,,nsclc,"(d) myeloid, 22 author labels as the target"
+within sample,DM head,Lung6,1,1806,6743,0.27905499935150146,0.5324768248366659,0.16047239473824257,,nsclc,"(d) myeloid, 22 author labels as the target"
+within sample,DM head,Lung6,2,1721,6828,0.2510153651237488,0.4921248832263122,0.15960909168200912,,nsclc,"(d) myeloid, 22 author labels as the target"
+within sample,DM head,Lung6,3,1814,6735,0.26254117488861084,0.4618787614315482,0.20031264829361256,,nsclc,"(d) myeloid, 22 author labels as the target"
+within sample,DM head,Lung6,4,2443,6106,0.25201326608657837,0.4384394488263103,0.18156255651356257,,nsclc,"(d) myeloid, 22 author labels as the target"
+within sample,DM head,Lung9_Rep1,0,1583,6257,0.2065865397453308,0.43287333132199596,0.2160762552644573,,nsclc,"(d) myeloid, 22 author labels as the target"
+within sample,DM head,Lung9_Rep1,1,2504,5336,0.14963847398757935,0.3564207702005704,0.15243700274571392,,nsclc,"(d) myeloid, 22 author labels as the target"
+within sample,DM head,Lung9_Rep1,2,2623,5217,0.14187151193618774,0.31809472371427117,0.16302912620309964,,nsclc,"(d) myeloid, 22 author labels as the target"
+within sample,DM head,Lung9_Rep1,3,1860,5980,0.15153896808624268,0.3712959917653321,0.1744114600107779,,nsclc,"(d) myeloid, 22 author labels as the target"
+within sample,DM head,Lung9_Rep1,4,1911,5929,0.18023383617401123,0.4121466701167167,0.1801937180971297,,nsclc,"(d) myeloid, 22 author labels as the target"
+within sample,DM head,Lung9_Rep2,0,715,2712,0.009585976600646973,0.020506988778227344,0.13677608164045452,,nsclc,"(d) myeloid, 22 author labels as the target"
+within sample,DM head,Lung9_Rep2,1,759,2668,0.11849147081375122,0.2420777042907511,0.15018237027319997,,nsclc,"(d) myeloid, 22 author labels as the target"
+within sample,DM head,Lung9_Rep2,2,702,2725,0.1145477294921875,0.2650913398924234,0.14311280966859607,,nsclc,"(d) myeloid, 22 author labels as the target"
+within sample,DM head,Lung9_Rep2,3,869,2558,0.10397052764892578,0.213771191334749,0.13702576582603146,,nsclc,"(d) myeloid, 22 author labels as the target"
+within sample,DM head,Lung9_Rep2,4,721,2706,0.09159231185913086,0.2082806558930155,0.13549410861641104,,nsclc,"(d) myeloid, 22 author labels as the target"
+within sample,DM head,Lung12,0,584,2037,0.06102418899536133,0.15090055850461548,0.1340668254196425,,nsclc,"(d) myeloid, 22 author labels as the target"
+within sample,DM head,Lung12,1,605,2016,0.08537280559539795,0.16796320704284326,0.14161094384449452,,nsclc,"(d) myeloid, 22 author labels as the target"
+within sample,DM head,Lung12,2,597,2024,0.044799745082855225,0.10712846667762815,0.13360482390495262,,nsclc,"(d) myeloid, 22 author labels as the target"
+within sample,DM head,Lung12,3,626,1995,0.08622711896896362,0.1961791239764124,0.13222607290096045,,nsclc,"(d) myeloid, 22 author labels as the target"
+within sample,DM head,Lung12,4,585,2036,0.10996150970458984,0.23336028502605896,0.15376344799304628,,nsclc,"(d) myeloid, 22 author labels as the target"
+within sample,DM head,Lung13,0,4610,16510,0.26115232706069946,0.508073117033938,0.20870941258311565,,nsclc,"(d) myeloid, 22 author labels as the target"
+within sample,DM head,Lung13,1,4639,16481,0.30908888578414917,0.5496760112494277,0.21277164772059776,,nsclc,"(d) myeloid, 22 author labels as the target"
+within sample,DM head,Lung13,2,4781,16339,0.3005692958831787,0.5489312076624169,0.205841762514307,,nsclc,"(d) myeloid, 22 author labels as the target"
+within sample,DM head,Lung13,3,5154,15966,0.330474317073822,0.583728437538824,0.22093343288116765,,nsclc,"(d) myeloid, 22 author labels as the target"
+within sample,DM head,Lung13,4,4299,16821,0.3057771921157837,0.5690707755650806,0.22963503406082564,,nsclc,"(d) myeloid, 22 author labels as the target"
+LOSO DM,DM head,Lung5_Rep1,0,3307,43557,-0.014012336730957031,-0.033716811034962796,0.1642505957675086,Lung5,nsclc,"(d) myeloid, 22 author labels as the target"
+LOSO DM,DM head,Lung5_Rep2,0,3626,43557,-0.010811805725097656,-0.024826494484642733,0.14140776335016012,Lung5,nsclc,"(d) myeloid, 22 author labels as the target"
+LOSO DM,DM head,Lung5_Rep3,0,3995,43557,-0.09967374801635742,-0.23390160231082452,0.14993123898513291,Lung5,nsclc,"(d) myeloid, 22 author labels as the target"
+LOSO DM,DM head,Lung5_Rep1,1,3284,43557,0.07611453533172607,0.15487981683958257,0.17454761551485273,Lung5,nsclc,"(d) myeloid, 22 author labels as the target"
+LOSO DM,DM head,Lung5_Rep2,1,3047,43557,0.01656019687652588,0.03475295585484647,0.14573895527041386,Lung5,nsclc,"(d) myeloid, 22 author labels as the target"
+LOSO DM,DM head,Lung5_Rep3,1,3831,43557,-0.0024913549423217773,-0.0054026395750959135,0.16391942323781972,Lung5,nsclc,"(d) myeloid, 22 author labels as the target"
+LOSO DM,DM head,Lung5_Rep1,2,3420,43557,0.06297105550765991,0.13330512903098837,0.16815918836011007,Lung5,nsclc,"(d) myeloid, 22 author labels as the target"
+LOSO DM,DM head,Lung5_Rep2,2,3869,43557,0.047103285789489746,0.10339154799930046,0.1491270449292149,Lung5,nsclc,"(d) myeloid, 22 author labels as the target"
+LOSO DM,DM head,Lung5_Rep3,2,3381,43557,-0.0031698942184448242,-0.007178168620775649,0.14629710811693883,Lung5,nsclc,"(d) myeloid, 22 author labels as the target"
+LOSO DM,DM head,Lung5_Rep1,3,3604,43557,0.008833765983581543,0.018699377805405475,0.15004227152132824,Lung5,nsclc,"(d) myeloid, 22 author labels as the target"
+LOSO DM,DM head,Lung5_Rep2,3,3831,43557,-0.008054256439208984,-0.017641562773535624,0.13799125137721424,Lung5,nsclc,"(d) myeloid, 22 author labels as the target"
+LOSO DM,DM head,Lung5_Rep3,3,3549,43557,-0.027057647705078125,-0.05771672057136556,0.1374703564046834,Lung5,nsclc,"(d) myeloid, 22 author labels as the target"
+LOSO DM,DM head,Lung5_Rep1,4,3544,43557,0.04515331983566284,0.09425100779940568,0.15879029119161503,Lung5,nsclc,"(d) myeloid, 22 author labels as the target"
+LOSO DM,DM head,Lung5_Rep2,4,3348,43557,0.040392398834228516,0.08626839699277283,0.16455516147061555,Lung5,nsclc,"(d) myeloid, 22 author labels as the target"
+LOSO DM,DM head,Lung5_Rep3,4,3794,43557,0.010437548160552979,0.022796423769540396,0.15320734713289014,Lung5,nsclc,"(d) myeloid, 22 author labels as the target"
+LOSO DM,DM head,Lung6,0,2416,83006,-0.08004128932952881,-0.13885265143491116,0.15603254599678482,Lung6,nsclc,"(d) myeloid, 22 author labels as the target"
+LOSO DM,DM head,Lung6,1,1806,83006,-0.1396803855895996,-0.2665301405943473,0.10947058240829764,Lung6,nsclc,"(d) myeloid, 22 author labels as the target"
+LOSO DM,DM head,Lung6,2,1721,83006,-0.17792272567749023,-0.34882406722064807,0.11264514699531526,Lung6,nsclc,"(d) myeloid, 22 author labels as the target"
+LOSO DM,DM head,Lung6,3,1814,83006,-0.030947566032409668,-0.05444488269101027,0.1610749345023393,Lung6,nsclc,"(d) myeloid, 22 author labels as the target"
+LOSO DM,DM head,Lung6,4,2443,83006,-0.09803104400634766,-0.1705492634155416,0.1498039442785436,Lung6,nsclc,"(d) myeloid, 22 author labels as the target"
+LOSO DM,DM head,Lung9_Rep1,0,1583,80288,-0.03226625919342041,-0.0676094537600219,0.17866378029538627,Lung9,nsclc,"(d) myeloid, 22 author labels as the target"
+LOSO DM,DM head,Lung9_Rep2,0,715,80288,-0.13799810409545898,-0.29521515542936233,0.14693327104541823,Lung9,nsclc,"(d) myeloid, 22 author labels as the target"
+LOSO DM,DM head,Lung9_Rep1,1,2504,80288,0.005022227764129639,0.011962339899044643,0.13719663794604617,Lung9,nsclc,"(d) myeloid, 22 author labels as the target"
+LOSO DM,DM head,Lung9_Rep2,1,759,80288,-0.419986367225647,-0.8580308347358112,0.15439299315299954,Lung9,nsclc,"(d) myeloid, 22 author labels as the target"
+LOSO DM,DM head,Lung9_Rep1,2,2623,80288,0.024761974811553955,0.055519627787175695,0.1495273609945526,Lung9,nsclc,"(d) myeloid, 22 author labels as the target"
+LOSO DM,DM head,Lung9_Rep2,2,702,80288,-0.3826158046722412,-0.88546614388808,0.13686342596982806,Lung9,nsclc,"(d) myeloid, 22 author labels as the target"
+LOSO DM,DM head,Lung9_Rep1,3,1860,80288,-0.013516664505004883,-0.03311810431419103,0.14541741789961218,Lung9,nsclc,"(d) myeloid, 22 author labels as the target"
+LOSO DM,DM head,Lung9_Rep2,3,869,80288,-0.18651413917541504,-0.3834870384320455,0.15241967566518777,Lung9,nsclc,"(d) myeloid, 22 author labels as the target"
+LOSO DM,DM head,Lung9_Rep1,4,1911,80288,-0.02292311191558838,-0.05241903765284716,0.15784291110633794,Lung9,nsclc,"(d) myeloid, 22 author labels as the target"
+LOSO DM,DM head,Lung9_Rep2,4,721,80288,-0.2704288959503174,-0.6149545379702204,0.1487751605969929,Lung9,nsclc,"(d) myeloid, 22 author labels as the target"
+LOSO DM,DM head,Lung12,0,584,88934,-0.15888500213623047,-0.39289068736639327,0.12867119520172798,Lung12,nsclc,"(d) myeloid, 22 author labels as the target"
+LOSO DM,DM head,Lung12,1,605,88934,-0.07798707485198975,-0.15343245555393312,0.1409947929130486,Lung12,nsclc,"(d) myeloid, 22 author labels as the target"
+LOSO DM,DM head,Lung12,2,597,88934,-0.18836140632629395,-0.4504237379846157,0.12065260448867111,Lung12,nsclc,"(d) myeloid, 22 author labels as the target"
+LOSO DM,DM head,Lung12,3,626,88934,-0.1729731559753418,-0.3935388612820512,0.12252789410929915,Lung12,nsclc,"(d) myeloid, 22 author labels as the target"
+LOSO DM,DM head,Lung12,4,585,88934,-0.14881300926208496,-0.31581092648036074,0.13529933894235052,Lung12,nsclc,"(d) myeloid, 22 author labels as the target"
+LOSO DM,DM head,Lung13,0,4610,70435,-0.20851349830627441,-0.4056640207670675,0.1617155471529542,Lung13,nsclc,"(d) myeloid, 22 author labels as the target"
+LOSO DM,DM head,Lung13,1,4639,70435,-0.3485833406448364,-0.6199119705891422,0.1531074187006427,Lung13,nsclc,"(d) myeloid, 22 author labels as the target"
+LOSO DM,DM head,Lung13,2,4781,70435,-0.35111987590789795,-0.641251984671489,0.14191019089654786,Lung13,nsclc,"(d) myeloid, 22 author labels as the target"
+LOSO DM,DM head,Lung13,3,5154,70435,-0.21242260932922363,-0.37520954408680723,0.1644579924882244,Lung13,nsclc,"(d) myeloid, 22 author labels as the target"
+LOSO DM,DM head,Lung13,4,4299,70435,-0.21808993816375732,-0.40587922661934717,0.167042508503238,Lung13,nsclc,"(d) myeloid, 22 author labels as the target"
