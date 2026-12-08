@@ -1,0 +1,5 @@
+dataset,focal,samples,panel_genes,median_counts_per_focal_cell,n_types,marker_genes,marker_fraction,within_sample_DM
+GBM (Xenium),myeloid,4,347,284.0,11,270,0.7780979827089337,0.7939793494785128
+NSCLC (CosMx),myeloid,8,960,211.0,9,311,0.32395833333333335,0.3382111129047578
+brain (MERFISH),microglia,4,1122,178.0,10,605,0.5392156862745098,0.30355454382617003
+breast (Xenium Rep1),myeloid,1,313,124.0,9,209,0.6677316293929713,0.6384507258282599

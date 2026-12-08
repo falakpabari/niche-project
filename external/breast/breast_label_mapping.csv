@@ -1,0 +1,21 @@
+author_label,coarse
+Invasive_Tumor,invasive tumor
+Prolif_Invasive_Tumor,invasive tumor
+DCIS_1,DCIS
+DCIS_2,DCIS
+Myoepi_ACTA2+,myoepithelial
+Myoepi_KRT15+,myoepithelial
+Stromal,stromal
+Perivascular-Like,stromal
+Endothelial,endothelial
+CD4+_T_Cells,T cells
+CD8+_T_Cells,T cells
+B_Cells,B cells
+Macrophages_1,myeloid
+Macrophages_2,myeloid
+IRF7+_DCs,myeloid
+LAMP3+_DCs,myeloid
+Mast_Cells,mast
+Stromal_&_T_Cell_Hybrid,"unlabeled (kept in graph, not counted)"
+T_Cell_&_Tumor_Hybrid,"unlabeled (kept in graph, not counted)"
+Unlabeled,"unlabeled (kept in graph, not counted)"

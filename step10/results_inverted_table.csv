@@ -1,0 +1,41 @@
+setting,patient,model,fraction,spearman
+leave one patient out,SNU18,"inversion, MAP",-0.5603543038081794,0.2899482570925306
+leave one patient out,SNU18,"inversion, posterior mean (Laplace)",-0.6258313937606499,0.2632899216224993
+leave one patient out,SNU18,ridge x to c (direct),0.1362924096189232,0.3158878703683741
+leave one patient out,SNU18,training mean composition,-0.3757356960257216,
+leave one patient out,SNU21,"inversion, MAP",-0.45040768415768007,0.3085901092598369
+leave one patient out,SNU21,"inversion, posterior mean (Laplace)",-0.8619759681934547,0.2798177351547659
+leave one patient out,SNU21,ridge x to c (direct),0.5026860433242406,0.36356787449887806
+leave one patient out,SNU21,training mean composition,-0.4487377679057555,
+leave one patient out,SNU25,"inversion, MAP",-0.9706786909545653,0.2745684675847767
+leave one patient out,SNU25,"inversion, posterior mean (Laplace)",-2.0629888455621748,0.20518961453086032
+leave one patient out,SNU25,ridge x to c (direct),0.31649760453048165,0.3121400004161809
+leave one patient out,SNU25,training mean composition,-0.6158325964652178,
+leave one patient out,SNU33,"inversion, MAP",-0.3550009418236063,0.347914344193892
+leave one patient out,SNU33,"inversion, posterior mean (Laplace)",-0.39690277733517854,0.3089328934743761
+leave one patient out,SNU33,ridge x to c (direct),0.42549569627928496,0.44299908563007195
+leave one patient out,SNU33,training mean composition,-0.24293991506634774,
+within patient (block),SNU18,"inversion, MAP",-0.29145450551896035,0.3507051038553975
+within patient (block),SNU18,"inversion, posterior mean (Laplace)",-1.8789850513593733,0.31213070503677925
+within patient (block),SNU18,ridge x to c (direct),0.7297987848193837,0.40497036475524384
+within patient (block),SNU18,training mean composition,-0.04653744556274516,
+within patient (block),SNU21,"inversion, MAP",-0.20395386457105907,0.3514557025902864
+within patient (block),SNU21,"inversion, posterior mean (Laplace)",-1.6328800153183476,0.29052511463116276
+within patient (block),SNU21,ridge x to c (direct),0.7506625394849169,0.388796842573944
+within patient (block),SNU21,training mean composition,-0.11462905027166474,
+within patient (block),SNU25,"inversion, MAP",-0.7903787318205826,0.32864508480371607
+within patient (block),SNU25,"inversion, posterior mean (Laplace)",-0.6647871177611002,0.27451740753490117
+within patient (block),SNU25,ridge x to c (direct),0.733321061893343,0.36295767487042746
+within patient (block),SNU25,training mean composition,-0.12918051313116635,
+within patient (block),SNU33,"inversion, MAP",0.28869422632727615,0.4246300249516837
+within patient (block),SNU33,"inversion, posterior mean (Laplace)",-0.3130528846105749,0.399891829433665
+within patient (block),SNU33,ridge x to c (direct),0.6257631102267995,0.47045624843906336
+within patient (block),SNU33,training mean composition,-0.31985350019557685,
+within patient (block),SNU18,DM head (R1),0.7687802501465221,0.4169984947366734
+within patient (block),SNU21,DM head (R1),0.853545945067235,0.4008004117871976
+within patient (block),SNU25,DM head (R1),0.7924337680932638,0.36923419483002645
+within patient (block),SNU33,DM head (R1),0.7611574346070303,0.49063576057797975
+leave one patient out,SNU18,DM head (R1),0.17078932474813746,0.3280113057284019
+leave one patient out,SNU21,DM head (R1),0.6316192308975681,0.3812457504836738
+leave one patient out,SNU25,DM head (R1),0.3008009608386728,0.33139691988342546
+leave one patient out,SNU33,DM head (R1),0.5383220370745959,0.4583780584262218
