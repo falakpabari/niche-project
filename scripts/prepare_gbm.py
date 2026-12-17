@@ -613,7 +613,7 @@ def _consensus_niches(cfg):
     }
     for n, d in res.items():
         d.to_csv(P(cfg, "results", f"{n}_{HS}.csv"), index=False)
-    # save for step 4b
+    # save for the held-out-section step
     out = tab.copy()
     for m in MODES:
         for k in KS:
@@ -730,7 +730,7 @@ def _consensus_niches(cfg):
         fig.tight_layout()
         save_fig(fig, cfg, f"consensus_niches_{s}")
         plt.close(fig)
-    print("STEP4a done")
+    print("done")
 
 
 def _ot_run(cfg, a_):
@@ -818,7 +818,7 @@ def _ot_run(cfg, a_):
         )
     )
 
-    # ---------------- data (identical construction to step 4)
+    # ---------------- data (same construction as the graph step)
     tab = pd.read_parquet(
         P(cfg, "intermediate", "niches", f"consensus_niches_{HS}.parquet")
     )
@@ -863,7 +863,7 @@ def _ot_run(cfg, a_):
     ).tocoo()
     elen = np.linalg.norm(all_xy[Gr.row] - all_xy[Gr.col], axis=1)
 
-    def holdout(rep):  # identical to step 4
+    def holdout(rep):  # same holdout as the graph step
         rng = np.random.default_rng(H["seed"] + rep)
         held = np.zeros(n, bool)
         tiles = []
@@ -1306,7 +1306,7 @@ def _ot_run(cfg, a_):
                     f"  rep {rep} {meth:4s} alpha={alpha} eps={eps} {st:6s} tau={tu}: {secs:6.0f}s conv={conv} R2={r2v:.3f} hit={hv:.4f} rss={mem:.1f}GB",
                     flush=True,
                 )
-    print("STEP5 done")
+    print("done")
 
 
 def _noise_ceiling_run(cfg, a_):
@@ -1927,7 +1927,7 @@ def _conformal_run(cfg, a):
                     flush=True,
                 )
                 pd.DataFrame(rows).to_csv(res_path, index=False)
-    print("STEP8 done")
+    print("done")
 
 
 def _heldout_run(cfg, a):
@@ -2094,7 +2094,7 @@ def _heldout_run(cfg, a):
                 flush=True,
             )
             pd.DataFrame(res).to_csv(res_path, index=False)
-    print("STEP9 done")
+    print("done")
 
 
 def _mlp_run(cfg, a):
@@ -2248,7 +2248,7 @@ def _mlp_run(cfg, a):
                     res_path, mode="a", header=not os.path.exists(res_path), index=False
                 )
                 rows = []
-    print("STEP7 done")
+    print("done")
 
 
 def _placebo_run(cfg, a):
@@ -2488,7 +2488,7 @@ def _export_snu21_run(cfg, a):
     m7 = pd.read_csv(os.path.join(R, "mlp_encoder_e100_all.csv"))
     lab = sub.subtype.map(norm_sub).values
     B = {
-        "r2": "pooled over target dimensions, 1 - SSE/SST on held-out cells (mlplib.r2)",
+        "r2": "pooled over target dimensions, 1 - SSE/SST on held-out cells (r2)",
         "fraction": "r2 divided by the mean ceiling of the same regime and target",
         "encoder": "MLP encoder, no domain term, 347 genes, mlp_encoder_e100_all.csv variant none",
         "knn": "kNN regression in PCA-30 space, k = 15, mlp_encoder_e100_all.csv variant knn",
@@ -2774,7 +2774,7 @@ def _export_envi_run(cfg, a):
     print("EXPORT done")
 
 
-def _export_step10_run(cfg, a):
+def _export_context_inputs_run(cfg, a):
     """Write all-cell counts, Delaunay edges and regional composition per patient."""
     import scanpy as sc
     import scipy.sparse as sp
@@ -3077,9 +3077,9 @@ def step_export_envi_input(cfg, out):
     )
 
 
-def step_export_step10(cfg, out):
-    """Write the per-patient step10 context inputs."""
-    _export_step10_run(
+def step_export_context_inputs(cfg, out):
+    """Write the per-patient context inputs."""
+    _export_context_inputs_run(
         cfg, argparse.Namespace(patients=os.path.join(out, "notebook_data", "patients"))
     )
 
@@ -3102,7 +3102,7 @@ STEPS = {
     "export_patients": step_export_patients,
     "type_frequencies": step_type_frequencies,
     "export_envi_input": step_export_envi_input,
-    "export_step10": step_export_step10,
+    "export_context_inputs": step_export_context_inputs,
 }
 
 

@@ -1,4 +1,4 @@
-"""Models: Dirichlet-multinomial MLP head and losses, MSE/multinomial heads, affinity (G4) and GCN variants, MLP with MMD/DANN terms."""
+"""Models: Dirichlet-multinomial MLP head and losses, MSE/multinomial heads, affinity and GCN variants, MLP with MMD/DANN terms."""
 
 import numpy as np, torch, torch.nn as nn, torch.nn.functional as F
 
@@ -29,9 +29,6 @@ def dm_logpmf(alpha, n, N):
         - torch.lgamma(N + A)
         + (torch.lgamma(n + alpha) - torch.lgamma(alpha)).sum(1)
     )
-
-
-# d_in/K default to the 347-gene, 11-type head of the GBM runs; train_dm infers them from the data (replaces the global D_IN of the old lopo_lib copies).
 
 
 def make_head(d_in, K):

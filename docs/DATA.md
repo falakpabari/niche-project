@@ -34,7 +34,7 @@ python scripts/prepare_external.py --config config.yaml --out .
 ```
 
 - `prepare_scrna.py` keeps the matched myeloid scRNA cells on the 347 panel genes (`data/scrna/`).
-- `prepare_gbm.py` runs the glioblastoma pipeline; the steps `export_snu21`, `export_patients` and `export_step10` write `notebook_data/snu21/`, `notebook_data/patients/<patient>/` and `notebook_data/patients/<patient>/step10/`. `--steps name,name` runs a subset; the step list and outputs are in [REPRODUCE.md](REPRODUCE.md).
+- `prepare_gbm.py` runs the glioblastoma pipeline; the steps `export_snu21`, `export_patients` and `export_context_inputs` write `notebook_data/snu21/`, `notebook_data/patients/<patient>/` and `notebook_data/patients/<patient>/step10/`. `--steps name,name` runs a subset; the step list and outputs are in [REPRODUCE.md](REPRODUCE.md).
 - `prepare_external.py` compacts the lung CosMx and mouse brain downloads (steps `lung_labels`, which needs R with data.table, `lung_compact`, `brain`) into `notebook_data/nsclc/data/` and `notebook_data/brain/data/`, and counts nuclear transcripts of SNU21 (`nuclear_counts`, from the SNU21 Xenium archive; needs `export_patients` first). The SEA-AD and breast notebooks read their downloads directly.
 
 `config.yaml` holds the section-to-patient map, graph, niche and holdout settings; `paths.root` is overridden by `--out`.

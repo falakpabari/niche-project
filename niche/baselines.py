@@ -20,7 +20,7 @@ def knn_predict(Xtr, Ytr, Xte, k=15, n_pcs=30, seed=0):
     return Ytr[idx].mean(1)
 
 
-# PCA on raw (unstandardized) expression with a fixed seed: the variant used by the LOPO notebooks (E9/E10 lopo_lib); knn_predict is the standardized variant of the external pipelines.
+# PCA on raw (unstandardized) expression with a fixed seed; knn_predict is the standardized variant used for the external datasets.
 
 
 def knn_predict_raw(Xtr, Ctr, Xte, k=15):
