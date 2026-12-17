@@ -1,2 +1,0 @@
-name,n_cells,n_focal,mean_degree,focal_degree,mean_labelled_neighbors,share_N0,cap_um,ann_cells,ceiling_mean,ceilings
-Xenium Rep1,167780,13590,5.885326022171892,5.885430335998535,5.528109073638916,0.001177336276674025,50,5.988888888888889,0.5518353356536898,"0.541, 0.531, 0.556, 0.580, 0.551"

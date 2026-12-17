@@ -1,5 +1,0 @@
-patient,cells_total,cells_unflagged,genes_tested,sets_used,components
-SNU21,1287,1085,5260,"CT_control(12),HBV_ccGSC(36),PAN(32),PNZ_ccGSC(25)","OPC,astrocyte,endothelial,fibroblast,lymphoid,microglia,myeloid,neoplastic,neurons,oligodendrocyte,pericytes,tumor,vascular,immune,neural"
-SNU18,4657,3873,7058,"CT(7),CT_control(13),HBV_ccGSC(36),MVP(8),PAN(34),PNZ_ccGSC(27)","OPC,astrocyte,endothelial,fibroblast,lymphoid,microglia,myeloid,neoplastic,neurons,oligodendrocyte,pericytes,tumor,vascular,immune,neural"
-SNU25,2900,2566,6473,"CT(6),CT_control(15),HBV_ccGSC(38),MVP(9),PAN(38),PNZ_ccGSC(29)","OPC,astrocyte,endothelial,fibroblast,lymphoid,microglia,myeloid,neoplastic,neurons,oligodendrocyte,pericytes,tumor,vascular,immune,neural"
-SNU33,10795,7586,4634,"CT_control(9),HBV_ccGSC(37),PAN(28),PNZ_ccGSC(24)","OPC,astrocyte,endothelial,fibroblast,lymphoid,microglia,myeloid,neoplastic,neurons,oligodendrocyte,pericytes,tumor,vascular,immune,neural"

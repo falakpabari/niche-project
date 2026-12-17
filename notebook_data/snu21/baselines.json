@@ -1,8 +1,8 @@
 {
  "r2": "pooled over target dimensions, 1 - SSE/SST on held-out cells (mlplib.r2)",
  "fraction": "r2 divided by the mean ceiling of the same regime and target",
- "encoder": "MLP encoder, no domain term, 347 genes, step7_mlp_e100_all.csv variant none",
- "knn": "kNN regression in PCA-30 space, k = 15, step7_mlp_e100_all.csv variant knn",
+ "encoder": "MLP encoder, no domain term, 347 genes, mlp_encoder_e100_all.csv variant none",
+ "knn": "kNN regression in PCA-30 space, k = 15, mlp_encoder_e100_all.csv variant knn",
  "cell_type_only": "mean target of the training cells of the same authors' subtype (global mean for an unseen subtype), computed by 32_export_notebook_data.py on the same holdouts",
  "regimes": {
   "block": {

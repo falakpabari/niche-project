@@ -6,6 +6,11 @@ env/
 __pycache__/
 notebook_data/snu21/xenium_expr.npy
 notebook_data/patients/
+notebook_data/patients
 notebook_data/scrna_full/
-experiments/external/*/data/
-experiments/external/*/raw/
+results/scratch/
+results/cache/
+notebook_data/*/data/
+notebook_data/*/sections.pkl
+notebook_data/*/raw/
+_scratch/

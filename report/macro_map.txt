@@ -1,0 +1,384 @@
+\allGenesTwentyone = 85 | results/gene_sets_table.csv :: fraction_of_ceiling x 100 of all genes
+\atlasCells = 729,307 | results/runs.csv :: 01_prepare n_cells_kept summed over the 7 sections of the config that holds all 7
+\brainContext = 62 | results/brain_pooled_table.csv :: mean over 2 animals of LOPO DM + oracle context x 100
+\brainDivergence = 0.005 | results/ring_js_dataset_summary.csv :: mean JS between samples of different patients, brain
+\brainGenes = 1122 | results/predictability_diagnostic.csv :: panel_genes brain
+\brainLopo = 40 | results/ring_js_dataset_summary.csv :: LOPO_DM x 100, brain (mean of 2 animals)
+\brainLoss = -9 | results/ring_js_dataset_summary.csv :: LOPO_loss x 100, brain
+\brainWithin = 30 | results/ring_js_dataset_summary.csv :: within_slide_DM x 100, brain (mean of 2 animals)
+\breastCeiling = 0.55 | results/breast_within.csv :: mean over repeats of r2 / fraction, DM head (the split-half ceiling)
+\breastDistanceAligned = 0.338 | results/breast_scffpe_distance.csv :: w1_within_matched_subtypes of DM head with MMD lambda = 1
+\breastDistanceNone = 0.387 | results/breast_scffpe_distance.csv :: w1_within_matched_subtypes of DM head, MMD lambda = 0
+\breastFlagAligned = 17 | results/breast_scffpe_flags.csv :: mean over 5 repeats x 100 of flag_scffpe, lam = 1
+\breastFlagNone = 35 | results/breast_scffpe_flags.csv :: mean over 5 repeats x 100 of flag_scffpe, lam = 0
+\breastFlagXenium = 10 | results/breast_scffpe_flags.csv :: mean over 5 repeats x 100 of flag_heldout_xenium, lam = 1
+\breastFloor = 2 | results/breast_within.csv :: mean over 5 repeats of fraction x 100, subtype-mean floor
+\breastGenes = 313 | results/predictability_diagnostic.csv :: panel_genes breast
+\breastKnn = 55 | results/breast_within.csv :: mean over 5 repeats of fraction x 100, kNN regression
+\breastRidge = 55 | results/breast_within.csv :: mean over 5 repeats of fraction x 100, ridge
+\breastWithin = 64 | results/breast_within.csv :: mean over 5 repeats of fraction x 100, DM head
+\breastWithinMax = 67 | results/breast_within.csv :: mean over 5 repeats of fraction x 100, DM head, maximum over repeats
+\breastWithinMin = 60 | results/breast_within.csv :: mean over 5 repeats of fraction x 100, DM head, minimum over repeats
+\calibratedTwoHundredBlock = 31 | results/pairing_calibration.csv :: calibrated_200_paired, mean of 10 draws x 5 repeats, fraction x 100, block
+\calibratedTwoHundredRandom = 45 | results/pairing_calibration.csv :: calibrated_200_paired, mean of 10 draws x 5 repeats, fraction x 100, random
+\ceilingEstimatorCorrelation = 1.000 | results/ceiling_resampling.csv :: Pearson correlation of split_half and resampling over the 20 patient x repeat rows
+\ceilingResamplingGapMax = 0.03 | results/ceiling_resampling_table.csv :: max over patients of (resampling - split_half)
+\ceilingResamplingGapMin = 0.02 | results/ceiling_resampling_table.csv :: min over patients of (resampling - split_half)
+\ceilingSplitHalfEighteen = 0.425 | results/ceiling_resampling_table.csv :: split_half_stored_mean
+\ceilingSplitHalfThirtythree = 0.601 | results/ceiling_resampling_table.csv :: split_half_stored_mean
+\ceilingSplitHalfTwentyfive = 0.292 | results/ceiling_resampling_table.csv :: split_half_stored_mean
+\ceilingSplitHalfTwentyone = 0.411 | results/ceiling_resampling_table.csv :: split_half_stored_mean
+\closestAuc = 0.976 | results/closest_vs_farthest_patient.csv :: domain_AUC_PCs, most similar to the others
+\closestContext = 90 | results/closest_vs_farthest_patient.csv :: LOPO_DM_with_true_label_context x 100, most similar to the others
+\closestDistance = 4.51 | results/closest_vs_farthest_patient.csv :: centroid_distance_to_pooled_training, most similar to the others
+\closestLopo = 63 | results/closest_vs_farthest_patient.csv :: LOPO_DM x 100, most similar to the others
+\closestMmd = 0.20 | results/closest_vs_farthest_patient.csv :: MMD, most similar to the others
+\closestWithin = 85 | results/closest_vs_farthest_patient.csv :: within_patient_DM x 100, most similar to the others
+\couplingMax = 19 | results/context_summary.csv :: max over patients of G1 best of four x 100
+\couplingMin = -10 | results/context_summary.csv :: min over patients of G1 best of four x 100
+\ctxEnvironmentAxesEighteen = 18 | results/context_summary.csv :: H1 true environmental axes x 100
+\ctxEnvironmentAxesThirtythree = 54 | results/context_summary.csv :: H1 true environmental axes x 100
+\ctxEnvironmentAxesTwentyfive = 25 | results/context_summary.csv :: H1 true environmental axes x 100
+\ctxEnvironmentAxesTwentyone = 65 | results/context_summary.csv :: H1 true environmental axes x 100
+\ctxHarmonySmoothedEighteen = 18 | results/context_summary.csv :: G0c (ii) smoothed over Harmony neighbors x 100
+\ctxHarmonySmoothedThirtythree = 54 | results/context_summary.csv :: G0c (ii) smoothed over Harmony neighbors x 100
+\ctxHarmonySmoothedTwentyfive = 27 | results/context_summary.csv :: G0c (ii) smoothed over Harmony neighbors x 100
+\ctxHarmonySmoothedTwentyone = 63 | results/context_summary.csv :: G0c (ii) smoothed over Harmony neighbors x 100
+\ctxLeakedGlobalEighteen = 82 | results/context_oracle_table.csv :: lopo x 100 of 'regional + frequencies (the G0 test)', leaked version (100 um region contained the neighbors)
+\ctxLeakedGlobalThirtythree = 80 | results/context_oracle_table.csv :: lopo x 100 of 'regional + frequencies (the G0 test)', leaked version (100 um region contained the neighbors)
+\ctxLeakedGlobalTwentyfive = 92 | results/context_oracle_table.csv :: lopo x 100 of 'regional + frequencies (the G0 test)', leaked version (100 um region contained the neighbors)
+\ctxLeakedGlobalTwentyone = 105 | results/context_oracle_table.csv :: lopo x 100 of 'regional + frequencies (the G0 test)', leaked version (100 um region contained the neighbors)
+\ctxLeakedGlobalWithinEighteen = 94 | results/context_oracle_table.csv :: within x 100 of 'regional + frequencies (the G0 test)', leaked version
+\ctxLeakedGlobalWithinThirtythree = 91 | results/context_oracle_table.csv :: within x 100 of 'regional + frequencies (the G0 test)', leaked version
+\ctxLeakedGlobalWithinTwentyfive = 117 | results/context_oracle_table.csv :: within x 100 of 'regional + frequencies (the G0 test)', leaked version
+\ctxLeakedGlobalWithinTwentyone = 110 | results/context_oracle_table.csv :: within x 100 of 'regional + frequencies (the G0 test)', leaked version
+\ctxPredictedEighteen = 20 | results/context_summary.csv :: G0c (i) rings predicted from expression x 100
+\ctxPredictedThirtythree = 53 | results/context_summary.csv :: G0c (i) rings predicted from expression x 100
+\ctxPredictedTwentyfive = 29 | results/context_summary.csv :: G0c (i) rings predicted from expression x 100
+\ctxPredictedTwentyone = 60 | results/context_summary.csv :: G0c (i) rings predicted from expression x 100
+\ctxProgramsEighteen = 17 | results/context_summary.csv :: H2 multicellular programs x 100
+\ctxProgramsThirtythree = 53 | results/context_summary.csv :: H2 multicellular programs x 100
+\ctxProgramsTwentyfive = 27 | results/context_summary.csv :: H2 multicellular programs x 100
+\ctxProgramsTwentyone = 54 | results/context_summary.csv :: H2 multicellular programs x 100
+\ctxTrueEighteen = 55 | results/context_summary.csv :: G0b oracle rings (true-label context) x 100
+\ctxTrueThirtythree = 73 | results/context_summary.csv :: G0b oracle rings (true-label context) x 100
+\ctxTrueTwentyfive = 71 | results/context_summary.csv :: G0b oracle rings (true-label context) x 100
+\ctxTrueTwentyone = 90 | results/context_summary.csv :: G0b oracle rings (true-label context) x 100
+\degreeOneTwoMax = 1.2 | results/delaunay_checks.csv :: max over patients of degree 1 plus 2 share x 100
+\degreeOneTwoMin = 0.1 | results/delaunay_checks.csv :: min over patients of degree 1 plus 2 share x 100
+\degreeOneTwoShareEighteen = 0.4 | results/delaunay_checks.csv :: share of cells with Delaunay degree 1 plus degree 2 at 50 um, x 100
+\degreeOneTwoShareThirtythree = 0.1 | results/delaunay_checks.csv :: share of cells with Delaunay degree 1 plus degree 2 at 50 um, x 100
+\degreeOneTwoShareTwentyfive = 0.5 | results/delaunay_checks.csv :: share of cells with Delaunay degree 1 plus degree 2 at 50 um, x 100
+\degreeOneTwoShareTwentyone = 1.2 | results/delaunay_checks.csv :: share of cells with Delaunay degree 1 plus degree 2 at 50 um, x 100
+\degreeZeroCells = 0 | results/delaunay_checks.csv :: cells with degree 0 at 50 um, summed over the 4 patients
+\dispersionModelMax = 1.38 | results/dispersion.csv :: variance_ratio of 'B around the DM prediction (held out)', max
+\dispersionModelMin = 1.12 | results/dispersion.csv :: variance_ratio of 'B around the DM prediction (held out)', min
+\dispersionNonOverlapMax = 2.35 | results/dispersion.csv :: variance_ratio of 'A2 within subtype, non-overlapping neighborhoods', max
+\dispersionNonOverlapMin = 1.41 | results/dispersion.csv :: variance_ratio of 'A2 within subtype, non-overlapping neighborhoods', min
+\dispersionP = 0.002 | results/dispersion.csv :: largest p_value of the 12 tests (floor of a 500-draw simulation)
+\dispersionSimulatedMax = 1.04 | results/dispersion.csv :: largest simulated multinomial variance ratio over all 12 tests
+\dispersionSubtypeMax = 1.99 | results/dispersion.csv :: variance_ratio of 'A within subtype', max over 4 patients
+\dispersionSubtypeMin = 1.35 | results/dispersion.csv :: variance_ratio of 'A within subtype', min over 4 patients
+\distanceGraphSageHarmonyThirtythree = 0.84 | results/population_context_scrna_table.csv :: variant c SNU33
+\distanceMmdEighteen = 0.53 | results/scrna_distance.csv :: mean over folds of w1_within_matched_subtypes, lam=1 (MMD)
+\distanceMmdThirtythree = 0.54 | results/scrna_distance.csv :: mean over folds of w1_within_matched_subtypes, lam=1 (MMD)
+\distanceMmdTwentyfive = 0.44 | results/scrna_distance.csv :: mean over folds of w1_within_matched_subtypes, lam=1 (MMD)
+\distanceMmdTwentyone = 0.64 | results/scrna_distance.csv :: mean over folds of w1_within_matched_subtypes, lam=1 (MMD)
+\distanceNoneEighteen = 0.56 | results/scrna_distance.csv :: mean over folds of w1_within_matched_subtypes, lam=0 (no alignment)
+\distanceNoneThirtythree = 0.68 | results/scrna_distance.csv :: mean over folds of w1_within_matched_subtypes, lam=0 (no alignment)
+\distanceNoneTwentyfive = 0.57 | results/scrna_distance.csv :: mean over folds of w1_within_matched_subtypes, lam=0 (no alignment)
+\distanceNoneTwentyone = 0.72 | results/scrna_distance.csv :: mean over folds of w1_within_matched_subtypes, lam=0 (no alignment)
+\distancePlainDmThirtythree = 0.68 | results/population_context_scrna_table.csv :: plain DM SNU33
+\distancePlainDmTwentyone = 0.72 | results/population_context_scrna_table.csv :: plain DM SNU21
+\dmBlockTwentyone = 85 | results/ridge_baseline_table.csv :: dm_fraction x 100, regime block
+\dmLopoEighteen = 17 | results/context_summary.csv :: R1 DM head, LOPO x 100
+\dmLopoThirtythree = 54 | results/context_summary.csv :: R1 DM head, LOPO x 100
+\dmLopoTwentyfive = 30 | results/context_summary.csv :: R1 DM head, LOPO x 100
+\dmLopoTwentyone = 63 | results/context_summary.csv :: R1 DM head, LOPO x 100
+\dmRandomTwentyone = 91 | results/ridge_baseline_table.csv :: dm_fraction x 100, regime random
+\dmWithinEighteen = 77 | results/context_summary.csv :: R1 DM head, within patient x 100
+\dmWithinMax = 85 | results/context_summary.csv :: max over patients of within-patient DM
+\dmWithinMin = 76 | results/context_summary.csv :: min over patients of within-patient DM
+\dmWithinThirtythree = 76 | results/context_summary.csv :: R1 DM head, within patient x 100
+\dmWithinTwentyfive = 79 | results/context_summary.csv :: R1 DM head, within patient x 100
+\dmWithinTwentyone = 85 | results/context_summary.csv :: R1 DM head, within patient x 100
+\domainAucHiddenEighteen = 0.972 | results/patient_similarity.csv :: domain_AUC_DM_hidden (patient classifier on DM hidden features)
+\domainAucHiddenThirtythree = 0.970 | results/patient_similarity.csv :: domain_AUC_DM_hidden (patient classifier on DM hidden features)
+\domainAucHiddenTwentyfive = 0.949 | results/patient_similarity.csv :: domain_AUC_DM_hidden (patient classifier on DM hidden features)
+\domainAucHiddenTwentyone = 0.951 | results/patient_similarity.csv :: domain_AUC_DM_hidden (patient classifier on DM hidden features)
+\domainAucPcsEighteen = 0.991 | results/patient_similarity.csv :: domain_AUC_PCs (patient classifier on expression PCs)
+\domainAucPcsMax = 0.993 | results/patient_similarity.csv :: max over patients of domain_AUC_PCs
+\domainAucPcsMin = 0.976 | results/patient_similarity.csv :: min over patients of domain_AUC_PCs
+\domainAucPcsThirtythree = 0.993 | results/patient_similarity.csv :: domain_AUC_PCs (patient classifier on expression PCs)
+\domainAucPcsTwentyfive = 0.982 | results/patient_similarity.csv :: domain_AUC_PCs (patient classifier on expression PCs)
+\domainAucPcsTwentyone = 0.976 | results/patient_similarity.csv :: domain_AUC_PCs (patient classifier on expression PCs)
+\embedLopoEighteen = 15 | results/subtype_embedding_table.csv :: fraction with subtype embedding x 100, leave one patient out
+\embedLopoThirtythree = 52 | results/subtype_embedding_table.csv :: fraction with subtype embedding x 100, leave one patient out
+\embedLopoTwentyfive = 31 | results/subtype_embedding_table.csv :: fraction with subtype embedding x 100, leave one patient out
+\embedLopoTwentyone = 63 | results/subtype_embedding_table.csv :: fraction with subtype embedding x 100, leave one patient out
+\embedWithinEighteen = 77 | results/subtype_embedding_table.csv :: fraction with subtype embedding x 100, within patient
+\embedWithinThirtythree = 77 | results/subtype_embedding_table.csv :: fraction with subtype embedding x 100, within patient
+\embedWithinTwentyfive = 79 | results/subtype_embedding_table.csv :: fraction with subtype embedding x 100, within patient
+\embedWithinTwentyone = 84 | results/subtype_embedding_table.csv :: fraction with subtype embedding x 100, within patient
+\enviTwentyone = 78 | results/baselines_table.csv :: block_fraction x 100 of ENVI latent + ridge head
+\expressionDistanceEighteen = 6.08 | results/patient_similarity.csv :: centroid_distance_to_pooled_training (held-out patient centroid to pooled training centroid)
+\expressionDistanceMeanEighteen = 7.02 | results/patient_similarity.csv :: mean_distance_to_each_training_centroid
+\expressionDistanceMeanThirtythree = 6.98 | results/patient_similarity.csv :: mean_distance_to_each_training_centroid
+\expressionDistanceMeanTwentyfive = 6.27 | results/patient_similarity.csv :: mean_distance_to_each_training_centroid
+\expressionDistanceMeanTwentyone = 6.07 | results/patient_similarity.csv :: mean_distance_to_each_training_centroid
+\expressionDistanceThirtythree = 6.01 | results/patient_similarity.csv :: centroid_distance_to_pooled_training (held-out patient centroid to pooled training centroid)
+\expressionDistanceTwentyfive = 4.88 | results/patient_similarity.csv :: centroid_distance_to_pooled_training (held-out patient centroid to pooled training centroid)
+\expressionDistanceTwentyone = 4.51 | results/patient_similarity.csv :: centroid_distance_to_pooled_training (held-out patient centroid to pooled training centroid)
+\farthestAuc = 0.991 | results/closest_vs_farthest_patient.csv :: domain_AUC_PCs, least similar to the others
+\farthestContext = 55 | results/closest_vs_farthest_patient.csv :: LOPO_DM_with_true_label_context x 100, least similar to the others
+\farthestDistance = 6.08 | results/closest_vs_farthest_patient.csv :: centroid_distance_to_pooled_training, least similar to the others
+\farthestLopo = 17 | results/closest_vs_farthest_patient.csv :: LOPO_DM x 100, least similar to the others
+\farthestMmd = 0.32 | results/closest_vs_farthest_patient.csv :: MMD, least similar to the others
+\farthestWithin = 77 | results/closest_vs_farthest_patient.csv :: within_patient_DM x 100, least similar to the others
+\flagDepthHundredEighteen = 19 | results/conformal_all_thin_100.csv :: flagged_xenium_test x 100, variant none, space hidden, repeats 0-2, all thinned to at most 100 counts
+\flagDepthHundredThirtythree = 36 | results/conformal_all_thin_100.csv :: flagged_xenium_test x 100, variant none, space hidden, repeats 0-2, all thinned to at most 100 counts
+\flagDepthHundredTwentyfive = 26 | results/conformal_all_thin_100.csv :: flagged_xenium_test x 100, variant none, space hidden, repeats 0-2, all thinned to at most 100 counts
+\flagDepthHundredTwentyone = 6 | results/conformal_all_thin_100.csv :: flagged_xenium_test x 100, variant none, space hidden, repeats 0-2, all thinned to at most 100 counts
+\flagDepthMatchedSnuThirtythreeEighteen = 20 | results/conformal_all_thin_snu33.csv :: flagged_xenium_test x 100, variant none, space hidden, repeats 0-2, SNU18/21/25 thinned to SNU33 median depth
+\flagDepthMatchedSnuThirtythreeThirtythree = 40 | results/conformal_all_thin_snu33.csv :: flagged_xenium_test x 100, variant none, space hidden, repeats 0-2, SNU18/21/25 thinned to SNU33 median depth
+\flagDepthMatchedSnuThirtythreeTwentyfive = 27 | results/conformal_all_thin_snu33.csv :: flagged_xenium_test x 100, variant none, space hidden, repeats 0-2, SNU18/21/25 thinned to SNU33 median depth
+\flagDepthMatchedSnuThirtythreeTwentyone = 7 | results/conformal_all_thin_snu33.csv :: flagged_xenium_test x 100, variant none, space hidden, repeats 0-2, SNU18/21/25 thinned to SNU33 median depth
+\flagDepthNativeEighteen = 22 | results/conformal_all_native.csv :: flagged_xenium_test x 100, variant none, space hidden, repeats 0-2, native depth
+\flagDepthNativeThirtythree = 46 | results/conformal_all_native.csv :: flagged_xenium_test x 100, variant none, space hidden, repeats 0-2, native depth
+\flagDepthNativeTwentyfive = 29 | results/conformal_all_native.csv :: flagged_xenium_test x 100, variant none, space hidden, repeats 0-2, native depth
+\flagDepthNativeTwentyone = 7 | results/conformal_all_native.csv :: flagged_xenium_test x 100, variant none, space hidden, repeats 0-2, native depth
+\flagDepthScrnaLevelEighteen = 25 | results/conformal_all_thin_scrna.csv :: flagged_xenium_test x 100, variant none, space hidden, repeats 0-2, each patient thinned to its scRNA detection level
+\flagDepthScrnaLevelThirtythree = 31 | results/conformal_all_thin_scrna.csv :: flagged_xenium_test x 100, variant none, space hidden, repeats 0-2, each patient thinned to its scRNA detection level
+\flagDepthScrnaLevelTwentyfive = 27 | results/conformal_all_thin_scrna.csv :: flagged_xenium_test x 100, variant none, space hidden, repeats 0-2, each patient thinned to its scRNA detection level
+\flagDepthScrnaLevelTwentyone = 6 | results/conformal_all_thin_scrna.csv :: flagged_xenium_test x 100, variant none, space hidden, repeats 0-2, each patient thinned to its scRNA detection level
+\flagDepthSixtyEighteen = 20 | results/conformal_all_thin_60.csv :: flagged_xenium_test x 100, variant none, space hidden, repeats 0-2, all thinned to at most 60 counts
+\flagDepthSixtyThirtythree = 33 | results/conformal_all_thin_60.csv :: flagged_xenium_test x 100, variant none, space hidden, repeats 0-2, all thinned to at most 60 counts
+\flagDepthSixtyTwentyfive = 23 | results/conformal_all_thin_60.csv :: flagged_xenium_test x 100, variant none, space hidden, repeats 0-2, all thinned to at most 60 counts
+\flagDepthSixtyTwentyone = 9 | results/conformal_all_thin_60.csv :: flagged_xenium_test x 100, variant none, space hidden, repeats 0-2, all thinned to at most 60 counts
+\flagDepthTestOnlyHundredFortyFiveEighteen = 22 | results/conformal_all_testonly_145.csv :: flagged_xenium_test x 100, variant none, space hidden, repeats 0-2, test cells only thinned to 145
+\flagDepthTestOnlyHundredFortyFiveThirtythree = 46 | results/conformal_all_testonly_145.csv :: flagged_xenium_test x 100, variant none, space hidden, repeats 0-2, test cells only thinned to 145
+\flagDepthTestOnlyHundredFortyFiveTwentyfive = 26 | results/conformal_all_testonly_145.csv :: flagged_xenium_test x 100, variant none, space hidden, repeats 0-2, test cells only thinned to 145
+\flagDepthTestOnlyHundredFortyFiveTwentyone = 8 | results/conformal_all_testonly_145.csv :: flagged_xenium_test x 100, variant none, space hidden, repeats 0-2, test cells only thinned to 145
+\flagDepthTestOnlySixtyEighteen = 21 | results/conformal_all_testonly_60.csv :: flagged_xenium_test x 100, variant none, space hidden, repeats 0-2, test cells only thinned to 60
+\flagDepthTestOnlySixtyThirtythree = 47 | results/conformal_all_testonly_60.csv :: flagged_xenium_test x 100, variant none, space hidden, repeats 0-2, test cells only thinned to 60
+\flagDepthTestOnlySixtyTwentyfive = 22 | results/conformal_all_testonly_60.csv :: flagged_xenium_test x 100, variant none, space hidden, repeats 0-2, test cells only thinned to 60
+\flagDepthTestOnlySixtyTwentyone = 9 | results/conformal_all_testonly_60.csv :: flagged_xenium_test x 100, variant none, space hidden, repeats 0-2, test cells only thinned to 60
+\flagMmdEighteen = 18 | results/scrna_flags.csv :: mean over folds of flag_scrna x 100, lam=1
+\flagMmdThirtythree = 33 | results/scrna_flags.csv :: mean over folds of flag_scrna x 100, lam=1
+\flagMmdTwentyfive = 12 | results/scrna_flags.csv :: mean over folds of flag_scrna x 100, lam=1
+\flagMmdTwentyone = 16 | results/scrna_flags.csv :: mean over folds of flag_scrna x 100, lam=1
+\flagNoneEighteen = 67 | results/scrna_flags.csv :: mean over folds of flag_scrna x 100, lam=0
+\flagNoneThirtythree = 71 | results/scrna_flags.csv :: mean over folds of flag_scrna x 100, lam=0
+\flagNoneTwentyfive = 10 | results/scrna_flags.csv :: mean over folds of flag_scrna x 100, lam=0
+\flagNoneTwentyone = 88 | results/scrna_flags.csv :: mean over folds of flag_scrna x 100, lam=0
+\floorLopoEighteen = -26 | results/lopo.csv :: mean over repeats of fraction x 100, subtype mean, leave-one-patient-out
+\floorLopoThirtythree = -10 | results/lopo.csv :: mean over repeats of fraction x 100, subtype mean, leave-one-patient-out
+\floorLopoTwentyfive = -62 | results/lopo.csv :: mean over repeats of fraction x 100, subtype mean, leave-one-patient-out
+\floorLopoTwentyone = -20 | results/lopo.csv :: mean over repeats of fraction x 100, subtype mean, leave-one-patient-out
+\floorTwentyone = -1 | results/tangram_heldout.csv :: mean floor_fraction x 100
+\gainTrueContextEighteen = 38 | results/context_summary.csv :: points gained by true-label rings = 100 x (G0b - R1 LOPO)
+\gainTrueContextThirtythree = 19 | results/context_summary.csv :: points gained by true-label rings = 100 x (G0b - R1 LOPO)
+\gainTrueContextTwentyfive = 41 | results/context_summary.csv :: points gained by true-label rings = 100 x (G0b - R1 LOPO)
+\gainTrueContextTwentyone = 27 | results/context_summary.csv :: points gained by true-label rings = 100 x (G0b - R1 LOPO)
+\gbmContext = 71 | results/gbm_per_patient.csv :: mean over 4 patients of LOPO DM + oracle context x 100 (G0d with all labels, not the G0b run of ctxTrue)
+\gbmDivergence = 0.079 | results/ring_js_dataset_summary.csv :: mean JS between samples of different patients, GBM
+\gbmLopo = 41 | results/ring_js_dataset_summary.csv :: LOPO_DM x 100, GBM (mean of 4 patients)
+\gbmLoss = 38 | results/ring_js_dataset_summary.csv :: LOPO_loss x 100, GBM
+\gbmWithin = 79 | results/ring_js_dataset_summary.csv :: within_slide_DM x 100, GBM (mean of 4 patients)
+\graphSageEighteen = 13 | results/population_context_lopo_table.csv :: x 100 of b: GraphSAGE
+\graphSageHarmonyEighteen = 15 | results/population_context_lopo_table.csv :: x 100 of c: GraphSAGE, Harmony graph
+\graphSageHarmonyThirtythree = 56 | results/population_context_lopo_table.csv :: x 100 of c: GraphSAGE, Harmony graph
+\graphSageHarmonyTwentyfive = 29 | results/population_context_lopo_table.csv :: x 100 of c: GraphSAGE, Harmony graph
+\graphSageHarmonyTwentyone = 65 | results/population_context_lopo_table.csv :: x 100 of c: GraphSAGE, Harmony graph
+\graphSageThirtythree = 55 | results/population_context_lopo_table.csv :: x 100 of b: GraphSAGE
+\graphSageTwentyfive = 26 | results/population_context_lopo_table.csv :: x 100 of b: GraphSAGE
+\graphSageTwentyone = 65 | results/population_context_lopo_table.csv :: x 100 of b: GraphSAGE
+\headDmBlockAll = 85 | results/multinomial_head_table.csv :: dm_fraction x 100, block holdout, n = all
+\headDmBlockThousand = 64 | results/multinomial_head_table.csv :: dm_fraction x 100, block holdout, n = 1000
+\headDmRandomAll = 91 | results/multinomial_head_table.csv :: dm_fraction x 100, random holdout, n = all
+\headDmRandomThousand = 72 | results/multinomial_head_table.csv :: dm_fraction x 100, random holdout, n = 1000
+\headMseBlockAll = 80 | results/multinomial_head_table.csv :: mlp_fraction x 100, block holdout, n = all
+\headMseBlockThousand = 48 | results/multinomial_head_table.csv :: mlp_fraction x 100, block holdout, n = 1000
+\headMseRandomAll = 87 | results/multinomial_head_table.csv :: mlp_fraction x 100, random holdout, n = all
+\headMseRandomThousand = 58 | results/multinomial_head_table.csv :: mlp_fraction x 100, random holdout, n = 1000
+\headMultinomialBlockAll = 82 | results/multinomial_head_table.csv :: multinomial_fraction x 100, block holdout, n = all
+\headMultinomialBlockThousand = 57 | results/multinomial_head_table.csv :: multinomial_fraction x 100, block holdout, n = 1000
+\headMultinomialRandomAll = 90 | results/multinomial_head_table.csv :: multinomial_fraction x 100, random holdout, n = all
+\headMultinomialRandomThousand = 66 | results/multinomial_head_table.csv :: multinomial_fraction x 100, random holdout, n = 1000
+\knnLopoEighteen = -10 | results/lopo.csv :: mean over repeats of fraction x 100, kNN, leave-one-patient-out
+\knnLopoThirtythree = 43 | results/lopo.csv :: mean over repeats of fraction x 100, kNN, leave-one-patient-out
+\knnLopoTwentyfive = 8 | results/lopo.csv :: mean over repeats of fraction x 100, kNN, leave-one-patient-out
+\knnLopoTwentyone = 34 | results/lopo.csv :: mean over repeats of fraction x 100, kNN, leave-one-patient-out
+\knnRandomTwentyone = 84 | results/ridge_baseline_table.csv :: knn_fraction x 100, regime random
+\knnTwentyone = 71 | results/baselines_table.csv :: block_fraction x 100 of kNN regression
+\lcPairedAll = 80 | results/learning_curve.csv :: mean over the five block folds of fraction x 100, paired model, n = all training cells
+\lcPairedFifty = 18 | results/learning_curve.csv :: mean over the five block folds of fraction x 100, paired model, n = 50
+\lcPairedFiveThousand = 66 | results/learning_curve.csv :: mean over the five block folds of fraction x 100, paired model, n = 5000
+\lcPairedThousand = 48 | results/learning_curve.csv :: mean over the five block folds of fraction x 100, paired model, n = 1000
+\lcPairedTwentyThousand = 79 | results/learning_curve.csv :: mean over the five block folds of fraction x 100, paired model, n = 20000
+\lcPairedTwoHundred = 32 | results/learning_curve.csv :: mean over the five block folds of fraction x 100, paired model, n = 200
+\lcSemiFifty = 18 | results/learning_curve.csv :: mean over the five block folds of fraction x 100, paired + joint MMD on the unpaired rest (semi, lam chosen), n = 50
+\lcSemiFiveThousand = 62 | results/learning_curve.csv :: mean over the five block folds of fraction x 100, paired + joint MMD on the unpaired rest (semi, lam chosen), n = 5000
+\lcSemiThousand = 44 | results/learning_curve.csv :: mean over the five block folds of fraction x 100, paired + joint MMD on the unpaired rest (semi, lam chosen), n = 1000
+\lcSemiTwentyThousand = 77 | results/learning_curve.csv :: mean over the five block folds of fraction x 100, paired + joint MMD on the unpaired rest (semi, lam chosen), n = 20000
+\lcSemiTwoHundred = 32 | results/learning_curve.csv :: mean over the five block folds of fraction x 100, paired + joint MMD on the unpaired rest (semi, lam chosen), n = 200
+\lossPointsEighteen = 60 | results/context_summary.csv :: points of ceiling lost on a new patient = 100 x (R1 within - R1 LOPO)
+\lossPointsMax = 60 | results/context_summary.csv :: max over patients of (within - LOPO) x 100
+\lossPointsMin = 22 | results/context_summary.csv :: min over patients of (within - LOPO) x 100
+\lossPointsThirtythree = 22 | results/context_summary.csv :: points of ceiling lost on a new patient = 100 x (R1 within - R1 LOPO)
+\lossPointsTwentyfive = 49 | results/context_summary.csv :: points of ceiling lost on a new patient = 100 x (R1 within - R1 LOPO)
+\lossPointsTwentyone = 22 | results/context_summary.csv :: points of ceiling lost on a new patient = 100 x (R1 within - R1 LOPO)
+\lungContext = 42 | results/nsclc_pooled_table.csv :: mean over 5 patients of LOPO DM + oracle context x 100
+\lungDivergence = 0.164 | results/ring_js_dataset_summary.csv :: mean JS between samples of different patients, nsclc
+\lungGenes = 960 | results/predictability_diagnostic.csv :: panel_genes NSCLC
+\lungLopo = -19 | results/ring_js_dataset_summary.csv :: LOPO_DM x 100, nsclc (mean of 5 patients)
+\lungLoss = 52 | results/ring_js_dataset_summary.csv :: LOPO_loss x 100, nsclc
+\lungPatients = 5 | results/nsclc_section_info.csv :: distinct patient
+\lungWithin = 33 | results/ring_js_dataset_summary.csv :: within_slide_DM x 100, nsclc (mean over 5 patients' within-slide means)
+\markerGenesOnlyTwentyone = 83 | results/gene_sets_table.csv :: fraction_of_ceiling x 100 of 284 neighbor-type marker genes
+\mlpTwentyone = 80 | results/baselines_table.csv :: block_fraction x 100 of MLP
+\myeloidCellsEighteen = 23,454 | results/delaunay_checks.csv :: cells of '1 degree at 50 um'
+\myeloidCellsThirtythree = 20,407 | results/delaunay_checks.csv :: cells of '1 degree at 50 um'
+\myeloidCellsTwentyfive = 44,502 | results/delaunay_checks.csv :: cells of '1 degree at 50 um'
+\myeloidCellsTwentyone = 34,321 | results/delaunay_checks.csv :: cells of '1 degree at 50 um'
+\neighborMeanFifteenEighteen = 16 | results/population_context_lopo_table.csv :: x 100 of a: neighbor mean, k = 15
+\neighborMeanFifteenThirtythree = 56 | results/population_context_lopo_table.csv :: x 100 of a: neighbor mean, k = 15
+\neighborMeanFifteenTwentyfive = 28 | results/population_context_lopo_table.csv :: x 100 of a: neighbor mean, k = 15
+\neighborMeanFifteenTwentyone = 69 | results/population_context_lopo_table.csv :: x 100 of a: neighbor mean, k = 15
+\neighborMeanFiftyEighteen = 17 | results/population_context_lopo_table.csv :: x 100 of a: neighbor mean, k = 50
+\neighborMeanFiftyThirtythree = 57 | results/population_context_lopo_table.csv :: x 100 of a: neighbor mean, k = 50
+\neighborMeanFiftyTwentyfive = 29 | results/population_context_lopo_table.csv :: x 100 of a: neighbor mean, k = 50
+\neighborMeanFiftyTwentyone = 69 | results/population_context_lopo_table.csv :: x 100 of a: neighbor mean, k = 50
+\nuclearShareOfThinnedTwentyone = 62 | results/nuclear_table.csv :: nucleus only / thinned, all 347 genes x 100
+\nuclearShareTranscripts = 19 | notebooks/09_assumption_checks.ipynb :: printed output 'median nuclear share' (per-cell median share of transcripts overlapping the nucleus) x 100 (no CSV holds it)
+\nucleusAllGenesTwentyone = 39 | results/nuclear_table.csv :: mean x 100 of all 347 genes, nucleus only
+\nucleusMarkerGenesTwentyone = 33 | results/nuclear_table.csv :: mean x 100 of 284 marker genes, nucleus only
+\otCompositionBlockTwentyone = 59 | results/ot_composition.csv + noise_ceiling.csv :: OT hier alpha 0.1 eps 0.1 mean R2 / split-half ceiling x 100 :: composition, block
+\otCompositionRandomTwentyone = 73 | results/ot_composition_random.csv + noise_ceiling.csv :: OT hier alpha 0.1 eps 0.1 mean R2 / split-half ceiling x 100 :: composition, random
+\otShiftBlockTwentyone = 44 | results/ot_shift_simvi_block_e100.csv + simvi_ceiling_e100.csv :: OT hier alpha 0.1 eps 0.1 mean R2 / split-half ceiling x 100 :: SIMVI shift, block
+\pairedMatchesBoundCells = 637 | results/learning_curve.csv + results_9_1_joint.csv :: n at which the paired mean curve crosses the unpaired oracle-rescaling bound (block), log-linear interpolation between n = 200 and 1000
+\panelGenes = 347 | results/gene_sets_table.csv :: genes of 'all genes'
+\patientMmdEighteen = 0.32 | results/patient_similarity.csv :: MMD to pooled training
+\patientMmdThirtythree = 0.29 | results/patient_similarity.csv :: MMD to pooled training
+\patientMmdTwentyfive = 0.25 | results/patient_similarity.csv :: MMD to pooled training
+\patientMmdTwentyone = 0.20 | results/patient_similarity.csv :: MMD to pooled training
+\placeboBlockTwentyone = -11 | results/placebo_snu21.csv :: composition target, encoder retrained on targets permuted across cells, mean fraction_true x 100, block
+\placeboRandomTwentyone = -4 | results/placebo_snu21.csv :: composition target, encoder retrained on targets permuted across cells, mean fraction_true x 100, random
+\programsAllTwentyone = 17 | results/gene_sets_table.csv :: fraction_of_ceiling x 100 of response programs, all panel genes
+\programsNotMarkerTwentyone = -8 | results/gene_sets_table.csv :: fraction_of_ceiling x 100 of response programs not another type's marker
+\repeatsBeatPlainFifty = 18 | results/population_context_within.csv :: repeats (patient x repeat) where a50 fraction > plain
+\repeatsTotal = 20 | results/population_context_within.csv :: patient x repeat pairs
+\ridgeLopoEighteen = 14 | results/inverted_model_table.csv :: 'ridge x to c (direct)' fraction x 100, leave one patient out
+\ridgeLopoThirtythree = 43 | results/inverted_model_table.csv :: 'ridge x to c (direct)' fraction x 100, leave one patient out
+\ridgeLopoTwentyfive = 32 | results/inverted_model_table.csv :: 'ridge x to c (direct)' fraction x 100, leave one patient out
+\ridgeLopoTwentyone = 50 | results/inverted_model_table.csv :: 'ridge x to c (direct)' fraction x 100, leave one patient out
+\ridgeRandomTwentyone = 84 | results/ridge_baseline_table.csv :: ridge_fraction x 100, regime random
+\ridgeTwentyone = 77 | results/baselines_table.csv :: block_fraction x 100 of ridge on 347 genes
+\ridgeWithinEighteen = 73 | results/inverted_model_table.csv :: 'ridge x to c (direct)' fraction x 100, within patient (block)
+\ridgeWithinThirtythree = 63 | results/inverted_model_table.csv :: 'ridge x to c (direct)' fraction x 100, within patient (block)
+\ridgeWithinTwentyfive = 73 | results/inverted_model_table.csv :: 'ridge x to c (direct)' fraction x 100, within patient (block)
+\ridgeWithinTwentyone = 75 | results/inverted_model_table.csv :: 'ridge x to c (direct)' fraction x 100, within patient (block)
+\routeAffinityTruePiEighteen = 2 | results/context_summary.csv :: G4 affinity-availability, true pi x 100
+\routeAffinityTruePiThirtythree = -110 | results/context_summary.csv :: G4 affinity-availability, true pi x 100
+\routeAffinityTruePiTwentyfive = -58 | results/context_summary.csv :: G4 affinity-availability, true pi x 100
+\routeAffinityTruePiTwentyone = 26 | results/context_summary.csv :: G4 affinity-availability, true pi x 100
+\routeCouplingGcnBestEighteen = -1 | results/context_summary.csv :: G1 best of four (coupling or GCN, balanced or unbalanced) x 100
+\routeCouplingGcnBestThirtythree = 19 | results/context_summary.csv :: G1 best of four (coupling or GCN, balanced or unbalanced) x 100
+\routeCouplingGcnBestTwentyfive = -10 | results/context_summary.csv :: G1 best of four (coupling or GCN, balanced or unbalanced) x 100
+\routeCouplingGcnBestTwentyone = 12 | results/context_summary.csv :: G1 best of four (coupling or GCN, balanced or unbalanced) x 100
+\routeEnvironmentPredictedEighteen = 16 | results/context_summary.csv :: H1 predicted environmental axes x 100
+\routeEnvironmentPredictedThirtythree = 54 | results/context_summary.csv :: H1 predicted environmental axes x 100
+\routeEnvironmentPredictedTwentyfive = 29 | results/context_summary.csv :: H1 predicted environmental axes x 100
+\routeEnvironmentPredictedTwentyone = 65 | results/context_summary.csv :: H1 predicted environmental axes x 100
+\routeHierarchicalEighteen = 21 | results/context_summary.csv :: H4 hierarchical DM (population prior) x 100
+\routeHierarchicalShiftEighteen = 22 | results/context_summary.csv :: H4b hierarchical DM, patient shift on the mean x 100
+\routeHierarchicalShiftThirtythree = 51 | results/context_summary.csv :: H4b hierarchical DM, patient shift on the mean x 100
+\routeHierarchicalShiftTwentyfive = 20 | results/context_summary.csv :: H4b hierarchical DM, patient shift on the mean x 100
+\routeHierarchicalShiftTwentyone = 59 | results/context_summary.csv :: H4b hierarchical DM, patient shift on the mean x 100
+\routeHierarchicalThirtythree = 53 | results/context_summary.csv :: H4 hierarchical DM (population prior) x 100
+\routeHierarchicalTwentyfive = 21 | results/context_summary.csv :: H4 hierarchical DM (population prior) x 100
+\routeHierarchicalTwentyone = 63 | results/context_summary.csv :: H4 hierarchical DM (population prior) x 100
+\routeQuantileTrainingEighteen = 17 | results/context_summary.csv :: H3 (a) predicted rings quantile-mapped to the training distribution x 100
+\routeQuantileTrainingThirtythree = 52 | results/context_summary.csv :: H3 (a) predicted rings quantile-mapped to the training distribution x 100
+\routeQuantileTrainingTwentyfive = 33 | results/context_summary.csv :: H3 (a) predicted rings quantile-mapped to the training distribution x 100
+\routeQuantileTrainingTwentyone = 63 | results/context_summary.csv :: H3 (a) predicted rings quantile-mapped to the training distribution x 100
+\routeQuantileTrueEighteen = 10 | results/context_summary.csv :: H3 (b) predicted rings mapped to the unseen patient's true distribution x 100
+\routeQuantileTrueThirtythree = 51 | results/context_summary.csv :: H3 (b) predicted rings mapped to the unseen patient's true distribution x 100
+\routeQuantileTrueTwentyfive = 33 | results/context_summary.csv :: H3 (b) predicted rings mapped to the unseen patient's true distribution x 100
+\routeQuantileTrueTwentyone = 62 | results/context_summary.csv :: H3 (b) predicted rings mapped to the unseen patient's true distribution x 100
+\scrnaCellsEighteen = 4,657 | results/scrna_counterpart.csv :: scrna_cells
+\scrnaCellsThirtythree = 10,795 | results/scrna_counterpart.csv :: scrna_cells
+\scrnaCellsTwentyfive = 2,900 | results/scrna_counterpart.csv :: scrna_cells
+\scrnaCellsTwentyone = 1,287 | results/scrna_counterpart.csv :: scrna_cells
+\scrnaMatchedShareEighteen = 73 | results/scrna_counterpart.csv :: share_cells_with_xenium_counterpart x 100
+\scrnaMatchedShareThirtythree = 53 | results/scrna_counterpart.csv :: share_cells_with_xenium_counterpart x 100
+\scrnaMatchedShareTwentyfive = 80 | results/scrna_counterpart.csv :: share_cells_with_xenium_counterpart x 100
+\scrnaMatchedShareTwentyone = 75 | results/scrna_counterpart.csv :: share_cells_with_xenium_counterpart x 100
+\seaadDivergence = 0.045 | results/seaad_verdict.csv :: js_bits
+\seaadDonors = 27 | results/seaad_sections.csv :: distinct donor
+\seaadLayerContext = 82 | results/seaad_layers_table.csv :: mean x 100 of leave one donor out, DM + oracle context
+\seaadLayerDonorsOverFifteen = 8 | results/seaad_layers_per_donor.csv :: per donor (within DM - LODO DM) x 100, count of donors with loss > 15 points
+\seaadLayerFloor = -6 | results/seaad_layers_table.csv :: mean x 100 of within donor, floor
+\seaadLayerLopo = 17 | results/seaad_layers_table.csv :: mean x 100 of leave one donor out, DM
+\seaadLayerLoss = 16.5 | results/seaad_layers_per_donor.csv :: per donor (within DM - LODO DM) x 100, mean
+\seaadLayerLossMedian = 7 | results/seaad_layers_per_donor.csv :: per donor (within DM - LODO DM) x 100, median
+\seaadLayerWithin = 33 | results/seaad_layers_table.csv :: mean x 100 of within donor, DM
+\seaadMicroglia = 195,620 | results/seaad_sections.csv :: sum microglia
+\seaadSections = 69 | results/seaad_sections.csv :: row count
+\seaadTileContext = 75 | results/seaad_table.csv :: mean x 100 of leave one donor out, DM + oracle context
+\seaadTileDonorsOverFifteen = 10 | results/seaad_per_donor.csv :: per donor (within DM - LODO DM) x 100, count of donors with loss > 15 points
+\seaadTileFloor = -43 | results/seaad_table.csv :: mean x 100 of within donor, floor
+\seaadTileLopo = -10 | results/seaad_table.csv :: mean x 100 of leave one donor out, DM
+\seaadTileLoss = 19 | results/seaad_per_donor.csv :: per donor (within DM - LODO DM) x 100, mean
+\seaadTileLossMedian = 8 | results/seaad_per_donor.csv :: per donor (within DM - LODO DM) x 100, median
+\seaadTileWithin = 9 | results/seaad_table.csv :: mean x 100 of within donor, DM
+\seaadVerdictLoss = 19 | results/seaad_verdict.csv :: loss_points (first holdout, already in points)
+\sectionFloorFive = -72 | results/heldout_sections_S34_all.csv :: SNU25 train S34, mean fraction x 100 of cell-type-only, test S5
+\sectionFloorOne = -11 | results/heldout_sections_S34_all.csv :: SNU25 train S34, mean fraction x 100 of cell-type-only, test S1
+\sectionFloorTwo = -49 | results/heldout_sections_S34_all.csv :: SNU25 train S34, mean fraction x 100 of cell-type-only, test S2
+\sectionKnnFive = -24 | results/heldout_sections_S34_all.csv :: SNU25 train S34, mean fraction x 100 of kNN regression (Harmony space), test S5
+\sectionKnnOne = 31 | results/heldout_sections_S34_all.csv :: SNU25 train S34, mean fraction x 100 of kNN regression (Harmony space), test S1
+\sectionKnnTwo = 6 | results/heldout_sections_S34_all.csv :: SNU25 train S34, mean fraction x 100 of kNN regression (Harmony space), test S2
+\sectionMlpFive = 41 | results/heldout_sections_S34_all.csv :: SNU25 train S34, mean fraction x 100 of MLP encoder, test S5
+\sectionMlpOne = 60 | results/heldout_sections_S34_all.csv :: SNU25 train S34, mean fraction x 100 of MLP encoder, test S1
+\sectionMlpTwo = 67 | results/heldout_sections_S34_all.csv :: SNU25 train S34, mean fraction x 100 of MLP encoder, test S2
+\sectionOtFive = -43 | results/heldout_sections_S34_all.csv :: SNU25 train S34, mean fraction x 100 of OT hierarchical (alpha 0.1, epsilon 0.1, tau 0.1), test S5
+\sectionOtOne = 21 | results/heldout_sections_S34_all.csv :: SNU25 train S34, mean fraction x 100 of OT hierarchical (alpha 0.1, epsilon 0.1, tau 0.1), test S1
+\sectionOtTwo = -12 | results/heldout_sections_S34_all.csv :: SNU25 train S34, mean fraction x 100 of OT hierarchical (alpha 0.1, epsilon 0.1, tau 0.1), test S2
+\silhouettePatientEighteen = 0.06 | results/patient_similarity.csv :: silhouette_by_patient
+\silhouettePatientThirtythree = 0.01 | results/patient_similarity.csv :: silhouette_by_patient
+\silhouettePatientTwentyfive = 0.12 | results/patient_similarity.csv :: silhouette_by_patient
+\silhouettePatientTwentyone = 0.04 | results/patient_similarity.csv :: silhouette_by_patient
+\stateGenesRenormalizedTwentyone = 33 | results/gene_sets_table.csv :: fraction_of_ceiling x 100 of 63 state genes renormalized
+\stateGenesTwentyone = 39 | results/gene_sets_table.csv :: fraction_of_ceiling x 100 of 63 state genes
+\stateShareOfSignalTwentyone = 45 | results/gene_sets_table.csv :: 63 state genes / all genes x 100
+\surveyOneEighteen = 22 | results/context_summary.csv :: G0d 1% labelled x 100
+\surveyOneThirtythree = 57 | results/context_summary.csv :: G0d 1% labelled x 100
+\surveyOneTwentyfive = 37 | results/context_summary.csv :: G0d 1% labelled x 100
+\surveyOneTwentyone = 67 | results/context_summary.csv :: G0d 1% labelled x 100
+\surveyTenEighteen = 38 | results/context_summary.csv :: G0d 10% labelled x 100
+\surveyTenThirtythree = 66 | results/context_summary.csv :: G0d 10% labelled x 100
+\surveyTenTwentyfive = 56 | results/context_summary.csv :: G0d 10% labelled x 100
+\surveyTenTwentyone = 80 | results/context_summary.csv :: G0d 10% labelled x 100
+\surveyThreeEighteen = 28 | results/context_summary.csv :: G0d 3% labelled x 100
+\surveyThreeThirtythree = 61 | results/context_summary.csv :: G0d 3% labelled x 100
+\surveyThreeTwentyfive = 43 | results/context_summary.csv :: G0d 3% labelled x 100
+\surveyThreeTwentyone = 74 | results/context_summary.csv :: G0d 3% labelled x 100
+\tangramDistanceTwentyone = 0.75 | results/tangram_scrna.csv :: w1_within_matched_subtypes
+\tangramTwentyone = 36 | results/tangram_heldout.csv :: mean tangram_fraction x 100
+\thinnedAllGenesTwentyone = 63 | results/nuclear_table.csv :: mean x 100 of all 347 genes, whole cell thinned
+\thinnedMarkerGenesTwentyone = 58 | results/nuclear_table.csv :: mean x 100 of 284 marker genes, whole cell thinned
+\tumorLevelEighteen = 28 | results/context_summary.csv :: G0e tumor-level context distribution x 100
+\tumorLevelThirtythree = 40 | results/context_summary.csv :: G0e tumor-level context distribution x 100
+\tumorLevelTwentyfive = 50 | results/context_summary.csv :: G0e tumor-level context distribution x 100
+\tumorLevelTwentyone = 63 | results/context_summary.csv :: G0e tumor-level context distribution x 100
+\unpairedBoundBlock = 44 | results/joint_training.csv :: variant pca (x = 50 PCs), mean over five repeats x 100 of fraction_rescaled_upper_bound (oracle rescaling), block
+\unpairedBoundRandom = 48 | results/joint_training.csv :: variant pca (x = 50 PCs), mean over five repeats x 100 of fraction_rescaled_upper_bound (oracle rescaling), random
+\unpairedRawBlock = -38 | results/joint_training.csv :: variant pca (x = 50 PCs), mean over five repeats x 100 of fraction, block
+\unpairedRawRandom = -19 | results/joint_training.csv :: variant pca (x = 50 PCs), mean over five repeats x 100 of fraction, random
+\unpairedStochasticBlock = -26 | results/stochastic_pairing.csv :: mean over five repeats x 100 of fraction, block
+\unpairedStochasticBoundBlock = 46 | results/stochastic_pairing.csv :: mean over five repeats x 100 of fraction_rescaled_upper_bound, block
+\unpairedStochasticRandom = -11 | results/stochastic_pairing.csv :: mean over five repeats x 100 of fraction, random
+\withinGainGraphSageMean = 0.7 | results/population_context_within_table.csv :: points = 100 x (variant - plain DM) mean over patients of GraphSAGE
+\withinGainNeighborMeanMax = 3 | results/population_context_within_table.csv :: points = 100 x (variant - plain DM) max over patients and k in (15, 50)
+\withinGainNeighborMeanMin = 1 | results/population_context_within_table.csv :: points = 100 x (variant - plain DM) min over patients and k in (15, 50)

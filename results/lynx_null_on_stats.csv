@@ -1,9 +1,0 @@
-analysis,subset,n,value,extra
-spearman pseudotime vs distance to nearest tumor-dominated niche cell,all cells,95210,0.06920367076316411,"p=2.1e-101; tumor-dominated niche = consensus niche 2 (mean neoplastic neighbor fraction 0.44, 4359 myeloid cells)"
-spearman pseudotime vs distance to nearest tumor-dominated niche cell,myeloid cells,34420,0.11617878552002421,"p=1.0e-103; tumor-dominated niche = consensus niche 2 (mean neoplastic neighbor fraction 0.44, 4359 myeloid cells)"
-spearman pseudotime vs distance to nearest tumor-dominated niche cell,myeloid cells outside the tumor-dominated niche,30061,0.0658653864427839,"p=2.9e-30; tumor-dominated niche = consensus niche 2 (mean neoplastic neighbor fraction 0.44, 4359 myeloid cells)"
-association of pseudotime with anatomical label,all cells with an anatomical label,93437,0.43242945676211,"eta^2 (share of pseudotime variance explained by the label); Kruskal-Wallis H=41021, p=0.0e+00; 14 labels with at least 20 cells"
-association of pseudotime with anatomical label,myeloid cells with an anatomical label,34167,0.31542210603919113,"eta^2 (share of pseudotime variance explained by the label); Kruskal-Wallis H=10565, p=0.0e+00; 13 labels with at least 20 cells"
-label-level Spearman: median pseudotime vs median distance to tumor niche across anatomical labels,14 labels,14,-0.07099846904275517,p=8.1e-01
-association of zone with consensus niche (Cramer's V),myeloid cells,34420,0.3917264071638216,
-association of zone with anatomical label (Cramer's V),cells with a label,93437,0.5236016469923515,

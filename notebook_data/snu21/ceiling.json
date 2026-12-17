@@ -1,7 +1,7 @@
 {
  "definition": "split-half reliability with Spearman-Brown correction (splithalf_spearman_brown), mean and s.d. over the five repeats of each holdout regime",
  "source": [
-  "results/noise_ceiling_afea06ee.csv",
+  "results/noise_ceiling.csv",
   "results/simvi_ceiling_e100.csv"
  ],
  "composition": {

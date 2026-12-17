@@ -1,9 +1,9 @@
 # All pipeline choices live here. Intermediates are named with a hash of the config blocks they depend on.
 paths:
-  root: /mnt/disks/gse311112/niche_transfer
+  root: .                          # overridden by --out of the scripts in scripts/
   xenium_extracted: data/extracted          # S1 S2 S5 S6 SNU21 (from Zenodo 17622242)
   labels_csv: data/source_data/source_data_files/xenium_4samples_meta.data.csv   # authors' per-cell annotations (Zenodo 21929980)
-  intermediate: intermediate
+  intermediate: data/intermediate
   results: results
   figures: figures
   logs: logs
