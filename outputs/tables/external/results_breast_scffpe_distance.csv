@@ -1,0 +1,3 @@
+model,w1_all_cells,w1_within_matched_subtypes
+"DM head, MMD lambda = 0",0.3751637885019747,0.38658355838504094
+"DM head, MMD lambda = 1",0.3302310037893512,0.33785826580275286

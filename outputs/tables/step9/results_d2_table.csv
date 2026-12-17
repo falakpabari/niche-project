@@ -1,0 +1,8 @@
+model,R2,fraction of ceiling,Spearman,paired cells used
+floor (subtype mean),-0.003,-0.006,0.143,none
+"9.1 joint matching, unpaired",-0.158,-0.385,0.28,none
+9.1c calibrated with 200 paired cells,0.127,0.309,0.28,200
+oracle rescaling of 9.1 (bound),0.179,0.435,0.28,held-out truth
+paired n = 200,0.129,0.315,0.278,200
+paired n = 1000,0.198,0.482,0.319,1000
+"paired, all training cells",0.328,0.799,0.387,all
