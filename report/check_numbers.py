@@ -22,7 +22,7 @@ NUM = re.compile(r"-?\d[\d,]*\.?\d*")
 
 def macros():
     out = {}
-    for fn in ("numbers.tex", "numbers_extra.tex"):
+    for fn in ("numbers.tex",):
         p = os.path.join(HERE, fn)
         if not os.path.isfile(p):
             continue
@@ -33,6 +33,9 @@ def macros():
 
 def strip_tex(t):
     t = re.sub(r"(?<!\\)%.*", "", t)
+    t = re.sub(r"\\begin\{tikzpicture\}\[[^\n]*\]\s*$", " \\begin{tikzpicture}", t, flags=re.M)
+    t = re.sub(r"\\(node|draw)\[[^\]]*\]", r" \\\1 ", t)
+    t = re.sub(r"\\begin\{minipage\}(\[[^\]]*\])?\{[^}]*\}", " ", t)
     t = re.sub(r"\\setlength\{[^}]*\}\{[^}]*\}|\\renewcommand\{\\arraystretch\}\{[^}]*\}", " ", t)
     t = re.sub(r"\\(cite[tp]?|citet|citep|ref|label|input|bibliography\w*|usepackage|documentclass|includegraphics|begin|end)\*?(\[[^\]]*\])?\{[^}]*\}", " ", t)
     t = re.sub(r"\\[A-Za-z]+\*?", " ", t)
@@ -84,7 +87,7 @@ def traced_reads():
     try:
         os.chdir(HERE)
         sys.argv = ["report_numbers.py"]
-        for script in ("report_numbers.py", "report_numbers_extra.py"):
+        for script in ("report_numbers.py",):
             if os.path.isfile(os.path.join(HERE, script)):
                 runpy.run_path(os.path.join(HERE, script), run_name="__main__")
     finally:
@@ -122,7 +125,7 @@ def check_macros(m):
 KNOWN = set("""section subsection subsubsection paragraph begin end centering small caption label ref cite citet citep input
 includegraphics textwidth toprule midrule bottomrule pc textmu ensuremath item emph textbf textit footnotesize
 mathbf mathrm frac prod sum Gamma alpha times quad qquad mid ldots cdot rho log
-newcommand includegraphics textsuperscript texttt footnotesize setlength renewcommand arraystretch tabcolsep textbf hline vspace noindent maketitle abstract equation tabular table figure hfill""".split())
+newcommand includegraphics textsuperscript texttt footnotesize setlength renewcommand arraystretch tabcolsep textbf hline vspace noindent maketitle abstract equation tabular table figure hfill draw node scriptsize textheight""".split())
 
 
 def check_pdf(m):
@@ -159,7 +162,7 @@ def main():
         print("   %s:%d %s | %s" % (f, i, hits, line))
     print("== numbers.tex: %d macros; %d without a source line in macro_map.txt; %d with a source file missing from the repository; %d used but undefined; %d defined but unused"
           % (len(m), len(no_source), len(outside), len(undefined), len(unused)))
-    print("   keep set read by report_numbers*.py: %d files" % len(reads))
+    print("   keep set read by report_numbers.py: %d files" % len(reads))
     for x in outside[:10]:
         print("   missing source:", x)
     for x in undefined[:10]:

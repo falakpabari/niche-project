@@ -451,12 +451,159 @@ reg("degreeOneTwoMin", min(deg12), "p1", "results/delaunay_checks.csv :: min ove
 reg("degreeOneTwoMax", max(deg12), "p1", "results/delaunay_checks.csv :: max over patients of degree 1 plus 2 share x 100", "1.2")
 reg("degreeZeroCells", sum(int(re.search(r"degree 0: (\d+)", dg[p]).group(1)) for p in PAT), "n", "results/delaunay_checks.csv :: cells with degree 0 at 50 um, summed over the 4 patients", "0")
 
+def xpath(p):
+    q = os.path.join(ROOT, p)
+    if not os.path.isfile(q):
+        raise FileNotFoundError(q)
+    return q
+
+
+EXTRA, GROUP = set(), {}
+DC = "design constant (fixed in the code of niche/ and the notebooks/)"
+
+
+def xreg(group, name, value, src):
+    # extra macros: value prints as given (LaTeX allowed), not passed through F
+    if not re.fullmatch(r"[A-Za-z]+", name):
+        raise ValueError("macro name must be letters only: " + name)
+    if name in MACROS:
+        raise ValueError("duplicate macro " + name)
+    MACROS[name] = (str(value), src)
+    EXTRA.add(name)
+    GROUP[name] = group
+
+
+def xconst(name, value, where, group="design constants"):
+    xreg(group, name, value, "%s :: %s" % (DC, where))
+
+
+def xI(x):
+    return "{:,}".format(int(round(float(x))))
+
+
+def xN(x):
+    return "%d" % int(round(float(x)))
+
+
+import sys
+import yaml
+
+# ---- 1. patient and section labels
+cp = csv("results/scrna_counterpart.csv")
+assert list(cp["patient"]) == PAT, list(cp["patient"])
+for s, p in zip(SUF, PAT):
+    xreg("labels", "patient" + s, p, "results/scrna_counterpart.csv :: patient column, in the order of report_numbers.py PAT")
+cfg = yaml.safe_load(open(xpath("config.yaml")))
+secs = cfg["data"]["sections"]
+CFG = "config.yaml :: "
+for key, name in [("S1", "One"), ("S2", "Two"), ("S5", "Five"), ("S34", "Thirtyfour")]:
+    if key not in secs:
+        raise KeyError(key)
+    assert secs[key]["patient"] == "SNU25", key
+    xreg("labels", "section%sLabel" % name, secs[key]["sample"], CFG + "data.sections.%s.sample (section of SNU25)" % key)
+
+# ---- 2. design constants
+diag = csv("results/predictability_diagnostic.csv").set_index("dataset")
+xreg("design constants", "nTypes", xN(diag.loc["GBM (Xenium)", "n_types"]), "results/predictability_diagnostic.csv :: n_types of GBM (Xenium)")
+xreg("design constants", "edgeCapUm", xN(cfg["graph"]["long_edge_um"]), CFG + "graph.long_edge_um (= delaunay_50 default setting)")
+xconst("ringInnerUm", 50, "niche/context.py rings(), r_in=50, r_mid=100, r_out=200; the code uses an annulus within 100 um plus a ring 100-200 um, the text says 50 to 100")
+xconst("ringMidUm", 100, "niche/context.py rings(), r_mid=100")
+xconst("ringOuterUm", 200, "niche/context.py rings(), r_out=200")
+h = cfg["step4"]["holdout"]
+xreg("design constants", "gridSize", xN(h["grid"]), CFG + "step4.holdout.grid")
+xreg("design constants", "holdoutPercent", xN(100 * h["fraction"]), CFG + "step4.holdout.fraction x 100")
+xreg("design constants", "nRepeats", xN(h["repeats"]), CFG + "step4.holdout.repeats")
+xconst("hiddenOne", 256, "niche/model.py make_head, first hidden layer")
+xconst("hiddenTwo", 128, "niche/model.py make_head, second hidden layer")
+xconst("dropoutRate", "0.1", "niche/model.py make_head, nn.Dropout(0.1)")
+xconst("learningRate", r"\ensuremath{5\times10^{-4}}", "niche/model.py train_dm, lr=5e-4")
+xconst("weightDecay", r"\ensuremath{10^{-4}}", "niche/model.py train_dm, weight_decay=1e-4")
+xconst("batchSize", 128, "niche/model.py train_dm, rng.choice(fit, 128)")
+xconst("flagPercentile", 10, "notebooks/06_context.ipynb, np.percentile(own_v0, 10) on validation cells")
+xconst("simDraws", 500, "notebooks/09_assumption_checks.ipynb, nsim = 500")
+lc = csv("results/learning_curve.csv")
+xsizes = sorted(set(lc["n"]))
+XGRID = [(50, "Fifty"), (200, "TwoHundred"), (1000, "Thousand"), (5000, "FiveThousand"), (20000, "TwentyThousand")]
+for n, w in XGRID:
+    if n not in xsizes:
+        raise ValueError("learning-curve size %d not in CSV: %s" % (n, xsizes))
+    xreg("design constants", "trainSize" + w, xN(n), "results/learning_curve.csv :: values of column n")
+xconst("calibrationCells", 200, "notebooks/04_paired_cells.ipynb, calibrated_200_paired (n_paired=200)")
+xconst("surveyPercentTen", 10, "notebooks/06_context.ipynb, RATES = [1.0, 0.10, 0.03, 0.01]")
+xconst("surveyPercentThree", 3, "notebooks/06_context.ipynb, RATES")
+xconst("surveyPercentOne", 1, "notebooks/06_context.ipynb, RATES")
+xconst("kNeighborsFifteen", 15, "niche/graph.py knn_adjacency, k=15")
+xconst("kNeighborsFifty", 50, "notebooks/07_population_graph.ipynb (neighbor-mean variant, k = 50)")
+gs = json.load(open(xpath("results/gene_sets.json")))
+xreg("design constants", "stateGeneCount", xN(len(gs["state63"])), "results/gene_sets.json :: length of state63")
+pred = open(xpath("docs/PREREGISTRATION_SEAAD.md")).read()
+m = re.search(r"within (\d+) points", pred)
+if not m:
+    raise ValueError("threshold line not found in PREREGISTRATION_SEAAD.md")
+xreg("design constants", "preregLossPoints", m.group(1), "docs/PREREGISTRATION_SEAAD.md :: 'Holds' threshold line (within N points)")
+xconst("logScale", r"\ensuremath{10^{4}}", "niche/data.py, normalize_total(target_sum=1e4), counts per 10,000 before log1p")
+tm = json.load(open(xpath("results/dm_baseline_time.json")))
+xreg("design constants", "fitSeconds", xN(tm["dm_train_seconds_fold0"]), "results/dm_baseline_time.json :: dm_train_seconds_fold0, rounded")
+xconst("nSplits", 20, "niche/ceiling.py split-half ceiling, nsplit: int = 20")
+
+# ---- 3. dataset table
+XD = "datasets"
+xreg(XD, "gbmPatients", xN(len({v["patient"] for v in secs.values()})), CFG + "distinct patient over data.sections")
+xreg(XD, "gbmSections", xN(len(secs)), CFG + "number of data.sections")
+ns = csv("results/nsclc_section_info.csv")
+xreg(XD, "lungSections", xN(len(ns)), "results/nsclc_section_info.csv :: row count")
+xreg(XD, "lungFocalCells", xI(ns["n_focal"].sum()), "results/nsclc_section_info.csv :: sum n_focal")
+bs = csv("results/brain_section_info.csv")
+xreg(XD, "brainAnimals", xN(bs["animal"].nunique()), "results/brain_section_info.csv :: distinct animal")
+xreg(XD, "brainSections", xN(len(bs)), "results/brain_section_info.csv :: row count")
+xreg(XD, "brainFocalCells", xI(bs["n_focal"].sum()), "results/brain_section_info.csv :: sum n_focal")
+br = csv("results/breast_section_info.csv")
+xreg(XD, "breastSections", xN(len(br)), "results/breast_section_info.csv :: row count")
+xreg(XD, "breastFocalCells", xI(br["n_focal"].sum()), "results/breast_section_info.csv :: sum n_focal")
+
+
+def xnb_out(p):
+    nb = json.load(open(xpath(p)))
+    return " ".join("".join(o["text"]) if isinstance(o.get("text"), list) else str(o.get("text", "")) for c in nb["cells"] for o in c.get("outputs", []))
+
+
+bo = xnb_out("notebooks/08_external_datasets.ipynb")
+a = re.search(r"scFFPE cells \(>= 2,000 UMI\): (\d+)", bo)
+b = re.search(r"scFFPE myeloid cells selected .*?: (\d+);", bo)
+if not (a and b):
+    raise ValueError("scFFPE counts not found in 08_external_datasets.ipynb output")
+xreg(XD, "breastScffpeCells", xI(a.group(1)), "notebooks/08_external_datasets.ipynb :: printed output 'scFFPE cells (>= 2,000 UMI)' (barcodes with at least 2,000 UMIs; no CSV holds it)")
+xreg(XD, "breastScffpeMyeloid", xI(b.group(1)), "notebooks/08_external_datasets.ipynb :: printed output 'scFFPE myeloid cells selected' (label transfer, at least 60% myeloid neighbors; no CSV holds it)")
+so = xnb_out("notebooks/08_external_datasets.ipynb")
+g = re.search(r"cells \d+ genes (\d+) types \[[^\]]*\] \| unlabelled", so)  # the SEA-AD line; the merged notebook also prints the mouse-brain line
+if not g:
+    raise ValueError("SEA-AD gene count not found in 08_external_datasets.ipynb output")
+xreg(XD, "seaadGenes", xN(g.group(1)), "notebooks/08_external_datasets.ipynb :: printed output 'cells ... genes ... types' of the SEA-AD section (no CSV holds it)")
+
+# totals over the four patients, from the macros that report_numbers.py wrote
+_nums = {k: v[0] for k, v in MACROS.items()}
+for _name, _stem in (("gbmFocalCells", "myeloidCells"), ("gbmScrnaCells", "scrnaCells")):
+    _tot = sum(int(_nums[_stem + s].replace(",", "")) for s in ("Eighteen", "Twentyone", "Twentyfive", "Thirtythree"))
+    xreg(XD, _name, "{:,}".format(_tot), "sum of \\%sEighteen..Thirtythree (results/delaunay_checks.csv; results/scrna_counterpart.csv)" % _stem)
+
+# derived gaps used in the Discussion
+_loss = float(_nums["seaadLayerLoss"]); _thr = float(MACROS["preregLossPoints"][0])
+xreg(XD, "seaadLayerOverThreshold", "{:.1f}".format(_loss - _thr), "seaadLayerLoss minus preregLossPoints (results/seaad_layers_per_donor.csv; PREREGISTRATION_SEAAD.md)")
+for _s, _n in (("Twentyone", "SNU21"), ("Thirtythree", "SNU33")):
+    xreg(XD, "popGainLopo" + _s, str(int(_nums["neighborMeanFifty" + _s]) - int(_nums["dmLopo" + _s])), "neighborMeanFifty%s minus dmLopo%s (results/population_context_lopo_table.csv; results/context_summary.csv)" % (_s, _s))
+
+xreg(XD, "seaadLayerDonorsWithin", str(int(_nums["seaadDonors"]) - int(_nums["seaadLayerDonorsOverFifteen"])), "seaadDonors minus seaadLayerDonorsOverFifteen (results/seaad_layers_per_donor.csv)")
+_fl = csv("results/flow_vs_mlp.csv")
+_fl = _fl[(_fl["regime"] == "block") & (_fl["n"].astype(str) == "all")]
+xreg(XD, "flowBlockAll", str(int(round(100 * _fl["flow_fraction"].mean()))), "results/flow_vs_mlp.csv :: normalizing flow on compositions, block holdout, all cells, mean flow_fraction x 100")
+
+
 # ---- write outputs
 names = sorted(MACROS)
 with open(os.path.join(HERE, "numbers.tex"), "w") as f:
     f.write("% generated by report_numbers.py; do not edit\n")
     for n in names:
-        v = MACROS[n][0].replace("-", "\\ensuremath{-}")
+        v = MACROS[n][0] if n in EXTRA else MACROS[n][0].replace("-", "\\ensuremath{-}")
         f.write("\\newcommand{\\%s}{%s}\n" % (n, v))
 with open(os.path.join(HERE, "macro_map.txt"), "w") as f:
     for n in names:
@@ -468,7 +615,7 @@ UNTRACED = [
     "design constants without a result CSV: 11 neighbor types, 50 um cap, survey fractions 10%/3%/1%, k = 15/50",
     "Abstract and 4.4 'labels for 10% recover most of the gain' (no number printed)",
 ]
-print("%d macros written" % len(MACROS))
+print("%d macros written (%d from extra constants and counts)" % (len(MACROS), len(EXTRA)))
 print("mismatches vs FINAL_REPORT.md: %d" % len(MISMATCH))
 for m in MISMATCH:
     print("  MISMATCH", m)

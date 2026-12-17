@@ -161,7 +161,7 @@ def predict_softmax(net, Z):
         return F.softmax(net(torch.tensor(Z)), 1).numpy()
 
 
-class G4Net(nn.Module):
+class AffinityNet(nn.Module):
     def __init__(self, d_in=347):
         super().__init__()
         self.body = nn.Sequential(
@@ -213,7 +213,7 @@ def train_g4(
     """Z, logpi, C, N are torch tensors of the pooled training cells (inputs, per-cell log pi, neighbor counts, totals); early stopping on the DM loss of the validation cells. mmd_target: standardized scRNA inputs for the STEP6 MMD term on hidden features"""
     torch.manual_seed(seed)
     rng = np.random.default_rng(seed)
-    net = G4Net(d_in)
+    net = AffinityNet(d_in)
     opt = torch.optim.Adam(net.parameters(), lr=lr, weight_decay=1e-4)
     best, state, bad = 1e9, None, 0
     vi = torch.tensor(val)

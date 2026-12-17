@@ -11,7 +11,7 @@ python3 -m venv .venv && . .venv/bin/activate && pip install -r requirements.txt
 bash scripts/download.sh                                                           # data/ and notebook_data/; files over 5 GB need --yes-large
 python scripts/prepare_scrna.py --config config.yaml --out .
 python scripts/prepare_gbm.py --config config.yaml --out .                         # all glioblastoma steps, or --steps name,name
-cd report && python report_numbers.py && python report_numbers_extra.py
+cd report && python report_numbers.py
 pdflatex report && bibtex report && pdflatex report && pdflatex report && python check_numbers.py
 ```
 
@@ -25,7 +25,7 @@ Open notebooks 02 to 06 in `notebooks/`; they keep their saved outputs, so they 
 - `notebook_data/`: small committed inputs (SNU21); the larger exports are rebuilt by `scripts/`
 - `results/`: result tables the notebooks write and the report reads
 - `figures/`: the figures used in the report and this page
-- `report/`: report sources, number macros (`report_numbers*.py`), checker (`check_numbers.py`) and the PDF
+- `report/`: report sources, number macros (`report_numbers.py`), checker (`check_numbers.py`) and the PDF
 - `docs/`: `DATA.md`, `REPRODUCE.md`
 
 ## Data

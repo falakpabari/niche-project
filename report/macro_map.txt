@@ -1,10 +1,14 @@
 \allGenesTwentyone = 85 | results/gene_sets_table.csv :: fraction_of_ceiling x 100 of all genes
 \atlasCells = 729,307 | results/runs.csv :: 01_prepare n_cells_kept summed over the 7 sections of the config that holds all 7
+\batchSize = 128 | design constant (fixed in the code of niche/ and the notebooks/) :: niche/model.py train_dm, rng.choice(fit, 128)
+\brainAnimals = 2 | results/brain_section_info.csv :: distinct animal
 \brainContext = 62 | results/brain_pooled_table.csv :: mean over 2 animals of LOPO DM + oracle context x 100
 \brainDivergence = 0.005 | results/ring_js_dataset_summary.csv :: mean JS between samples of different patients, brain
+\brainFocalCells = 5,868 | results/brain_section_info.csv :: sum n_focal
 \brainGenes = 1122 | results/predictability_diagnostic.csv :: panel_genes brain
 \brainLopo = 40 | results/ring_js_dataset_summary.csv :: LOPO_DM x 100, brain (mean of 2 animals)
 \brainLoss = -9 | results/ring_js_dataset_summary.csv :: LOPO_loss x 100, brain
+\brainSections = 4 | results/brain_section_info.csv :: row count
 \brainWithin = 30 | results/ring_js_dataset_summary.csv :: within_slide_DM x 100, brain (mean of 2 animals)
 \breastCeiling = 0.55 | results/breast_within.csv :: mean over repeats of r2 / fraction, DM head (the split-half ceiling)
 \breastDistanceAligned = 0.338 | results/breast_scffpe_distance.csv :: w1_within_matched_subtypes of DM head with MMD lambda = 1
@@ -13,14 +17,19 @@
 \breastFlagNone = 35 | results/breast_scffpe_flags.csv :: mean over 5 repeats x 100 of flag_scffpe, lam = 0
 \breastFlagXenium = 10 | results/breast_scffpe_flags.csv :: mean over 5 repeats x 100 of flag_heldout_xenium, lam = 1
 \breastFloor = 2 | results/breast_within.csv :: mean over 5 repeats of fraction x 100, subtype-mean floor
+\breastFocalCells = 13,590 | results/breast_section_info.csv :: sum n_focal
 \breastGenes = 313 | results/predictability_diagnostic.csv :: panel_genes breast
 \breastKnn = 55 | results/breast_within.csv :: mean over 5 repeats of fraction x 100, kNN regression
 \breastRidge = 55 | results/breast_within.csv :: mean over 5 repeats of fraction x 100, ridge
+\breastScffpeCells = 17,983 | notebooks/08_external_datasets.ipynb :: printed output 'scFFPE cells (>= 2,000 UMI)' (barcodes with at least 2,000 UMIs; no CSV holds it)
+\breastScffpeMyeloid = 1,692 | notebooks/08_external_datasets.ipynb :: printed output 'scFFPE myeloid cells selected' (label transfer, at least 60% myeloid neighbors; no CSV holds it)
+\breastSections = 1 | results/breast_section_info.csv :: row count
 \breastWithin = 64 | results/breast_within.csv :: mean over 5 repeats of fraction x 100, DM head
 \breastWithinMax = 67 | results/breast_within.csv :: mean over 5 repeats of fraction x 100, DM head, maximum over repeats
 \breastWithinMin = 60 | results/breast_within.csv :: mean over 5 repeats of fraction x 100, DM head, minimum over repeats
 \calibratedTwoHundredBlock = 31 | results/pairing_calibration.csv :: calibrated_200_paired, mean of 10 draws x 5 repeats, fraction x 100, block
 \calibratedTwoHundredRandom = 45 | results/pairing_calibration.csv :: calibrated_200_paired, mean of 10 draws x 5 repeats, fraction x 100, random
+\calibrationCells = 200 | design constant (fixed in the code of niche/ and the notebooks/) :: notebooks/04_paired_cells.ipynb, calibrated_200_paired (n_paired=200)
 \ceilingEstimatorCorrelation = 1.000 | results/ceiling_resampling.csv :: Pearson correlation of split_half and resampling over the 20 patient x repeat rows
 \ceilingResamplingGapMax = 0.03 | results/ceiling_resampling_table.csv :: max over patients of (resampling - split_half)
 \ceilingResamplingGapMin = 0.02 | results/ceiling_resampling_table.csv :: min over patients of (resampling - split_half)
@@ -112,6 +121,8 @@
 \domainAucPcsThirtythree = 0.993 | results/patient_similarity.csv :: domain_AUC_PCs (patient classifier on expression PCs)
 \domainAucPcsTwentyfive = 0.982 | results/patient_similarity.csv :: domain_AUC_PCs (patient classifier on expression PCs)
 \domainAucPcsTwentyone = 0.976 | results/patient_similarity.csv :: domain_AUC_PCs (patient classifier on expression PCs)
+\dropoutRate = 0.1 | design constant (fixed in the code of niche/ and the notebooks/) :: niche/model.py make_head, nn.Dropout(0.1)
+\edgeCapUm = 50 | config.yaml :: graph.long_edge_um (= delaunay_50 default setting)
 \embedLopoEighteen = 15 | results/subtype_embedding_table.csv :: fraction with subtype embedding x 100, leave one patient out
 \embedLopoThirtythree = 52 | results/subtype_embedding_table.csv :: fraction with subtype embedding x 100, leave one patient out
 \embedLopoTwentyfive = 31 | results/subtype_embedding_table.csv :: fraction with subtype embedding x 100, leave one patient out
@@ -135,6 +146,7 @@
 \farthestLopo = 17 | results/closest_vs_farthest_patient.csv :: LOPO_DM x 100, least similar to the others
 \farthestMmd = 0.32 | results/closest_vs_farthest_patient.csv :: MMD, least similar to the others
 \farthestWithin = 77 | results/closest_vs_farthest_patient.csv :: within_patient_DM x 100, least similar to the others
+\fitSeconds = 3 | results/dm_baseline_time.json :: dm_train_seconds_fold0, rounded
 \flagDepthHundredEighteen = 19 | results/conformal_all_thin_100.csv :: flagged_xenium_test x 100, variant none, space hidden, repeats 0-2, all thinned to at most 100 counts
 \flagDepthHundredThirtythree = 36 | results/conformal_all_thin_100.csv :: flagged_xenium_test x 100, variant none, space hidden, repeats 0-2, all thinned to at most 100 counts
 \flagDepthHundredTwentyfive = 26 | results/conformal_all_thin_100.csv :: flagged_xenium_test x 100, variant none, space hidden, repeats 0-2, all thinned to at most 100 counts
@@ -171,19 +183,25 @@
 \flagNoneThirtythree = 71 | results/scrna_flags.csv :: mean over folds of flag_scrna x 100, lam=0
 \flagNoneTwentyfive = 10 | results/scrna_flags.csv :: mean over folds of flag_scrna x 100, lam=0
 \flagNoneTwentyone = 88 | results/scrna_flags.csv :: mean over folds of flag_scrna x 100, lam=0
+\flagPercentile = 10 | design constant (fixed in the code of niche/ and the notebooks/) :: notebooks/06_context.ipynb, np.percentile(own_v0, 10) on validation cells
 \floorLopoEighteen = -26 | results/lopo.csv :: mean over repeats of fraction x 100, subtype mean, leave-one-patient-out
 \floorLopoThirtythree = -10 | results/lopo.csv :: mean over repeats of fraction x 100, subtype mean, leave-one-patient-out
 \floorLopoTwentyfive = -62 | results/lopo.csv :: mean over repeats of fraction x 100, subtype mean, leave-one-patient-out
 \floorLopoTwentyone = -20 | results/lopo.csv :: mean over repeats of fraction x 100, subtype mean, leave-one-patient-out
 \floorTwentyone = -1 | results/tangram_heldout.csv :: mean floor_fraction x 100
+\flowBlockAll = 61 | results/flow_vs_mlp.csv :: normalizing flow on compositions, block holdout, all cells, mean flow_fraction x 100
 \gainTrueContextEighteen = 38 | results/context_summary.csv :: points gained by true-label rings = 100 x (G0b - R1 LOPO)
 \gainTrueContextThirtythree = 19 | results/context_summary.csv :: points gained by true-label rings = 100 x (G0b - R1 LOPO)
 \gainTrueContextTwentyfive = 41 | results/context_summary.csv :: points gained by true-label rings = 100 x (G0b - R1 LOPO)
 \gainTrueContextTwentyone = 27 | results/context_summary.csv :: points gained by true-label rings = 100 x (G0b - R1 LOPO)
 \gbmContext = 71 | results/gbm_per_patient.csv :: mean over 4 patients of LOPO DM + oracle context x 100 (G0d with all labels, not the G0b run of ctxTrue)
 \gbmDivergence = 0.079 | results/ring_js_dataset_summary.csv :: mean JS between samples of different patients, GBM
+\gbmFocalCells = 122,684 | sum of \myeloidCellsEighteen..Thirtythree (results/delaunay_checks.csv; results/scrna_counterpart.csv)
 \gbmLopo = 41 | results/ring_js_dataset_summary.csv :: LOPO_DM x 100, GBM (mean of 4 patients)
 \gbmLoss = 38 | results/ring_js_dataset_summary.csv :: LOPO_loss x 100, GBM
+\gbmPatients = 4 | config.yaml :: distinct patient over data.sections
+\gbmScrnaCells = 19,639 | sum of \scrnaCellsEighteen..Thirtythree (results/delaunay_checks.csv; results/scrna_counterpart.csv)
+\gbmSections = 7 | config.yaml :: number of data.sections
 \gbmWithin = 79 | results/ring_js_dataset_summary.csv :: within_slide_DM x 100, GBM (mean of 4 patients)
 \graphSageEighteen = 13 | results/population_context_lopo_table.csv :: x 100 of b: GraphSAGE
 \graphSageHarmonyEighteen = 15 | results/population_context_lopo_table.csv :: x 100 of c: GraphSAGE, Harmony graph
@@ -193,6 +211,7 @@
 \graphSageThirtythree = 55 | results/population_context_lopo_table.csv :: x 100 of b: GraphSAGE
 \graphSageTwentyfive = 26 | results/population_context_lopo_table.csv :: x 100 of b: GraphSAGE
 \graphSageTwentyone = 65 | results/population_context_lopo_table.csv :: x 100 of b: GraphSAGE
+\gridSize = 5 | config.yaml :: step4.holdout.grid
 \headDmBlockAll = 85 | results/multinomial_head_table.csv :: dm_fraction x 100, block holdout, n = all
 \headDmBlockThousand = 64 | results/multinomial_head_table.csv :: dm_fraction x 100, block holdout, n = 1000
 \headDmRandomAll = 91 | results/multinomial_head_table.csv :: dm_fraction x 100, random holdout, n = all
@@ -205,6 +224,11 @@
 \headMultinomialBlockThousand = 57 | results/multinomial_head_table.csv :: multinomial_fraction x 100, block holdout, n = 1000
 \headMultinomialRandomAll = 90 | results/multinomial_head_table.csv :: multinomial_fraction x 100, random holdout, n = all
 \headMultinomialRandomThousand = 66 | results/multinomial_head_table.csv :: multinomial_fraction x 100, random holdout, n = 1000
+\hiddenOne = 256 | design constant (fixed in the code of niche/ and the notebooks/) :: niche/model.py make_head, first hidden layer
+\hiddenTwo = 128 | design constant (fixed in the code of niche/ and the notebooks/) :: niche/model.py make_head, second hidden layer
+\holdoutPercent = 20 | config.yaml :: step4.holdout.fraction x 100
+\kNeighborsFifteen = 15 | design constant (fixed in the code of niche/ and the notebooks/) :: niche/graph.py knn_adjacency, k=15
+\kNeighborsFifty = 50 | design constant (fixed in the code of niche/ and the notebooks/) :: notebooks/07_population_graph.ipynb (neighbor-mean variant, k = 50)
 \knnLopoEighteen = -10 | results/lopo.csv :: mean over repeats of fraction x 100, kNN, leave-one-patient-out
 \knnLopoThirtythree = 43 | results/lopo.csv :: mean over repeats of fraction x 100, kNN, leave-one-patient-out
 \knnLopoTwentyfive = 8 | results/lopo.csv :: mean over repeats of fraction x 100, kNN, leave-one-patient-out
@@ -222,6 +246,8 @@
 \lcSemiThousand = 44 | results/learning_curve.csv :: mean over the five block folds of fraction x 100, paired + joint MMD on the unpaired rest (semi, lam chosen), n = 1000
 \lcSemiTwentyThousand = 77 | results/learning_curve.csv :: mean over the five block folds of fraction x 100, paired + joint MMD on the unpaired rest (semi, lam chosen), n = 20000
 \lcSemiTwoHundred = 32 | results/learning_curve.csv :: mean over the five block folds of fraction x 100, paired + joint MMD on the unpaired rest (semi, lam chosen), n = 200
+\learningRate = \ensuremath{5\times10^{-4}} | design constant (fixed in the code of niche/ and the notebooks/) :: niche/model.py train_dm, lr=5e-4
+\logScale = \ensuremath{10^{4}} | design constant (fixed in the code of niche/ and the notebooks/) :: niche/data.py, normalize_total(target_sum=1e4), counts per 10,000 before log1p
 \lossPointsEighteen = 60 | results/context_summary.csv :: points of ceiling lost on a new patient = 100 x (R1 within - R1 LOPO)
 \lossPointsMax = 60 | results/context_summary.csv :: max over patients of (within - LOPO) x 100
 \lossPointsMin = 22 | results/context_summary.csv :: min over patients of (within - LOPO) x 100
@@ -230,10 +256,12 @@
 \lossPointsTwentyone = 22 | results/context_summary.csv :: points of ceiling lost on a new patient = 100 x (R1 within - R1 LOPO)
 \lungContext = 42 | results/nsclc_pooled_table.csv :: mean over 5 patients of LOPO DM + oracle context x 100
 \lungDivergence = 0.164 | results/ring_js_dataset_summary.csv :: mean JS between samples of different patients, nsclc
+\lungFocalCells = 91,571 | results/nsclc_section_info.csv :: sum n_focal
 \lungGenes = 960 | results/predictability_diagnostic.csv :: panel_genes NSCLC
 \lungLopo = -19 | results/ring_js_dataset_summary.csv :: LOPO_DM x 100, nsclc (mean of 5 patients)
 \lungLoss = 52 | results/ring_js_dataset_summary.csv :: LOPO_loss x 100, nsclc
 \lungPatients = 5 | results/nsclc_section_info.csv :: distinct patient
+\lungSections = 8 | results/nsclc_section_info.csv :: row count
 \lungWithin = 33 | results/ring_js_dataset_summary.csv :: within_slide_DM x 100, nsclc (mean over 5 patients' within-slide means)
 \markerGenesOnlyTwentyone = 83 | results/gene_sets_table.csv :: fraction_of_ceiling x 100 of 284 neighbor-type marker genes
 \mlpTwentyone = 80 | results/baselines_table.csv :: block_fraction x 100 of MLP
@@ -241,6 +269,9 @@
 \myeloidCellsThirtythree = 20,407 | results/delaunay_checks.csv :: cells of '1 degree at 50 um'
 \myeloidCellsTwentyfive = 44,502 | results/delaunay_checks.csv :: cells of '1 degree at 50 um'
 \myeloidCellsTwentyone = 34,321 | results/delaunay_checks.csv :: cells of '1 degree at 50 um'
+\nRepeats = 5 | config.yaml :: step4.holdout.repeats
+\nSplits = 20 | design constant (fixed in the code of niche/ and the notebooks/) :: niche/ceiling.py split-half ceiling, nsplit: int = 20
+\nTypes = 11 | results/predictability_diagnostic.csv :: n_types of GBM (Xenium)
 \neighborMeanFifteenEighteen = 16 | results/population_context_lopo_table.csv :: x 100 of a: neighbor mean, k = 15
 \neighborMeanFifteenThirtythree = 56 | results/population_context_lopo_table.csv :: x 100 of a: neighbor mean, k = 15
 \neighborMeanFifteenTwentyfive = 28 | results/population_context_lopo_table.csv :: x 100 of a: neighbor mean, k = 15
@@ -258,12 +289,19 @@
 \otShiftBlockTwentyone = 44 | results/ot_shift_simvi_block_e100.csv + simvi_ceiling_e100.csv :: OT hier alpha 0.1 eps 0.1 mean R2 / split-half ceiling x 100 :: SIMVI shift, block
 \pairedMatchesBoundCells = 637 | results/learning_curve.csv + results/joint_training.csv :: n at which the paired mean curve crosses the unpaired oracle-rescaling bound (block), log-linear interpolation between n = 200 and 1000
 \panelGenes = 347 | results/gene_sets_table.csv :: genes of 'all genes'
+\patientEighteen = SNU18 | results/scrna_counterpart.csv :: patient column, in the order of report_numbers.py PAT
 \patientMmdEighteen = 0.32 | results/patient_similarity.csv :: MMD to pooled training
 \patientMmdThirtythree = 0.29 | results/patient_similarity.csv :: MMD to pooled training
 \patientMmdTwentyfive = 0.25 | results/patient_similarity.csv :: MMD to pooled training
 \patientMmdTwentyone = 0.20 | results/patient_similarity.csv :: MMD to pooled training
+\patientThirtythree = SNU33 | results/scrna_counterpart.csv :: patient column, in the order of report_numbers.py PAT
+\patientTwentyfive = SNU25 | results/scrna_counterpart.csv :: patient column, in the order of report_numbers.py PAT
+\patientTwentyone = SNU21 | results/scrna_counterpart.csv :: patient column, in the order of report_numbers.py PAT
 \placeboBlockTwentyone = -11 | results/placebo_snu21.csv :: composition target, encoder retrained on targets permuted across cells, mean fraction_true x 100, block
 \placeboRandomTwentyone = -4 | results/placebo_snu21.csv :: composition target, encoder retrained on targets permuted across cells, mean fraction_true x 100, random
+\popGainLopoThirtythree = 3 | neighborMeanFiftyThirtythree minus dmLopoThirtythree (results/population_context_lopo_table.csv; results/context_summary.csv)
+\popGainLopoTwentyone = 6 | neighborMeanFiftyTwentyone minus dmLopoTwentyone (results/population_context_lopo_table.csv; results/context_summary.csv)
+\preregLossPoints = 15 | docs/PREREGISTRATION_SEAAD.md :: 'Holds' threshold line (within N points)
 \programsAllTwentyone = 17 | results/gene_sets_table.csv :: fraction_of_ceiling x 100 of response programs, all panel genes
 \programsNotMarkerTwentyone = -8 | results/gene_sets_table.csv :: fraction_of_ceiling x 100 of response programs not another type's marker
 \repeatsBeatPlainFifty = 18 | results/population_context_within.csv :: repeats (patient x repeat) where a50 fraction > plain
@@ -278,6 +316,9 @@
 \ridgeWithinThirtythree = 63 | results/inverted_model_table.csv :: 'ridge x to c (direct)' fraction x 100, within patient (block)
 \ridgeWithinTwentyfive = 73 | results/inverted_model_table.csv :: 'ridge x to c (direct)' fraction x 100, within patient (block)
 \ridgeWithinTwentyone = 75 | results/inverted_model_table.csv :: 'ridge x to c (direct)' fraction x 100, within patient (block)
+\ringInnerUm = 50 | design constant (fixed in the code of niche/ and the notebooks/) :: niche/context.py rings(), r_in=50, r_mid=100, r_out=200; the code uses an annulus within 100 um plus a ring 100-200 um, the text says 50 to 100
+\ringMidUm = 100 | design constant (fixed in the code of niche/ and the notebooks/) :: niche/context.py rings(), r_mid=100
+\ringOuterUm = 200 | design constant (fixed in the code of niche/ and the notebooks/) :: niche/context.py rings(), r_out=200
 \routeAffinityTruePiEighteen = 2 | results/context_summary.csv :: G4 affinity-availability, true pi x 100
 \routeAffinityTruePiThirtythree = -110 | results/context_summary.csv :: G4 affinity-availability, true pi x 100
 \routeAffinityTruePiTwentyfive = -58 | results/context_summary.csv :: G4 affinity-availability, true pi x 100
@@ -316,12 +357,15 @@
 \scrnaMatchedShareTwentyone = 75 | results/scrna_counterpart.csv :: share_cells_with_xenium_counterpart x 100
 \seaadDivergence = 0.045 | results/seaad_verdict.csv :: js_bits
 \seaadDonors = 27 | results/seaad_sections.csv :: distinct donor
+\seaadGenes = 140 | notebooks/08_external_datasets.ipynb :: printed output 'cells ... genes ... types' of the SEA-AD section (no CSV holds it)
 \seaadLayerContext = 82 | results/seaad_layers_table.csv :: mean x 100 of leave one donor out, DM + oracle context
 \seaadLayerDonorsOverFifteen = 8 | results/seaad_layers_per_donor.csv :: per donor (within DM - LODO DM) x 100, count of donors with loss > 15 points
+\seaadLayerDonorsWithin = 19 | seaadDonors minus seaadLayerDonorsOverFifteen (results/seaad_layers_per_donor.csv)
 \seaadLayerFloor = -6 | results/seaad_layers_table.csv :: mean x 100 of within donor, floor
 \seaadLayerLopo = 17 | results/seaad_layers_table.csv :: mean x 100 of leave one donor out, DM
 \seaadLayerLoss = 16.5 | results/seaad_layers_per_donor.csv :: per donor (within DM - LODO DM) x 100, mean
 \seaadLayerLossMedian = 7 | results/seaad_layers_per_donor.csv :: per donor (within DM - LODO DM) x 100, median
+\seaadLayerOverThreshold = 1.5 | seaadLayerLoss minus preregLossPoints (results/seaad_layers_per_donor.csv; PREREGISTRATION_SEAAD.md)
 \seaadLayerWithin = 33 | results/seaad_layers_table.csv :: mean x 100 of within donor, DM
 \seaadMicroglia = 195,620 | results/seaad_sections.csv :: sum microglia
 \seaadSections = 69 | results/seaad_sections.csv :: row count
@@ -333,6 +377,7 @@
 \seaadTileLossMedian = 8 | results/seaad_per_donor.csv :: per donor (within DM - LODO DM) x 100, median
 \seaadTileWithin = 9 | results/seaad_table.csv :: mean x 100 of within donor, DM
 \seaadVerdictLoss = 19 | results/seaad_verdict.csv :: loss_points (first holdout, already in points)
+\sectionFiveLabel = S5 | config.yaml :: data.sections.S5.sample (section of SNU25)
 \sectionFloorFive = -72 | results/heldout_sections_S34_all.csv :: SNU25 train S34, mean fraction x 100 of cell-type-only, test S5
 \sectionFloorOne = -11 | results/heldout_sections_S34_all.csv :: SNU25 train S34, mean fraction x 100 of cell-type-only, test S1
 \sectionFloorTwo = -49 | results/heldout_sections_S34_all.csv :: SNU25 train S34, mean fraction x 100 of cell-type-only, test S2
@@ -342,13 +387,18 @@
 \sectionMlpFive = 41 | results/heldout_sections_S34_all.csv :: SNU25 train S34, mean fraction x 100 of MLP encoder, test S5
 \sectionMlpOne = 60 | results/heldout_sections_S34_all.csv :: SNU25 train S34, mean fraction x 100 of MLP encoder, test S1
 \sectionMlpTwo = 67 | results/heldout_sections_S34_all.csv :: SNU25 train S34, mean fraction x 100 of MLP encoder, test S2
+\sectionOneLabel = S1 | config.yaml :: data.sections.S1.sample (section of SNU25)
 \sectionOtFive = -43 | results/heldout_sections_S34_all.csv :: SNU25 train S34, mean fraction x 100 of OT hierarchical (alpha 0.1, epsilon 0.1, tau 0.1), test S5
 \sectionOtOne = 21 | results/heldout_sections_S34_all.csv :: SNU25 train S34, mean fraction x 100 of OT hierarchical (alpha 0.1, epsilon 0.1, tau 0.1), test S1
 \sectionOtTwo = -12 | results/heldout_sections_S34_all.csv :: SNU25 train S34, mean fraction x 100 of OT hierarchical (alpha 0.1, epsilon 0.1, tau 0.1), test S2
+\sectionThirtyfourLabel = S34 | config.yaml :: data.sections.S34.sample (section of SNU25)
+\sectionTwoLabel = S2 | config.yaml :: data.sections.S2.sample (section of SNU25)
 \silhouettePatientEighteen = 0.06 | results/patient_similarity.csv :: silhouette_by_patient
 \silhouettePatientThirtythree = 0.01 | results/patient_similarity.csv :: silhouette_by_patient
 \silhouettePatientTwentyfive = 0.12 | results/patient_similarity.csv :: silhouette_by_patient
 \silhouettePatientTwentyone = 0.04 | results/patient_similarity.csv :: silhouette_by_patient
+\simDraws = 500 | design constant (fixed in the code of niche/ and the notebooks/) :: notebooks/09_assumption_checks.ipynb, nsim = 500
+\stateGeneCount = 63 | results/gene_sets.json :: length of state63
 \stateGenesRenormalizedTwentyone = 33 | results/gene_sets_table.csv :: fraction_of_ceiling x 100 of 63 state genes renormalized
 \stateGenesTwentyone = 39 | results/gene_sets_table.csv :: fraction_of_ceiling x 100 of 63 state genes
 \stateShareOfSignalTwentyone = 45 | results/gene_sets_table.csv :: 63 state genes / all genes x 100
@@ -356,6 +406,9 @@
 \surveyOneThirtythree = 57 | results/context_summary.csv :: G0d 1% labelled x 100
 \surveyOneTwentyfive = 37 | results/context_summary.csv :: G0d 1% labelled x 100
 \surveyOneTwentyone = 67 | results/context_summary.csv :: G0d 1% labelled x 100
+\surveyPercentOne = 1 | design constant (fixed in the code of niche/ and the notebooks/) :: notebooks/06_context.ipynb, RATES
+\surveyPercentTen = 10 | design constant (fixed in the code of niche/ and the notebooks/) :: notebooks/06_context.ipynb, RATES = [1.0, 0.10, 0.03, 0.01]
+\surveyPercentThree = 3 | design constant (fixed in the code of niche/ and the notebooks/) :: notebooks/06_context.ipynb, RATES
 \surveyTenEighteen = 38 | results/context_summary.csv :: G0d 10% labelled x 100
 \surveyTenThirtythree = 66 | results/context_summary.csv :: G0d 10% labelled x 100
 \surveyTenTwentyfive = 56 | results/context_summary.csv :: G0d 10% labelled x 100
@@ -368,6 +421,11 @@
 \tangramTwentyone = 36 | results/tangram_heldout.csv :: mean tangram_fraction x 100
 \thinnedAllGenesTwentyone = 63 | results/nuclear_table.csv :: mean x 100 of all 347 genes, whole cell thinned
 \thinnedMarkerGenesTwentyone = 58 | results/nuclear_table.csv :: mean x 100 of 284 marker genes, whole cell thinned
+\trainSizeFifty = 50 | results/learning_curve.csv :: values of column n
+\trainSizeFiveThousand = 5000 | results/learning_curve.csv :: values of column n
+\trainSizeThousand = 1000 | results/learning_curve.csv :: values of column n
+\trainSizeTwentyThousand = 20000 | results/learning_curve.csv :: values of column n
+\trainSizeTwoHundred = 200 | results/learning_curve.csv :: values of column n
 \tumorLevelEighteen = 28 | results/context_summary.csv :: G0e tumor-level context distribution x 100
 \tumorLevelThirtythree = 40 | results/context_summary.csv :: G0e tumor-level context distribution x 100
 \tumorLevelTwentyfive = 50 | results/context_summary.csv :: G0e tumor-level context distribution x 100
@@ -379,6 +437,7 @@
 \unpairedStochasticBlock = -26 | results/stochastic_pairing.csv :: mean over five repeats x 100 of fraction, block
 \unpairedStochasticBoundBlock = 46 | results/stochastic_pairing.csv :: mean over five repeats x 100 of fraction_rescaled_upper_bound, block
 \unpairedStochasticRandom = -11 | results/stochastic_pairing.csv :: mean over five repeats x 100 of fraction, random
+\weightDecay = \ensuremath{10^{-4}} | design constant (fixed in the code of niche/ and the notebooks/) :: niche/model.py train_dm, weight_decay=1e-4
 \withinGainGraphSageMean = 0.7 | results/population_context_within_table.csv :: points = 100 x (variant - plain DM) mean over patients of GraphSAGE
 \withinGainNeighborMeanMax = 3 | results/population_context_within_table.csv :: points = 100 x (variant - plain DM) max over patients and k in (15, 50)
 \withinGainNeighborMeanMin = 1 | results/population_context_within_table.csv :: points = 100 x (variant - plain DM) min over patients and k in (15, 50)
