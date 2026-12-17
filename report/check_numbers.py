@@ -22,17 +22,29 @@ NUM = re.compile(r"-?\d[\d,]*\.?\d*")
 
 def macros():
     out = {}
-    for m in re.finditer(r"\\newcommand\{\\(\w+)\}\{(.*)\}\s*$", open(os.path.join(HERE, "numbers.tex")).read(), re.M):
-        out[m.group(1)] = m.group(2).replace("\\ensuremath{-}", "-")
+    for fn in ("numbers.tex", "numbers_extra.tex"):
+        p = os.path.join(HERE, fn)
+        if not os.path.isfile(p):
+            continue
+        for m in re.finditer(r"\\newcommand\{\\(\w+)\}\{(.*)\}\s*$", open(p).read(), re.M):
+            out[m.group(1)] = m.group(2).replace("\\ensuremath{-}", "-")
     return out
 
 
 def strip_tex(t):
     t = re.sub(r"(?<!\\)%.*", "", t)
+    t = re.sub(r"\\setlength\{[^}]*\}\{[^}]*\}|\\renewcommand\{\\arraystretch\}\{[^}]*\}", " ", t)
     t = re.sub(r"\\(cite[tp]?|citet|citep|ref|label|input|bibliography\w*|usepackage|documentclass|includegraphics|begin|end)\*?(\[[^\]]*\])?\{[^}]*\}", " ", t)
     t = re.sub(r"\\[A-Za-z]+\*?", " ", t)
     t = re.sub(r"\[[^\]]*\]", " ", t)
     return t
+
+
+def drop_math(line):
+    """Digits 0, 1, 2 inside math are structure (1+r, 2r, N!); other digits stay and are flagged."""
+    def keep(m):
+        return re.sub(r"(?<![\d.])[012](?![\d.])", " ", m.group(0))
+    return re.sub(r"\$[^$]*\$", keep, line)
 
 
 def check_sections():
@@ -41,7 +53,7 @@ def check_sections():
         if not f.endswith(".tex"):
             continue
         for i, line in enumerate(open(os.path.join(HERE, "sections", f)), 1):
-            s = strip_tex(line)
+            s = strip_tex(drop_math(line))
             s = re.sub(r"\{[lrcp]+\}", " ", s)
             hits = re.findall(r"\d+", s)
             if hits:
@@ -72,12 +84,14 @@ def traced_reads():
     try:
         os.chdir(HERE)
         sys.argv = ["report_numbers.py"]
-        runpy.run_path(os.path.join(HERE, "report_numbers.py"), run_name="__main__")
+        for script in ("report_numbers.py", "report_numbers_extra.py"):
+            if os.path.isfile(os.path.join(HERE, script)):
+                runpy.run_path(os.path.join(HERE, script), run_name="__main__")
     finally:
         builtins.open, pd.read_csv = _open, _rc
         os.chdir(cwd)
         sys.argv = argv
-    return {p for p in seen if not p.startswith("report/")}
+    return {p for p in seen if not p.startswith("report/") and not p.startswith("final_report/")}
 
 
 def check_macros(m):
@@ -85,10 +99,13 @@ def check_macros(m):
     for f in os.listdir(os.path.join(HERE, "sections")):
         used |= set(re.findall(r"\\(\w+)", open(os.path.join(HERE, "sections", f)).read()))
     mapped = {}
-    for line in open(os.path.join(HERE, "macro_map.txt")):
-        mm = re.match(r"\\(\w+) = .*? \| (.*)$", line.strip())
-        if mm:
-            mapped[mm.group(1)] = mm.group(2)
+    for fn in ("macro_map.txt", "macro_map_extra.txt"):
+        if not os.path.isfile(os.path.join(HERE, fn)):
+            continue
+        for line in open(os.path.join(HERE, fn)):
+            mm = re.match(r"\\(\w+) = .*? \| (.*)$", line.strip())
+            if mm:
+                mapped[mm.group(1)] = mm.group(2)
     reads = traced_reads()
     no_source = [k for k in m if k not in mapped]
     outside = []
@@ -105,7 +122,7 @@ def check_macros(m):
 KNOWN = set("""section subsection subsubsection paragraph begin end centering small caption label ref cite citet citep input
 includegraphics textwidth toprule midrule bottomrule pc textmu ensuremath item emph textbf textit footnotesize
 mathbf mathrm frac prod sum Gamma alpha times quad qquad mid ldots cdot rho log
-newcommand includegraphics hline vspace noindent maketitle abstract equation tabular table figure""".split())
+newcommand includegraphics textsuperscript texttt footnotesize setlength renewcommand arraystretch tabcolsep textbf hline vspace noindent maketitle abstract equation tabular table figure""".split())
 
 
 def check_pdf(m):
@@ -124,6 +141,7 @@ def check_pdf(m):
         s = re.sub(r"\b(Table|Figure|Fig\.|Section|Eq\.|eq\.)\s*\(?\d+\)?", " ", s)
         s = re.sub(r"\(\d+\)\s*$", " ", s)
         s = re.sub(r"\[\d+(,\s*\d+)*\]", " ", s)
+        s = re.sub(r"log\(1 \+ \d+", "log(1 +", s)  # pdftotext joins the exponent of the log-scale constant
         for tok in NUM.findall(s):
             t = tok.replace(",", "").lstrip("-").rstrip(".")
             if t and t not in values and t.lstrip("0") not in values:
@@ -140,7 +158,7 @@ def main():
         print("   %s:%d %s | %s" % (f, i, hits, line))
     print("== numbers.tex: %d macros; %d without a source line in macro_map.txt; %d with a source file missing from the repository; %d used but undefined; %d defined but unused"
           % (len(m), len(no_source), len(outside), len(undefined), len(unused)))
-    print("   keep set read by report_numbers.py: %d files" % len(reads))
+    print("   keep set read by report_numbers*.py: %d files" % len(reads))
     for x in outside[:10]:
         print("   missing source:", x)
     for x in undefined[:10]:

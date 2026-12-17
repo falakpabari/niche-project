@@ -1,0 +1,23 @@
+\section{Introduction and datasets}
+
+Myeloid cells in glioblastoma change state with their surroundings. Tumor cells, vessels, T cells and other myeloid cells all shape them. Spatial platforms such as Xenium measure the surroundings directly, but for a few hundred genes and a few patients \citep{sonpatki2026}. Dissociated scRNA-seq atlases cover the whole transcriptome and many patients, but each cell has lost its position \citep{gbmap2025}. If I could read a cell's neighbors from its expression, a dissociated atlas would regain part of its tissue context.
+
+Several methods work near this question. SIMVI and NCEM separate intrinsic expression from niche-induced expression inside spatial data \citep{simvi2025,ncem2023}. Tangram, novoSpaRc and moscot map dissociated cells onto spatial coordinates \citep{tangram2021,novosparc2019,moscot2025}. ENVI trains on spatial data and predicts a niche description for dissociated cells \citep{envi2025}. FICT models the counts of neighbor types given a cell's class, in the opposite direction \citep{fict2022}. scCODA models cell-type compositions across samples \citep{scCODA2021}. Learning from label proportions and regression with shuffled pairs describe what an unpaired model can recover in principle \citep{quadrianto2009,pananjady2018}. As far as I found, none of these reports the quantity a biologist asks for: which cell types sit next to this cell, together with a statement of how much of that is knowable.
+
+I make that quantity the target. For each myeloid cell I predict the counts of the cell types among its Delaunay neighbors. I score every result as a fraction of a noise ceiling, because a model that beats a baseline says little when the target is itself noisy. The question has three parts. Does expression carry the neighbor composition inside a patient? Does it carry it across platforms, to the same patient's scRNA? Does it carry it across patients? I also ask how much paired data a model needs, and which assumptions of the setup can be tested.
+
+My answer is split by scale. Expression carries the contact scale inside a patient and across platforms, at the level of distributions. It does not carry the district scale, which changes from patient to patient. Labels for a small survey of the new tumor restore much of it, and no estimate of the context from expression alone does.
+
+\subsection*{Datasets}
+The main data are the glioblastoma Xenium atlas of Sonpatki et al. \citep{sonpatki2026}, with \gbmPatients\ patients, and the matched scRNA-seq myeloid cells of the same patients. I use the myeloid and microglia cells as focal cells. To test whether the results are specific to this tumor, I repeat the pipeline on four other sets (Table~\ref{tab:data}): CosMx lung cancer \citep{he2022}, mouse brain MERFISH from the Allen Brain Cell Atlas \citep{zhang2023}, human cortex MERFISH from SEA-AD \citep{gabitto2024}, and one Xenium breast cancer section with matched scFFPE-seq \citep{janesick2023}. Only the glioblastoma and breast sets have matched dissociated data. The other three test transfer across samples only.
+
+\begin{table}[h]\centering\footnotesize\setlength{\tabcolsep}{3.5pt}\renewcommand{\arraystretch}{0.92}
+\caption{Datasets. Focal cells are myeloid or microglia cells. Matched dissociated data: scRNA-seq of the same tumors.}\label{tab:data}
+\begin{tabular}{llllll}\toprule
+dataset & platform & samples & genes & focal cells & matched dissociated\\\midrule
+glioblastoma & Xenium & \gbmPatients\ patients, \gbmSections\ sections & \panelGenes & \gbmFocalCells & scRNA, \gbmScrnaCells\ cells\\
+lung cancer & CosMx & \lungPatients\ patients, \lungSections\ sections & \lungGenes & \lungFocalCells & none\\
+mouse brain & MERFISH & \brainAnimals\ animals, \brainSections\ sections & \brainGenes & \brainFocalCells & none\\
+human cortex (SEA-AD) & MERFISH & \seaadDonors\ donors, \seaadSections\ sections & \seaadGenes & \seaadMicroglia & none\\
+breast cancer & Xenium & \breastSections\ section & \breastGenes & \breastFocalCells & scFFPE, \breastScffpeCells\ cells\\\bottomrule
+\end{tabular}\end{table}

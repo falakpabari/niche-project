@@ -327,7 +327,7 @@ below = curve[curve < bound].index.max()
 above = curve[curve >= bound].index.min()
 frac_ = (bound - curve[below]) / (curve[above] - curve[below])
 reg("pairedMatchesBoundCells", 10 ** (np.log10(below) + frac_ * (np.log10(above) - np.log10(below))), "i",
-    "results/learning_curve.csv + results_9_1_joint.csv :: n at which the paired mean curve crosses the unpaired oracle-rescaling bound (block), log-linear interpolation between n = %d and %d" % (below, above))
+    "results/learning_curve.csv + results/joint_training.csv :: n at which the paired mean curve crosses the unpaired oracle-rescaling bound (block), log-linear interpolation between n = %d and %d" % (below, above))
 
 # ---- C. Across patients: separability, simple baselines, leaked G0, closest vs farthest, loss
 ps = csv("results/patient_similarity.csv").set_index("held_out")

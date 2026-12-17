@@ -256,7 +256,7 @@
 \otCompositionBlockTwentyone = 59 | results/ot_composition.csv + noise_ceiling.csv :: OT hier alpha 0.1 eps 0.1 mean R2 / split-half ceiling x 100 :: composition, block
 \otCompositionRandomTwentyone = 73 | results/ot_composition_random.csv + noise_ceiling.csv :: OT hier alpha 0.1 eps 0.1 mean R2 / split-half ceiling x 100 :: composition, random
 \otShiftBlockTwentyone = 44 | results/ot_shift_simvi_block_e100.csv + simvi_ceiling_e100.csv :: OT hier alpha 0.1 eps 0.1 mean R2 / split-half ceiling x 100 :: SIMVI shift, block
-\pairedMatchesBoundCells = 637 | results/learning_curve.csv + results_9_1_joint.csv :: n at which the paired mean curve crosses the unpaired oracle-rescaling bound (block), log-linear interpolation between n = 200 and 1000
+\pairedMatchesBoundCells = 637 | results/learning_curve.csv + results/joint_training.csv :: n at which the paired mean curve crosses the unpaired oracle-rescaling bound (block), log-linear interpolation between n = 200 and 1000
 \panelGenes = 347 | results/gene_sets_table.csv :: genes of 'all genes'
 \patientMmdEighteen = 0.32 | results/patient_similarity.csv :: MMD to pooled training
 \patientMmdThirtythree = 0.29 | results/patient_similarity.csv :: MMD to pooled training

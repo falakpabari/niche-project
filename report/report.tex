@@ -1,0 +1,34 @@
+\documentclass[10pt,letterpaper]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{times}
+\usepackage[T1]{fontenc}
+\renewcommand{\ttdefault}{lmtt}
+\usepackage{graphicx,booktabs,array,amsmath,microtype,float}
+\usepackage[numbers,sort&compress]{natbib}
+\usepackage[font=footnotesize,labelfont=bf,skip=2pt,belowskip=0pt,aboveskip=2pt]{caption}
+\usepackage[hidelinks]{hyperref}
+\setlength{\parskip}{0pt}\setlength{\parindent}{1.2em}
+\renewcommand{\topfraction}{0.9}\renewcommand{\bottomfraction}{0.8}\renewcommand{\textfraction}{0.08}\renewcommand{\floatpagefraction}{0.75}
+\makeatletter
+\renewcommand\section{\@startsection{section}{1}{0pt}{-1.2ex plus -.4ex minus -.2ex}{0.6ex plus .1ex}{\large\bfseries}}
+\renewcommand\subsection{\@startsection{subsection}{2}{0pt}{0.8ex plus .2ex}{-0.6em}{\normalsize\bfseries}}
+\makeatother
+\setlength{\textfloatsep}{8pt plus 2pt minus 2pt}\setlength{\floatsep}{6pt plus 2pt minus 2pt}\setlength{\intextsep}{6pt plus 2pt minus 2pt}
+\input{numbers.tex}
+\input{numbers_extra.tex}
+\newcommand{\pc}{\%}
+\title{\vspace{-1.2em}What of a niche survives dissociation?\\ Predicting the neighbors of glioblastoma myeloid cells from their own expression}
+\author{Falak Pabari}
+\date{BMCS 4480, Fall 2026}
+\begin{document}
+\maketitle\vspace{-1.5em}
+\input{sections/abstract}
+\input{sections/introduction}
+\input{sections/methods}
+\input{sections/implementation}
+\input{sections/results}
+\input{sections/discussion}
+\input{sections/contributions}
+\bibliographystyle{unsrtnat}
+\bibliography{refs}
+\end{document}
