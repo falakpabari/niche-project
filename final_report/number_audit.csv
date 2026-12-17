@@ -17,7 +17,7 @@ cov_SNU21_none_plain,0.90,CSV,fig4_coverage_flags_table.csv (from step8_conforma
 K.alpha_conf,0.90,CONFIG/CODE,18_conformal_outlier.py --alpha 0.1
 flag_SNU33_none_scrna,0.81,CSV,fig4_coverage_flags_table.csv (from step8_conformal_outlier_all.csv)
 snu33_abstain_1,1%,CSV,step6_scrna_SNU33.csv (k = 4)
-X.n_cells_atlas,"729,307",EXTERNAL/REPORT,Sonpatki et al.; STEP1_REPORT.md (rows of xenium_4samples_meta.data.csv)
+X.n_cells_atlas,"729,307",EXTERNAL/REPORT,Sonpatki et al.; docs/notes/01_data.md (rows of xenium_4samples_meta.data.csv)
 X.panel,348,EXTERNAL/REPORT,"Xenium panel, Sonpatki et al."
 X.gbmap_patients,240,EXTERNAL/REPORT,"GBmap (Ruiz-Moreno et al.), approximate; proposal text"
 K.edge_cap,50,CONFIG/CODE,"config.yaml graph (Delaunay edge cap, um)"
@@ -183,14 +183,14 @@ dep_scrna_SNU33,0.31,CSV,step8_conformal_outlier_all_thin_scrna.csv
 snu33_shared_scrna,53%,CSV,scrna_diagnosis.csv
 X.n_scrna_snu33,"10,795",EXTERNAL/REPORT,scrna_diagnosis.csv n_scrna
 snu33_corr,0.53,CSV,scrna_diagnosis.csv
-X.tskga_marker,285,EXTERNAL/REPORT,STEP1_REPORT.md and the 10a_export_simvi_input.py console output (VM); not in results/
-X.n_snu21,"95,210",EXTERNAL/REPORT,"STEP2_REPORT.md (annotated cells per section; derived from the authors' table, not in a results CSV)"
-X.n_s6,"71,779",EXTERNAL/REPORT,STEP2_REPORT.md
-X.n_s34,"105,182",EXTERNAL/REPORT,STEP2_REPORT.md
-X.n_snu33,"265,316",EXTERNAL/REPORT,STEP2_REPORT.md
+X.tskga_marker,285,EXTERNAL/REPORT,docs/notes/01_data.md and the 10a_export_simvi_input.py console output (VM); not in results/
+X.n_snu21,"95,210",EXTERNAL/REPORT,"docs/notes/02_graphs.md (annotated cells per section; derived from the authors' table, not in a results CSV)"
+X.n_s6,"71,779",EXTERNAL/REPORT,docs/notes/02_graphs.md
+X.n_s34,"105,182",EXTERNAL/REPORT,docs/notes/02_graphs.md
+X.n_snu33,"265,316",EXTERNAL/REPORT,docs/notes/02_graphs.md
 K.grid,5,CONFIG/CODE,config.yaml holdout.grid
 LOG.simvi_version,0.1.2,LOG-ONLY (flagged),simvi_env on the VM (pip freeze of that env is not in results/)
-LOG.simvi_snu21_s,"19,116",LOG-ONLY (flagged),"VM log simvi_run_e100.log only; the local logs/simvi_run.log is the 50-epoch run (8,603 s); the figure appears only in STEP7_REPORT.md"
+LOG.simvi_snu21_s,"19,116",LOG-ONLY (flagged),"VM log simvi_run_e100.log only; the local logs/simvi_run.log is the 50-epoch run (8,603 s); the figure appears only in docs/notes/07_encoder.md"
 LOG.simvi_snu18_h,2.6,LOG-ONLY (flagged),VM log simvi_snu18_train.log (not copied to results/)
 LOG.simvi_snu25_h,5.8,LOG-ONLY (flagged),VM log simvi_snu25_train.log (not copied to results/)
 LOG.simvi_snu33_h,32.5,LOG-ONLY (flagged),"results/simvi_snu33_train.log (116,982 s)"

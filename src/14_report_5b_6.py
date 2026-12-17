@@ -1,4 +1,4 @@
-"""Tables for STEP5B_REPORT.md (noise ceiling, holdout regimes, positive control, per-patient step 6). Reads results/*.csv, writes results/step5b_pieces.json.
+"""Tables for docs/notes/06_ceiling.md (noise ceiling, holdout regimes, positive control, per-patient step 6). Reads results/*.csv, writes results/step5b_pieces.json.
 Usage: 14_report_5b_6.py"""
 import json, numpy as np, pandas as pd, os
 R = "results/"; H4 = "afea06ee"; H5 = "d69dc255"

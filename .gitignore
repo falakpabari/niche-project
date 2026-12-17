@@ -7,5 +7,5 @@ __pycache__/
 notebook_data/snu21/xenium_expr.npy
 notebook_data/patients/
 notebook_data/scrna_full/
-external/*/data/
-external/*/raw/
+experiments/external/*/data/
+experiments/external/*/raw/

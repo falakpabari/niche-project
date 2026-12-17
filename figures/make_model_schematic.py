@@ -40,7 +40,7 @@ box(0.2, 0.1, 2.3, 0.7, "expression only\n(no position, no neighbors)", BLUE, fs
 box(3.1, 0.1, 2.2, 0.7, "same trained MLP\n(weights fixed)", ORANGE, fs = 8.0); arrow(5.3, 0.45, 5.9, 0.45)
 box(5.9, 0.1, 3.3, 0.7, "predicted niche composition p_hat\nand confidence A", GREEN, fs = 8.0); arrow(9.2, 0.45, 9.8, 0.45)
 box(9.8, 0.1, 4.0, 0.7, "FLAG: log DM likelihood at the model's own\nexpected counts (N0 = 6) is low  ->  abstain", GREY, fs = 7.8)
-ax.text(0.2, -0.3, "K = number of neighbor types. Input size by dataset: GBM 347 genes, NSCLC 960, brain 1,122, breast 313 (first layer changes, the rest is the same). Source: step9/lopo_lib.py, step10/lopo_lib.py, external/ext_lib.py (make_head, dm_logpmf).", fontsize = 6.8, color = "#666666", ha = "left")
+ax.text(0.2, -0.3, "K = number of neighbor types. Input size by dataset: GBM 347 genes, NSCLC 960, brain 1,122, breast 313 (first layer changes, the rest is the same). Source: experiments/09_transfer_lopo/lopo_lib.py, experiments/10_context/lopo_lib.py, experiments/external/ext_lib.py (make_head, dm_logpmf).", fontsize = 6.8, color = "#666666", ha = "left")
 plt.tight_layout(pad = 0.5)
 for ext in ("png", "pdf", "svg"): plt.savefig("figures/model_schematic." + ext, dpi = 200)
 print("saved figures/model_schematic.{png,pdf,svg}")

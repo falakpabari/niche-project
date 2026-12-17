@@ -1,4 +1,4 @@
-"""Builds STEP5_REPORT.md and figures from results/step5_ot_*.csv and results/step4_baselines_*.csv. Usage: 08_step5_report.py <main.csv> <tau.csv> <step4.csv>"""
+"""Builds docs/notes/05_transport.md and figures from results/step5_ot_*.csv and results/step4_baselines_*.csv. Usage: 08_step5_report.py <main.csv> <tau.csv> <step4.csv>"""
 import sys, pandas as pd
 import matplotlib; matplotlib.use("Agg"); import matplotlib.pyplot as plt
 main, taucsv, s4csv = sys.argv[1:4]

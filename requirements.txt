@@ -1,5 +1,5 @@
 # Pinned from the environment used for the analyses and the report (Python 3.11.5).
-# Core: notebooks in step9 to step11, external/, verify_numbers.py, report build.
+# Core: notebooks in experiments/09 to 11 and experiments/external/, verify_numbers.py, report build.
 torch==2.9.1
 numpy==1.26.4
 pandas==2.3.2
@@ -27,3 +27,11 @@ ott-jax==0.6.0
 # Report and slides
 python-docx==1.2.0
 python-pptx==1.0.2
+# optional, compute steps (heavy; not needed for notebooks in experiments/09 to 11)
+squidpy==1.8.2
+moscot==0.5.2
+scvi-tools==1.4.2
+simvi==0.1.2
+scenvi==0.4.6
+pybanksy==1.3.5
+cellcharter==0.3.7

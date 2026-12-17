@@ -468,7 +468,7 @@ L 933.651286 484.657471
     <text style="font-size: 7.8px; font-family: 'DejaVu Sans'; fill: #222222" transform="translate(712.557877 554.34579)">expected counts (N0 = 6) is low  -&gt;  abstain</text>
    </g>
    <g id="text_22">
-    <text style="font-size: 6.8px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #666666" x="18.458714" y="600.195402" transform="rotate(-0 18.458714 600.195402)">K = number of neighbor types. Input size by dataset: GBM 347 genes, NSCLC 960, brain 1,122, breast 313 (first layer changes, the rest is the same). Source: step9/lopo_lib.py, step10/lopo_lib.py, external/ext_lib.py (make_head, dm_logpmf).</text>
+    <text style="font-size: 6.8px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #666666" x="18.458714" y="600.195402" transform="rotate(-0 18.458714 600.195402)">K = number of neighbor types. Input size by dataset: GBM 347 genes, NSCLC 960, brain 1,122, breast 313 (first layer changes, the rest is the same). Source: experiments/09_transfer_lopo/lopo_lib.py, experiments/10_context/lopo_lib.py, experiments/external/ext_lib.py (make_head, dm_logpmf).</text>
    </g>
   </g>
  </g>

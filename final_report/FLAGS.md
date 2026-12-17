@@ -5,13 +5,13 @@ Method: every number in the draft is a placeholder filled by `src/29_build_manus
 ## A. Numbers that do not trace to a CSV in `results/`
 | number in the draft | where it comes from | status |
 |---|---|---|
-| SIMVI SNU21 training time, 19,116 s | VM log `simvi_run_e100.log`; the only local copy of the figure is in STEP7_REPORT.md; the local `logs/simvi_run.log` is the 50-epoch run (8,603 s) | **not traceable locally** |
+| SIMVI SNU21 training time, 19,116 s | VM log `simvi_run_e100.log`; the only local copy of the figure is in docs/notes/07_encoder.md; the local `logs/simvi_run.log` is the 50-epoch run (8,603 s) | **not traceable locally** |
 | SNU18 SIMVI training time, 2.6 h | VM log `simvi_snu18_train.log` (not copied) | **not traceable locally** |
 | SNU25 SIMVI training time, 5.8 h | VM log `simvi_snu25_train.log` (not copied) | **not traceable locally** |
 | simvi version 0.1.2 | `simvi_env` on the VM (its pip freeze is not in the repository) | **not traceable locally** |
-| 285 neighbor-type marker genes | STEP1_REPORT.md and the console output of `10a_export_simvi_input.py` (VM) | report only |
-| 95,210 / 71,779 / 105,182 / 265,316 cells per section | STEP2_REPORT.md (counts from the authors' per-cell table) | report only |
-| 729,307 cells, 348-gene panel, 4 patients | Sonpatki et al. and STEP1_REPORT.md | external fact |
+| 285 neighbor-type marker genes | docs/notes/01_data.md and the console output of `10a_export_simvi_input.py` (VM) | report only |
+| 95,210 / 71,779 / 105,182 / 265,316 cells per section | docs/notes/02_graphs.md (counts from the authors' per-cell table) | report only |
+| 729,307 cells, 348-gene panel, 4 patients | Sonpatki et al. and docs/notes/01_data.md | external fact |
 | about 240 GBmap patients | GBmap paper; approximate | **[CHECK]** against the published version |
 | SNU33 training time, 32.5 h | `results/simvi_snu33_train.log` (116,982 s) | local log, not a CSV |
 

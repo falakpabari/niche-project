@@ -1,303 +1,303 @@
 {
  "79%": [
-  "external/results_gbm_per_patient.csv"
+  "experiments/external/results_gbm_per_patient.csv"
  ],
  "41%": [
-  "external/results_gbm_per_patient.csv"
+  "experiments/external/results_gbm_per_patient.csv"
  ],
  "71%": [
-  "external/results_gbm_per_patient.csv",
-  "step10/results_step10_summary.csv",
-  "step9/results_baselines_table.csv"
+  "experiments/external/results_gbm_per_patient.csv",
+  "experiments/10_context/results_step10_summary.csv",
+  "experiments/09_transfer_lopo/results_baselines_table.csv"
  ],
  "0.079": [
-  "external/ring_js_dataset_summary.csv"
+  "experiments/external/ring_js_dataset_summary.csv"
  ],
  "33%": [
-  "external/results_nsclc_pooled_table.csv",
-  "step10/results_step10_summary.csv"
+  "experiments/external/results_nsclc_pooled_table.csv",
+  "experiments/10_context/results_step10_summary.csv"
  ],
  "-19%": [
-  "external/results_nsclc_pooled_table.csv"
+  "experiments/external/results_nsclc_pooled_table.csv"
  ],
  "42%": [
-  "external/results_nsclc_pooled_table.csv"
+  "experiments/external/results_nsclc_pooled_table.csv"
  ],
  "0.164": [
-  "external/ring_js_dataset_summary.csv"
+  "experiments/external/ring_js_dataset_summary.csv"
  ],
  "30%": [
-  "external/results_brain_pooled_table.csv",
-  "step10/results_step10_summary.csv"
+  "experiments/external/results_brain_pooled_table.csv",
+  "experiments/10_context/results_step10_summary.csv"
  ],
  "40%": [
-  "external/results_brain_pooled_table.csv"
+  "experiments/external/results_brain_pooled_table.csv"
  ],
  "62%": [
-  "external/results_brain_pooled_table.csv",
-  "step10/results_g1.csv"
+  "experiments/external/results_brain_pooled_table.csv",
+  "experiments/10_context/results_g1.csv"
  ],
  "0.005": [
-  "external/ring_js_dataset_summary.csv"
+  "experiments/external/ring_js_dataset_summary.csv"
  ],
  "-1%": [
-  "step10/results_step10_summary.csv",
-  "step8/results_8_1_floor.csv"
+  "experiments/10_context/results_step10_summary.csv",
+  "experiments/08_supervision/results_8_1_floor.csv"
  ],
  "77%": [
-  "step9/results_baselines_table.csv"
+  "experiments/09_transfer_lopo/results_baselines_table.csv"
  ],
  "80%": [
-  "step10/results_m1_table.csv",
-  "step9/results_baselines_table.csv",
-  "step9/results_r2_flow_vs_mlp.csv"
+  "experiments/10_context/results_m1_table.csv",
+  "experiments/09_transfer_lopo/results_baselines_table.csv",
+  "experiments/09_transfer_lopo/results_r2_flow_vs_mlp.csv"
  ],
  "82%": [
-  "step10/results_m1_table.csv"
+  "experiments/10_context/results_m1_table.csv"
  ],
  "85%": [
-  "step10/results_m1_table.csv",
-  "step9/results_baselines_table.csv"
+  "experiments/10_context/results_m1_table.csv",
+  "experiments/09_transfer_lopo/results_baselines_table.csv"
  ],
  "64%": [
-  "step10/results_m1_table.csv",
-  "step9/results_r3p_subtype_breakdown.csv"
+  "experiments/10_context/results_m1_table.csv",
+  "experiments/09_transfer_lopo/results_r3p_subtype_breakdown.csv"
  ],
  "77": [
-  "step9/results_r1_lopo.csv"
+  "experiments/09_transfer_lopo/results_r1_lopo.csv"
  ],
  "85": [
-  "step9/results_r1_lopo.csv"
+  "experiments/09_transfer_lopo/results_r1_lopo.csv"
  ],
  "79": [
-  "step10/results_delaunay_checks.csv",
-  "step9/results_r1_lopo.csv"
+  "experiments/10_context/results_delaunay_checks.csv",
+  "experiments/09_transfer_lopo/results_r1_lopo.csv"
  ],
  "76": [
-  "step9/results_r1_lopo.csv"
+  "experiments/09_transfer_lopo/results_r1_lopo.csv"
  ],
  "11%": [
-  "step9/results_r3p_flags.csv"
+  "experiments/09_transfer_lopo/results_r3p_flags.csv"
  ],
  "59%": [
-  "STEP5_REPORT R2 0.243 / ceiling.json",
-  "step10/results_step10_summary.csv"
+  "docs/notes/05_transport.md R2 0.243 / ceiling.json",
+  "experiments/10_context/results_step10_summary.csv"
  ],
  "32": [
-  "step10/results_g1.csv",
-  "step10/results_inverted_table.csv"
+  "experiments/10_context/results_g1.csv",
+  "experiments/10_context/results_inverted_table.csv"
  ],
  "17": [
-  "step10/results_delaunay_checks.csv",
-  "step9/results_r1_lopo.csv"
+  "experiments/10_context/results_delaunay_checks.csv",
+  "experiments/09_transfer_lopo/results_r1_lopo.csv"
  ],
  "63": [
-  "step9/results_r1_lopo.csv"
+  "experiments/09_transfer_lopo/results_r1_lopo.csv"
  ],
  "30": [
-  "step9/results_r1_lopo.csv"
+  "experiments/09_transfer_lopo/results_r1_lopo.csv"
  ],
  "54": [
-  "step9/results_r1_lopo.csv"
+  "experiments/09_transfer_lopo/results_r1_lopo.csv"
  ],
  "0.95": [
-  "step10/results_patient_similarity.csv"
+  "experiments/10_context/results_patient_similarity.csv"
  ],
  "0.99": [
-  "step10/results_patient_similarity.csv"
+  "experiments/10_context/results_patient_similarity.csv"
  ],
  "14": [
-  "step10/results_inverted_table.csv"
+  "experiments/10_context/results_inverted_table.csv"
  ],
  "50": [
-  "step10/results_inverted_table.csv"
+  "experiments/10_context/results_inverted_table.csv"
  ],
  "43": [
-  "step10/results_inverted_table.csv"
+  "experiments/10_context/results_inverted_table.csv"
  ],
  "55": [
-  "step10/results_g0b_table.csv"
+  "experiments/10_context/results_g0b_table.csv"
  ],
  "90": [
-  "step10/results_g0b_table.csv"
+  "experiments/10_context/results_g0b_table.csv"
  ],
  "71": [
-  "step10/results_g0b_table.csv"
+  "experiments/10_context/results_g0b_table.csv"
  ],
  "73": [
-  "step10/results_g0b_table.csv"
+  "experiments/10_context/results_g0b_table.csv"
  ],
  "20%": [
-  "step10/results_g0c_table.csv",
-  "step10/results_step10_summary.csv"
+  "experiments/10_context/results_g0c_table.csv",
+  "experiments/10_context/results_step10_summary.csv"
  ],
  "28%": [
-  "step10/results_g0d_table.csv"
+  "experiments/10_context/results_g0d_table.csv"
  ],
  "38%": [
-  "step10/results_g0d_table.csv"
+  "experiments/10_context/results_g0d_table.csv"
  ],
  "41": [
-  "step9/results_c3_table.csv"
+  "experiments/09_transfer_lopo/results_c3_table.csv"
  ],
  "44%": [
-  "step9/results_c3_table.csv"
+  "experiments/09_transfer_lopo/results_c3_table.csv"
  ],
  "0": [
-  "step10/results_delaunay_checks.csv"
+  "experiments/10_context/results_delaunay_checks.csv"
  ],
  "46": [
-  "step10/results_delaunay_checks.csv"
+  "experiments/10_context/results_delaunay_checks.csv"
  ],
  "52": [
-  "step10/results_delaunay_checks.csv"
+  "experiments/10_context/results_delaunay_checks.csv"
  ],
  "134": [
-  "step10/results_delaunay_checks.csv"
+  "experiments/10_context/results_delaunay_checks.csv"
  ],
  "271": [
-  "step10/results_delaunay_checks.csv"
+  "experiments/10_context/results_delaunay_checks.csv"
  ],
  "133": [
-  "step10/results_delaunay_checks.csv"
+  "experiments/10_context/results_delaunay_checks.csv"
  ],
  "10": [
-  "step10/results_delaunay_checks.csv"
+  "experiments/10_context/results_delaunay_checks.csv"
  ],
  "17%": [
-  "step10/results_step10_summary.csv"
+  "experiments/10_context/results_step10_summary.csv"
  ],
  "63%": [
-  "step10/results_step10_summary.csv"
+  "experiments/10_context/results_step10_summary.csv"
  ],
  "54%": [
-  "step10/results_step10_summary.csv"
+  "experiments/10_context/results_step10_summary.csv"
  ],
  "60%": [
-  "step10/results_step10_summary.csv"
+  "experiments/10_context/results_step10_summary.csv"
  ],
  "29%": [
-  "step10/results_step10_summary.csv"
+  "experiments/10_context/results_step10_summary.csv"
  ],
  "53%": [
-  "step10/results_step10_summary.csv"
+  "experiments/10_context/results_step10_summary.csv"
  ],
  "18%": [
-  "step10/results_step10_summary.csv"
+  "experiments/10_context/results_step10_summary.csv"
  ],
  "27%": [
-  "step10/results_step10_summary.csv"
+  "experiments/10_context/results_step10_summary.csv"
  ],
  "12%": [
-  "step10/results_step10_summary.csv"
+  "experiments/10_context/results_step10_summary.csv"
  ],
  "-10%": [
-  "step10/results_step10_summary.csv"
+  "experiments/10_context/results_step10_summary.csv"
  ],
  "19%": [
-  "step10/results_step10_summary.csv"
+  "experiments/10_context/results_step10_summary.csv"
  ],
  "2%": [
-  "step10/results_step10_summary.csv"
+  "experiments/10_context/results_step10_summary.csv"
  ],
  "26%": [
-  "step10/results_step10_summary.csv"
+  "experiments/10_context/results_step10_summary.csv"
  ],
  "-58%": [
-  "step10/results_step10_summary.csv"
+  "experiments/10_context/results_step10_summary.csv"
  ],
  "-110%": [
-  "step10/results_step10_summary.csv"
+  "experiments/10_context/results_step10_summary.csv"
  ],
  "16%": [
-  "step10/results_step10_summary.csv"
+  "experiments/10_context/results_step10_summary.csv"
  ],
  "65%": [
-  "step10/results_step10_summary.csv"
+  "experiments/10_context/results_step10_summary.csv"
  ],
  "52%": [
-  "step10/results_step10_summary.csv",
-  "step9/results_scale_test_table.csv"
+  "experiments/10_context/results_step10_summary.csv",
+  "experiments/09_transfer_lopo/results_scale_test_table.csv"
  ],
  "21%": [
-  "step10/results_step10_summary.csv"
+  "experiments/10_context/results_step10_summary.csv"
  ],
  "22%": [
-  "step10/results_step10_summary.csv"
+  "experiments/10_context/results_step10_summary.csv"
  ],
  "51%": [
-  "step10/results_step10_summary.csv"
+  "experiments/10_context/results_step10_summary.csv"
  ],
  "55%": [
-  "step10/results_step10_summary.csv"
+  "experiments/10_context/results_step10_summary.csv"
  ],
  "90%": [
-  "step10/results_m1_table.csv",
-  "step10/results_step10_summary.csv"
+  "experiments/10_context/results_m1_table.csv",
+  "experiments/10_context/results_step10_summary.csv"
  ],
  "73%": [
-  "step10/results_step10_summary.csv"
+  "experiments/10_context/results_step10_summary.csv"
  ],
  "48%": [
-  "step10/results_m1_table.csv"
+  "experiments/10_context/results_m1_table.csv"
  ],
  "57%": [
-  "step10/results_m1_table.csv"
+  "experiments/10_context/results_m1_table.csv"
  ],
  "87%": [
-  "step10/results_m1_table.csv",
-  "step9/results_scale_test_table.csv"
+  "experiments/10_context/results_m1_table.csv",
+  "experiments/09_transfer_lopo/results_scale_test_table.csv"
  ],
  "91%": [
-  "step10/results_m1_table.csv"
+  "experiments/10_context/results_m1_table.csv"
  ],
  "58%": [
-  "step10/results_m1_table.csv"
+  "experiments/10_context/results_m1_table.csv"
  ],
  "66%": [
-  "step10/results_m1_table.csv"
+  "experiments/10_context/results_m1_table.csv"
  ],
  "72%": [
-  "step10/results_m1_table.csv"
+  "experiments/10_context/results_m1_table.csv"
  ],
  "78%": [
-  "step9/results_baselines_table.csv"
+  "experiments/09_transfer_lopo/results_baselines_table.csv"
  ],
  "36%": [
-  "step10/results_tangram_heldout.csv"
+  "experiments/10_context/results_tangram_heldout.csv"
  ],
  "-42%": [
-  "step9/results_baselines_table.csv"
+  "experiments/09_transfer_lopo/results_baselines_table.csv"
  ],
  "0.41": [
-  "step9/results_r3p_distance.csv",
-  "step9/results_scale_test_table.csv"
+  "experiments/09_transfer_lopo/results_r3p_distance.csv",
+  "experiments/09_transfer_lopo/results_scale_test_table.csv"
  ],
  "0.87": [
-  "step9/results_scale_test_table.csv"
+  "experiments/09_transfer_lopo/results_scale_test_table.csv"
  ],
  "0.63": [
-  "step9/results_r3p_distance.csv"
+  "experiments/09_transfer_lopo/results_r3p_distance.csv"
  ],
  "0.54": [
-  "step9/results_r3p_distance.csv"
+  "experiments/09_transfer_lopo/results_r3p_distance.csv"
  ],
  "0.55": [
-  "step9/results_r3p_distance.csv"
+  "experiments/09_transfer_lopo/results_r3p_distance.csv"
  ],
  "2": [
-  "step10/results_step10_summary.csv"
+  "experiments/10_context/results_step10_summary.csv"
  ],
  "26": [
-  "step10/results_step10_summary.csv"
+  "experiments/10_context/results_step10_summary.csv"
  ],
  "-58": [
-  "step10/results_step10_summary.csv"
+  "experiments/10_context/results_step10_summary.csv"
  ],
  "-110": [
-  "step10/results_step10_summary.csv"
+  "experiments/10_context/results_step10_summary.csv"
  ],
  "61%": [
-  "step9/results_r2_flow_vs_mlp.csv"
+  "experiments/09_transfer_lopo/results_r2_flow_vs_mlp.csv"
  ]
 }

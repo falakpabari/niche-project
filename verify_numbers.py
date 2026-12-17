@@ -3,8 +3,8 @@ A number is TRACED when a numeric cell (value, column mean or group mean) of a r
 Usage (repository root): python3 verify_numbers.py -> writes results/FINAL_TABLE.csv and results/untraced_step8_10.txt and prints a summary."""
 import re, os, json, glob, itertools
 import numpy as np, pandas as pd
-ROOT = os.path.dirname(os.path.abspath(__file__)); REPORTS = {"STEP8": ("step8", "step8/STEP8_REPORT.md"), "STEP9": ("step9", "step9/STEP9_REPORT.md"), "STEP10": ("step10", "step10/STEP10_REPORT.md")}
-ALWAYS = ["step9/results_r1_lopo.csv", "step10/results_g0b_table.csv", "step10/results_step10_summary.csv"]
+ROOT = os.path.dirname(os.path.abspath(__file__)); REPORTS = {"STEP8": ("experiments/08_supervision", "docs/notes/08_supervision.md"), "STEP9": ("experiments/09_transfer_lopo", "docs/notes/09_transfer_lopo.md"), "STEP10": ("experiments/10_context", "docs/notes/10_context.md")}
+ALWAYS = ["experiments/09_transfer_lopo/results_r1_lopo.csv", "experiments/10_context/results_g0b_table.csv", "experiments/10_context/results_step10_summary.csv"]
 KEYWORDS = {"neighborhood scale": ["lopo_scales"], "leave-one-patient-out at three": ["lopo_scales"], "baselines": ["baseline"], "audit": ["audit"], "closing": ["step10_summary", "g0d", "g0c", "g1", "g4", "h1", "h2", "h3", "h4"], "rung 3": ["r3"], "rung 2": ["r2", "9_2"], "rung 1": ["9_1"], "diagnostics d1 and d2": ["d1", "d2"]}
 def flatten_json(o, prefix = ""):
     if isinstance(o, dict):
@@ -13,7 +13,7 @@ def flatten_json(o, prefix = ""):
         for i, v in enumerate(o): yield from flatten_json(v, prefix + "[%d]" % i)
     elif isinstance(o, (int, float)) and not isinstance(o, bool): yield prefix, float(o)
 FILES = {}
-for d in ["step8", "step9", "step10", "results", "notebook_data/patients"]:
+for d in ["experiments/08_supervision", "experiments/09_transfer_lopo", "experiments/10_context", "results", "notebook_data/patients"]:
     for f in sorted(glob.glob(os.path.join(ROOT, d, "**", "*.csv"), recursive = True) + glob.glob(os.path.join(ROOT, d, "**", "*.json"), recursive = True)):
         rel = os.path.relpath(f, ROOT)
         if "cache" in rel or os.path.getsize(f) > 30e6 or rel.endswith("FINAL_TABLE.csv"): continue

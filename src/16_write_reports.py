@@ -1,4 +1,4 @@
-"""Writes STEP5B_REPORT.md and the ceiling-adjusted 'Finding' section of STEP5_REPORT.md from results/step5b_pieces.json (+ SIMVI tables when present). Usage: 16_write_reports.py"""
+"""Writes docs/notes/06_ceiling.md and the ceiling-adjusted 'Finding' section of docs/notes/05_transport.md from results/step5b_pieces.json (+ SIMVI tables when present). Usage: 16_write_reports.py"""
 import json, re, os, subprocess
 P = json.load(open("results/step5b_pieces.json"))
 def sh(cmd): return subprocess.run(cmd, shell=True, capture_output=True, text=True).stdout
@@ -66,4 +66,4 @@ The ceiling differs a lot between patients (0.29 for SNU25 S34 to 0.60 for SNU33
 - "Largest section per patient" is a choice; SNU25 has four sections and the other three were not run. Step 6 mapped onto landmarks drawn from the same section the scRNA patient matches, and scRNA values were converted back from the UCSC normalization, which is an approximation of the original counts.
 - Everything is within one section per patient; no cross-patient transfer was tested.
 '''
-open("STEP5B_REPORT.md", "w").write(rep); print(len(rep))
+open("docs/notes/06_ceiling.md", "w").write(rep); print(len(rep))

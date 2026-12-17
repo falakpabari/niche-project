@@ -60,7 +60,7 @@ step4:
   hit_k: 10
 
 reporting:   # choices that only affect which results are shown; not part of any config hash
-  default_unlabeled_mode: exclude   # decision 2026-11-04, see STEP4_REPORT.md (count vs exclude ARI 0.97-0.98 at k=3-5)
+  default_unlabeled_mode: exclude   # decision 2026-11-04, see docs/notes/04_baselines.md (count vs exclude ARI 0.97-0.98 at k=3-5)
 
 step5:
   methods: [hier, flat]              # hierarchical (niches first, then cells within niches) and flat fused GW
