@@ -1,0 +1,14 @@
+SANITY (SNU21 fold 0 lowfrac additive alpha 1.0, 348 genes): pooled r new 0.78964 vs November 0.78964 (diff 1.1e-16); pooled ceiling new 0.91558 vs November 0.91558 (diff 1.1e-16); frac new 0.86245 vs 0.86245. PASS
+
+F6 decision rule: the interaction (pairwise-product) term survives if the gain after squares (score c minus score b; score = contrast r / contrast ceiling, 63 myeloid-state genes, lowfrac controls, ridge alpha 1.0)
+is positive in all 5 folds within patient SNU21 (fold = mean over seeds) AND positive in at least 3 of 4 held-out patients in leave-one-patient-out.
+
+Within patient (63 genes): SNU21 gain +0.0049 +- 0.0019 (sd over 5 folds), positive folds 5/5, paired t 5.85, p 0.00425.
+   alongside SNU18: gain +0.0164 +- 0.0021, positive folds 5/5, t 17.56, p 6.17e-05
+   alongside SNU25: gain +0.0212 +- 0.0026, positive folds 5/5, t 18.35, p 5.19e-05
+   alongside SNU33: gain +0.0211 +- 0.0060, positive folds 5/5, t 7.91, p 0.00138
+Leave-one-patient-out (63 genes): SNU18 -0.0318; SNU21 -0.0087; SNU25 -0.0230; SNU33 -0.0005; positive in 0 of 4.
+Criterion 1 (all 5 folds positive on SNU21): met. Criterion 2 (at least 3 of 4 held-out patients positive): not met.
+DECISION: the interaction term does not survive.
+
+November set-composition SHERLOCK result, run before this decision (source results/next_steps/table_paired_comparisons.csv, retune_set vs retune pair labels): +0.004 +- 0.016 (sd over 5 folds, 5 folds x 3 seeds averaged per fold), SHERLOCK set higher in 2 of 5 folds.
