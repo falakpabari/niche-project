@@ -57,7 +57,7 @@ def r2(y: np.ndarray, p_: np.ndarray):
     return 1 - ((y - p_) ** 2).sum() / ((y - y.mean(0)) ** 2).sum()
 
 
-# float-returning r2 used by the src/ scripts (the notebooks keep the unwrapped r2, whose float32 type shows up in their CSVs)
+# float-returning r2 for the scripts; the notebooks use the unwrapped r2, whose float32 type shows up in their CSVs
 
 
 def r2_float(Y: np.ndarray, Yh: np.ndarray) -> float:
@@ -114,7 +114,7 @@ def agree(pred, ref, sub_p=None, sub_r=None):
     ok = sd > 1e-6
     sd = np.where(
         ok, sd, 1.0
-    )  # constant reference columns have no scale: left out of the normalized means (STEP9 audit)
+    )  # constant reference columns have no scale: left out of the normalized means
     w = np.array([wd(pred[:, j], ref[:, j]) for j in range(pred.shape[1])])
     md = pred.mean(0) - ref.mean(0)
     out = dict(
