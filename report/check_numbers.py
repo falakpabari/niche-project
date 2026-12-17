@@ -122,7 +122,7 @@ def check_macros(m):
 KNOWN = set("""section subsection subsubsection paragraph begin end centering small caption label ref cite citet citep input
 includegraphics textwidth toprule midrule bottomrule pc textmu ensuremath item emph textbf textit footnotesize
 mathbf mathrm frac prod sum Gamma alpha times quad qquad mid ldots cdot rho log
-newcommand includegraphics textsuperscript texttt footnotesize setlength renewcommand arraystretch tabcolsep textbf hline vspace noindent maketitle abstract equation tabular table figure""".split())
+newcommand includegraphics textsuperscript texttt footnotesize setlength renewcommand arraystretch tabcolsep textbf hline vspace noindent maketitle abstract equation tabular table figure hfill""".split())
 
 
 def check_pdf(m):
@@ -138,7 +138,8 @@ def check_pdf(m):
             continue
         if re.match(r"^\d+(\.\d+)*\s+[A-Z]", s):
             s = re.sub(r"^\d+(\.\d+)*\s+", "", s)
-        s = re.sub(r"\b(Table|Figure|Fig\.|Section|Eq\.|eq\.)\s*\(?\d+\)?", " ", s)
+        s = re.sub(r"\bSections\s+\d+(\.\d+)?(,\s*\d+(\.\d+)?)*,?\s*(and\s+\d+(\.\d+)?)?", " ", s)
+        s = re.sub(r"\b(Table|Figure|Fig\.|Section|Eq\.|eq\.)\s*\(?\d+(\.\d+)?\)?", " ", s)
         s = re.sub(r"\(\d+\)\s*$", " ", s)
         s = re.sub(r"\[\d+(,\s*\d+)*\]", " ", s)
         s = re.sub(r"log\(1 \+ \d+", "log(1 +", s)  # pdftotext joins the exponent of the log-scale constant

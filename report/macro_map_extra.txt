@@ -11,6 +11,7 @@
 \edgeCapUm = 50 | config.yaml :: graph.long_edge_um (= delaunay_50 default setting)
 \fitSeconds = 3 | results/dm_baseline_time.json :: dm_train_seconds_fold0, rounded
 \flagPercentile = 10 | design constant (fixed in the code of niche/ and the notebooks/) :: notebooks/06_context.ipynb, np.percentile(own_v0, 10) on validation cells
+\flowBlockAll = 61 | results/flow_vs_mlp.csv :: normalizing flow on compositions, block holdout, all cells, mean flow_fraction x 100
 \gbmFocalCells = 122,684 | sum of \myeloidCellsEighteen..Thirtythree in numbers.tex (results/delaunay_checks.csv; results/scrna_counterpart.csv)
 \gbmPatients = 4 | config.yaml :: distinct patient over data.sections
 \gbmScrnaCells = 19,639 | sum of \scrnaCellsEighteen..Thirtythree in numbers.tex (results/delaunay_checks.csv; results/scrna_counterpart.csv)
@@ -39,6 +40,7 @@
 \ringMidUm = 100 | design constant (fixed in the code of niche/ and the notebooks/) :: niche/context.py rings(), r_mid=100
 \ringOuterUm = 200 | design constant (fixed in the code of niche/ and the notebooks/) :: niche/context.py rings(), r_out=200
 \seaadGenes = 140 | notebooks/08_external_datasets.ipynb :: printed output 'cells ... genes ... types' of the SEA-AD section (no CSV holds it)
+\seaadLayerDonorsWithin = 19 | seaadDonors minus seaadLayerDonorsOverFifteen (results/seaad_layers_per_donor.csv)
 \seaadLayerOverThreshold = 1.5 | seaadLayerLoss minus preregLossPoints (results/seaad_layers_per_donor.csv; PREREGISTRATION_SEAAD.md)
 \sectionFiveLabel = S5 | config.yaml :: data.sections.S5.sample (section of SNU25)
 \sectionOneLabel = S1 | config.yaml :: data.sections.S1.sample (section of SNU25)

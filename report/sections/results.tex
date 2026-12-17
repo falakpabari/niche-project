@@ -1,17 +1,23 @@
 \section{Results}
 
-\subsection{Within a patient: baselines and controls}
+\subsection{Within a patient: baselines and controls}\label{sec:baselines}
 On \patientTwentyone{} the DM head reaches \dmBlockTwentyone\pc\ of the ceiling on block folds. Ridge regression reaches \ridgeTwentyone\pc, kNN \knnTwentyone\pc, an MLP with squared error \mlpTwentyone\pc, ENVI with a ridge head \enviTwentyone\pc, the Tangram-style mapping \tangramTwentyone\pc, optimal transport \otCompositionBlockTwentyone\pc, and the subtype-mean floor \floorTwentyone\pc. In the four patients the head reaches \dmWithinEighteen, \dmWithinTwentyone, \dmWithinTwentyfive\ and \dmWithinThirtythree\pc.
 
-Four controls bound this claim. A random holdout gives \dmRandomTwentyone\pc, because held-out cells then sit beside training cells, so I report block folds. Permuting the targets and retraining gives \placeboBlockTwentyone\pc. At \trainSizeThousand\ training cells, squared error, multinomial and DM heads reach \headMseBlockThousand, \headMultinomialBlockThousand\ and \headDmBlockThousand\pc. Training on one \patientTwentyfive{} section and testing on its other sections \sectionOneLabel, \sectionTwoLabel\ and \sectionFiveLabel gives the MLP \sectionMlpOne, \sectionMlpTwo\ and \sectionMlpFive\pc.
+\begin{figure}[tbp]\centering
+\includegraphics[width=0.58\textwidth]{model_schematic.png}\hfill
+\includegraphics[width=0.38\textwidth]{within_patient_baselines.png}
+\caption{Left: the model, expression in and neighbor-type composition out. Right: within-patient scores of the DM head and the baselines on \patientTwentyone{}.}\label{fig:model}
+\end{figure}
 
-\subsection{How much paired data}
+Four controls bound this claim. A random holdout gives \dmRandomTwentyone\pc, because held-out cells then sit beside training cells, so I report block folds. Permuting the targets and retraining gives \placeboBlockTwentyone\pc. At \trainSizeThousand\ training cells, squared error, multinomial and DM heads reach \headMseBlockThousand, \headMultinomialBlockThousand\ and \headDmBlockThousand\pc. Training on one \patientTwentyfive{} section and testing on its other sections \sectionOneLabel, \sectionTwoLabel\ and \sectionFiveLabel\ gives the MLP \sectionMlpOne, \sectionMlpTwo\ and \sectionMlpFive\pc.
+
+\subsection{How much paired data}\label{sec:lc}
 The learning curve of the paired model rises from \lcPairedFifty\pc\ at \trainSizeFifty\ cells to \lcPairedTwoHundred, \lcPairedThousand, \lcPairedFiveThousand\ and \lcPairedTwentyThousand\pc\ at \trainSizeTwoHundred, \trainSizeThousand, \trainSizeFiveThousand\ and \trainSizeTwentyThousand\ cells, and reaches \lcPairedAll\pc\ with all cells. A model that sees only the composition distribution of each subtype, with no cell matched to its own composition, scores \unpairedRawBlock\pc. Rescaling it with an oracle bounds it at \unpairedBoundBlock\pc. The paired model passes that bound at about \pairedMatchesBoundCells\ cells. Calibrating the unpaired model with \calibrationCells\ paired cells gives \calibratedTwoHundredBlock\pc.
 
 \subsection{Transfer to scRNA}
 I do not expect cell-by-cell accuracy here, so I judge predicted scRNA compositions as distributions (Table~\ref{tab:scrna}). Without alignment, the likelihood flag fires for \flagNoneEighteen, \flagNoneTwentyone\ and \flagNoneThirtythree\pc\ of scRNA cells in \patientEighteen{}, \patientTwentyone{} and \patientThirtythree{}. This is a platform shift. After MMD alignment the flag rate is \flagMmdEighteen, \flagMmdTwentyone, \flagMmdTwentyfive\ and \flagMmdThirtythree\pc\ in the four patients. Only \scrnaMatchedShareThirtythree\pc\ of \patientThirtythree{} scRNA cells belong to a subtype with Xenium cells, which explains its higher rate. The distance to Xenium falls in all four patients. The Tangram-style mapping gives \tangramDistanceTwentyone\ in \patientTwentyone{} against \distancePlainDmTwentyone\ for the DM head without alignment.
 
-\begin{table}[h]\centering\footnotesize\setlength{\tabcolsep}{3.5pt}\renewcommand{\arraystretch}{0.92}
+\begin{table}[tbp]\centering\footnotesize\setlength{\tabcolsep}{3.5pt}\renewcommand{\arraystretch}{0.92}
 \caption{Distance of predicted scRNA composition to Xenium within matched subtypes (sd units, lower is closer), and flag rate on scRNA (percent).}\label{tab:scrna}
 \begin{tabular}{lrrrr}\toprule
 patient & no alignment & MMD & flag, none & flag, MMD\\\midrule
@@ -26,7 +32,7 @@ On an unseen patient the head reaches \dmLopoEighteen, \dmLopoTwentyone, \dmLopo
 
 True labels of the annulus and ring out to \ringOuterUm~\textmu m around the cell raise the scores to \ctxTrueEighteen, \ctxTrueTwentyone, \ctxTrueTwentyfive\ and \ctxTrueThirtythree\pc. An earlier version of this test let the rings contain the cell's own neighbors. It scored \ctxLeakedGlobalEighteen, \ctxLeakedGlobalTwentyone, \ctxLeakedGlobalTwentyfive\ and \ctxLeakedGlobalThirtythree\pc, above the within-patient values, and I discarded it. No route that estimates context without labels recovers the gain. Labels of a random \surveyPercentTen\pc\ of cells in the same tumor do help, giving \surveyTenEighteen, \surveyTenTwentyone, \surveyTenTwentyfive\ and \surveyTenThirtythree\pc.
 
-\begin{table}[h]\centering\footnotesize\setlength{\tabcolsep}{3.5pt}\renewcommand{\arraystretch}{0.92}
+\begin{table}[tbp]\centering\footnotesize\setlength{\tabcolsep}{3.5pt}\renewcommand{\arraystretch}{0.92}
 \caption{Fraction of each patient's ceiling on an unseen patient (percent, mean of five repeats).}\label{tab:routes}
 \begin{tabular}{lrrrr}\toprule
 route & \patientEighteen{} & \patientTwentyone{} & \patientTwentyfive{} & \patientThirtythree{}\\\midrule
@@ -46,17 +52,22 @@ labels of \surveyPercentTen\pc\ of cells & \surveyTenEighteen & \surveyTenTwenty
 true-label rings (bound) & \ctxTrueEighteen & \ctxTrueTwentyone & \ctxTrueTwentyfive & \ctxTrueThirtythree\\\bottomrule
 \end{tabular}\end{table}
 
-\begin{figure}[h]\centering
-\includegraphics[width=0.62\textwidth]{../figures/unseen_patient_by_method.png}
+\begin{figure}[tbp]\centering
+\includegraphics[width=0.46\textwidth]{unseen_patient_by_method.png}
 \caption{Accuracy on an unseen patient by method. The dashed line is the DM head within the patient.}\label{fig:routes}
 \end{figure}
 
 \subsection{Other datasets}
-Table~\ref{tab:datasets} repeats the three settings on the other sets. The loss on a new sample follows the divergence of ring composition between samples: brain \brainDivergence\ bits and a loss of \brainLoss\ points, SEA-AD \seaadDivergence\ bits and \seaadLayerLoss, glioblastoma \gbmDivergence\ bits and \gbmLoss, lung \lungDivergence\ bits and \lungLoss. True-label context raises the leave-one-out score in every set.
+Table~\ref{tab:datasets} repeats the three settings on the other sets. The loss on a new sample follows the divergence of ring composition between samples: brain \brainDivergence\ bits and a loss of \brainLoss\ points, SEA-AD \seaadDivergence\ bits and \seaadLayerLoss, glioblastoma \gbmDivergence\ bits and \gbmLoss, lung \lungDivergence\ bits and \lungLoss. True-label context raises the leave-one-out score in every set (Figure~\ref{fig:ext}).
 
-Before I downloaded SEA-AD, I fixed two predictions in a committed file: a loss of at most \preregLossPoints\ points, and divergence below the glioblastoma value. Divergence was low, but the loss was \seaadTileLoss\ points on the first holdout and \seaadLayerLoss\ on a layer-stratified holdout I designed afterwards. On the latter, \seaadLayerDonorsOverFifteen\ of \seaadDonors\ donors lost more than \preregLossPoints\ points. The prediction failed on transfer. On the one breast section the DM head reaches \breastWithin\pc\ of a ceiling of \breastCeiling, against \breastRidge\pc\ for ridge and kNN and \breastFloor\pc\ for the floor. Its scFFPE distance is \breastDistanceAligned\ aligned and \breastDistanceNone\ without alignment.
+\begin{figure}[tbp]\centering
+\includegraphics[width=0.7\textwidth]{external_baselines.png}
+\caption{Within-sample and leave-one-sample-out scores of each method on glioblastoma, lung and mouse brain, as a fraction of the sample's ceiling.}\label{fig:ext}
+\end{figure}
 
-\begin{table}[h]\centering\footnotesize\setlength{\tabcolsep}{3.5pt}\renewcommand{\arraystretch}{0.92}
+Before I downloaded SEA-AD, I fixed two predictions in a committed file: a loss of at most \preregLossPoints\ points, and divergence below the glioblastoma value. Divergence was low. On a layer-stratified holdout I designed afterwards, the loss on a new donor is \seaadLayerLoss\ points, \seaadLayerDonorsWithin\ of \seaadDonors\ donors lose at most \preregLossPoints\ points, and true-label context lifts the score to \seaadLayerContext\pc. On the first, tile holdout the loss was \seaadTileLoss\ points. The prediction on the mean failed as stated: \seaadLayerDonorsOverFifteen\ donors lost more than \preregLossPoints\ points. On the one breast section the DM head reaches \breastWithin\pc\ of a ceiling of \breastCeiling, against \breastRidge\pc\ for ridge and kNN and \breastFloor\pc\ for the floor. Its scFFPE distance is \breastDistanceAligned\ aligned and \breastDistanceNone\ without alignment.
+
+\begin{table}[tbp]\centering\footnotesize\setlength{\tabcolsep}{3.5pt}\renewcommand{\arraystretch}{0.92}
 \caption{Fraction of ceiling (percent) within the dataset, leaving one sample out, and leaving one out with true-label context; ring divergence in bits.}\label{tab:datasets}
 \begin{tabular}{lrrrr}\toprule
 dataset & within & leave one out & with context & divergence\\\midrule
@@ -68,5 +79,8 @@ SEA-AD, tile & \seaadTileWithin & \seaadTileLopo & \seaadTileContext & \seaadDiv
 breast, one section & \breastWithin & -- & -- & --\\\bottomrule
 \end{tabular}\end{table}
 
-\subsection{Assumptions checked}
+\subsection{Assumptions checked}\label{sec:assump}
 With the \panelGenes\ panel genes the head reaches \allGenesTwentyone\pc\ on \patientTwentyone{}. The state genes alone give \stateGenesTwentyone\pc, the genes that mark other types \markerGenesOnlyTwentyone\pc, and programs that exclude other types' markers \programsNotMarkerTwentyone\pc. Nuclei hold \nuclearShareTranscripts\pc\ of transcripts. Nucleus-only counts give \nucleusAllGenesTwentyone\pc, against \thinnedAllGenesTwentyone\pc\ for whole-cell counts thinned to the same depth. Neighbor counts are overdispersed, at \dispersionSubtypeMin\ to \dispersionSubtypeMax\ times the multinomial variance within a subtype and \dispersionModelMin\ to \dispersionModelMax\ around the model ($p=\dispersionP$). A resampling ceiling is \ceilingResamplingGapMin\ to \ceilingResamplingGapMax\ higher than the split-half one. No cell has degree zero, and \degreeOneTwoMin\ to \degreeOneTwoMax\pc\ have degree one or two.
+
+\paragraph{Suggestions from office hours.}
+Normalizing flow on compositions: \flowBlockAll\pc\ of the ceiling, below the DM head at \dmBlockTwentyone\pc. Feature graph and coupling with a graph network: \routeCouplingGcnBestTwentyone\pc\ on an unseen \patientTwentyone{} (Table~\ref{tab:routes}). Multi-resolution context: the annulus and the ring (Section~\ref{sec:context}) help only with true labels. Population-graph input on the scRNA side: Discussion (c). Dirichlet-multinomial justification: overdispersion, Section~\ref{sec:assump}. Memorization controls: permuted targets \placeboBlockTwentyone\pc, block against random holdout (\dmBlockTwentyone\ against \dmRandomTwentyone\pc), and the learning curve in Section~\ref{sec:lc}.

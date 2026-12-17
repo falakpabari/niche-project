@@ -156,6 +156,11 @@ reg(D, "seaadLayerOverThreshold", "{:.1f}".format(_loss - _thr), "seaadLayerLoss
 for _s, _n in (("Twentyone", "SNU21"), ("Thirtythree", "SNU33")):
     reg(D, "popGainLopo" + _s, str(int(_nums["neighborMeanFifty" + _s]) - int(_nums["dmLopo" + _s])), "neighborMeanFifty%s minus dmLopo%s (results/population_context_lopo_table.csv; results/context_summary.csv)" % (_s, _s))
 
+reg(D, "seaadLayerDonorsWithin", str(int(_nums["seaadDonors"]) - int(_nums["seaadLayerDonorsOverFifteen"])), "seaadDonors minus seaadLayerDonorsOverFifteen (results/seaad_layers_per_donor.csv)")
+_fl = csv("results/flow_vs_mlp.csv")
+_fl = _fl[(_fl["regime"] == "block") & (_fl["n"].astype(str) == "all")]
+reg(D, "flowBlockAll", str(int(round(100 * _fl["flow_fraction"].mean()))), "results/flow_vs_mlp.csv :: normalizing flow on compositions, block holdout, all cells, mean flow_fraction x 100")
+
 with open(os.path.join(HERE, "numbers.tex")) as f:
     existing = set(re.findall(r"\\newcommand\{\\(\w+)\}", f.read()))
 clash = sorted(set(MACROS) & existing)
