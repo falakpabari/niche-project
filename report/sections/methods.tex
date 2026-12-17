@@ -1,4 +1,4 @@
-\section{Methods}
+\section{Methods \& Algorithms}
 
 \subsection{Neighborhood and target}
 For each section I build a Delaunay triangulation of the cell centroids and remove edges longer than \edgeCapUm~\textmu m. The neighbors of a cell are the cells it shares an edge with. The target of a myeloid cell $i$ is the vector $\mathbf{n}_i$ of counts of the \nTypes\ labelled cell types among its neighbors, with $N_i=\sum_k n_{ik}$. A cell with no labelled neighbor has no target. No such cell occurs: \degreeZeroCells\ cells have degree zero, and \degreeOneTwoMin\ to \degreeOneTwoMax\pc\ of cells have degree one or two. The input is $\log(1+\logScale\, x_g/\sum_g x_g)$ over the \panelGenes\ panel genes, standardized with the training mean and standard deviation.
