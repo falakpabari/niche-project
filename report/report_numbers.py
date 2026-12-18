@@ -249,6 +249,15 @@ for nm, ds, ed, el in [("gbm", "GBM", "0.079", "38"), ("brain", "brain", "0.005"
     reg(nm + "Divergence", js.loc[ds, "mean JS between samples of different patients (bits)"], "d3", J + "mean JS between samples of different patients, " + ds, ed)
     reg(nm + "Loss", js.loc[ds, "LOPO_loss"], "p0", J + "LOPO_loss x 100, " + ds, el)
 
+# ---- Next steps: first neuron run (5 of 27 donors)
+nv = csv("results/cortex_neurons/seaad_neurons_verdict_first5.csv", index_col=0)["0"]
+NV = "results/cortex_neurons/seaad_neurons_verdict_first5.csv :: "
+reg("neuronFocal", float(nv["focal_neurons"]), "i", NV + "focal_neurons", "684,807")
+reg("neuronLodoDonors", float(nv["n_lodo_donors"]), "n", NV + "n_lodo_donors", "5")
+reg("neuronAllDonors", float(nv["n_within_donors"]), "n", NV + "n_within_donors", "27")
+reg("neuronWithin", float(nv["within_all_donors"]), "p0", NV + "within_all_donors x 100", "30")
+reg("neuronLossPoints", float(nv["loss_points"]) / 100, "p0", NV + "loss_points", "14")
+
 # ====================================================================
 # ---- Additions for the Results section (controls, learning curve, across patients, routes, datasets, assumptions)
 # ====================================================================

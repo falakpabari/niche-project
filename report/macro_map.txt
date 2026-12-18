@@ -280,6 +280,11 @@
 \neighborMeanFiftyThirtythree = 57 | results/population_context_lopo_table.csv :: x 100 of a: neighbor mean, k = 50
 \neighborMeanFiftyTwentyfive = 29 | results/population_context_lopo_table.csv :: x 100 of a: neighbor mean, k = 50
 \neighborMeanFiftyTwentyone = 69 | results/population_context_lopo_table.csv :: x 100 of a: neighbor mean, k = 50
+\neuronAllDonors = 27 | results/cortex_neurons/seaad_neurons_verdict_first5.csv :: n_within_donors
+\neuronFocal = 684,807 | results/cortex_neurons/seaad_neurons_verdict_first5.csv :: focal_neurons
+\neuronLodoDonors = 5 | results/cortex_neurons/seaad_neurons_verdict_first5.csv :: n_lodo_donors
+\neuronLossPoints = 14 | results/cortex_neurons/seaad_neurons_verdict_first5.csv :: loss_points
+\neuronWithin = 30 | results/cortex_neurons/seaad_neurons_verdict_first5.csv :: within_all_donors x 100
 \nuclearShareOfThinnedTwentyone = 62 | results/nuclear_table.csv :: nucleus only / thinned, all 347 genes x 100
 \nuclearShareTranscripts = 19 | notebooks/09_assumption_checks.ipynb :: printed output 'median nuclear share' (per-cell median share of transcripts overlapping the nucleus) x 100 (no CSV holds it)
 \nucleusAllGenesTwentyone = 39 | results/nuclear_table.csv :: mean x 100 of all 347 genes, nucleus only
