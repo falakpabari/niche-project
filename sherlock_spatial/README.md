@@ -11,6 +11,9 @@ Starting point for the COMS 4762 project (extending SHERLOCK to estimate niche e
 
 Check: `python3 tests/test_smoke.py` (synthetic data; graphs, composition, holdouts, ceiling).
 
+### F items on SEA-AD cortex (script 17)
+`SEAAD_H5AD=<path>/SEAAD_MTG_MERFISH.2024-12-11.h5ad python scripts/17_f_items_seaad.py` (about 4 min, 16 GB RAM) re-runs the 15_f_items suite on SEA-AD human MTG MERFISH (140 genes, 27 donors, Delaunay 100 um) with neurons and microglia (low signal) as focal types and data-driven focal/other marker gene sets. Outputs: `results/final/f_items_seaad*.csv`, `f_items_seaad_notes.md`, `figures/f_gain_seaad_{neurons,microglia}.png`. The h5ad is not committed.
+
 ## What to carry over as protocol (from the 4480 results)
 - Report every accuracy as a fraction of a noise ceiling; a model that "beats a baseline" without a ceiling says little (4480: composition ceiling 0.41 block / 0.43 random, SIMVI shift 0.80 / 0.82).
 - Use both spatial-block and random-cell holdouts; the block regime is the harder one (kNN regression 66% vs 84% of the composition ceiling).

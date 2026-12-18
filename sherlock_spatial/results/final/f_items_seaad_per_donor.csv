@@ -1,0 +1,1285 @@
+focal_type,control,gene_set,scope,gain,donor,value,fold_sd
+microglia,avgcomp,all140,within donor,gain: +sq+pairs minus +sq,H20.33.001,0.017257235961955608,0.004757277204431402
+microglia,avgcomp,all140,within donor,gain: +sq+pairs minus +sq,H20.33.004,0.006011894566132936,0.0026048668455285473
+microglia,avgcomp,all140,within donor,gain: +sq+pairs minus +sq,H20.33.012,-0.024198113126086884,0.021620496914510838
+microglia,avgcomp,all140,within donor,gain: +sq+pairs minus +sq,H20.33.015,-0.008092645952105793,0.01369978550975196
+microglia,avgcomp,all140,within donor,gain: +sq+pairs minus +sq,H20.33.025,-0.044846784992153665,0.020372996513940467
+microglia,avgcomp,all140,within donor,gain: +sq+pairs minus +sq,H20.33.035,-0.005257663692475711,0.0011464300210350666
+microglia,avgcomp,all140,within donor,gain: +sq+pairs minus +sq,H20.33.040,-0.01676274688804602,0.003710448536157546
+microglia,avgcomp,all140,within donor,gain: +sq+pairs minus +sq,H20.33.044,-0.014841049581421295,0.02823301882003399
+microglia,avgcomp,all140,within donor,gain: +sq+pairs minus +sq,H21.33.001,-0.027421215206519856,0.025486886646837268
+microglia,avgcomp,all140,within donor,gain: +sq+pairs minus +sq,H21.33.005,-0.06860034929116798,0.12518676900983736
+microglia,avgcomp,all140,within donor,gain: +sq+pairs minus +sq,H21.33.006,-0.05205346088770346,0.07370162194929729
+microglia,avgcomp,all140,within donor,gain: +sq+pairs minus +sq,H21.33.011,-0.005664612984814799,0.004328029250886355
+microglia,avgcomp,all140,within donor,gain: +sq+pairs minus +sq,H21.33.012,-0.003738331830068331,0.0071561368684818945
+microglia,avgcomp,all140,within donor,gain: +sq+pairs minus +sq,H21.33.013,-0.06589485403089657,0.05743724351314167
+microglia,avgcomp,all140,within donor,gain: +sq+pairs minus +sq,H21.33.014,-0.013806657279257228,0.01413354627669573
+microglia,avgcomp,all140,within donor,gain: +sq+pairs minus +sq,H21.33.015,-0.0031432413626113487,0.0021903952506359104
+microglia,avgcomp,all140,within donor,gain: +sq+pairs minus +sq,H21.33.016,-0.02848030363269838,0.014144651046622589
+microglia,avgcomp,all140,within donor,gain: +sq+pairs minus +sq,H21.33.019,0.009659163795528558,0.011520813465167909
+microglia,avgcomp,all140,within donor,gain: +sq+pairs minus +sq,H21.33.022,0.005495565747940523,0.01508670369636631
+microglia,avgcomp,all140,within donor,gain: +sq+pairs minus +sq,H21.33.023,-0.009861134850739584,0.005656997459485745
+microglia,avgcomp,all140,within donor,gain: +sq+pairs minus +sq,H21.33.025,-0.007527403191783577,0.008096803052538187
+microglia,avgcomp,all140,within donor,gain: +sq+pairs minus +sq,H21.33.028,-0.07269840458660193,0.10921849414888352
+microglia,avgcomp,all140,within donor,gain: +sq+pairs minus +sq,H21.33.031,-0.016274637096392874,0.018777378338782895
+microglia,avgcomp,all140,within donor,gain: +sq+pairs minus +sq,H21.33.032,-0.04503608893888733,0.05211335890428198
+microglia,avgcomp,all140,within donor,gain: +sq+pairs minus +sq,H21.33.038,-4.371228412206516,9.823588215374738
+microglia,avgcomp,all140,within donor,gain: +sq+pairs minus +sq,H21.33.040,-0.006214586847831827,0.019084029589499632
+microglia,avgcomp,all140,within donor,gain: +sq minus additive,H20.33.001,0.0012670684221136597,0.013144155799516232
+microglia,avgcomp,all140,within donor,gain: +sq minus additive,H20.33.004,0.005264666211558744,0.01042262725000504
+microglia,avgcomp,all140,within donor,gain: +sq minus additive,H20.33.012,-0.00045870672474235263,0.006583603227524862
+microglia,avgcomp,all140,within donor,gain: +sq minus additive,H20.33.015,0.010809947037330181,0.00941095532260648
+microglia,avgcomp,all140,within donor,gain: +sq minus additive,H20.33.025,-0.009900331331208712,0.019990046429725905
+microglia,avgcomp,all140,within donor,gain: +sq minus additive,H20.33.035,-0.004340727610978368,0.012351896021084812
+microglia,avgcomp,all140,within donor,gain: +sq minus additive,H20.33.040,0.008769575768430293,0.010898226866476624
+microglia,avgcomp,all140,within donor,gain: +sq minus additive,H20.33.044,0.034833270377628844,0.038196875968722836
+microglia,avgcomp,all140,within donor,gain: +sq minus additive,H21.33.001,0.035166246084797015,0.005098065243968526
+microglia,avgcomp,all140,within donor,gain: +sq minus additive,H21.33.005,0.08415353131856684,0.15527008666728298
+microglia,avgcomp,all140,within donor,gain: +sq minus additive,H21.33.006,-0.039411492938921544,0.054542667524563666
+microglia,avgcomp,all140,within donor,gain: +sq minus additive,H21.33.011,0.006132369635918566,0.004993369542495418
+microglia,avgcomp,all140,within donor,gain: +sq minus additive,H21.33.012,0.01863011644654433,0.0034080514806876638
+microglia,avgcomp,all140,within donor,gain: +sq minus additive,H21.33.013,0.003529741215649418,0.023223373262558928
+microglia,avgcomp,all140,within donor,gain: +sq minus additive,H21.33.014,0.021509241017995118,0.03414973748822093
+microglia,avgcomp,all140,within donor,gain: +sq minus additive,H21.33.015,0.009211153995964727,0.007771497250006443
+microglia,avgcomp,all140,within donor,gain: +sq minus additive,H21.33.016,0.028080357399363765,0.02565457686689009
+microglia,avgcomp,all140,within donor,gain: +sq minus additive,H21.33.019,0.025810330796295355,0.045069241058213076
+microglia,avgcomp,all140,within donor,gain: +sq minus additive,H21.33.022,0.01767376730339998,0.012433608321213433
+microglia,avgcomp,all140,within donor,gain: +sq minus additive,H21.33.023,-0.0029667858256263724,0.00606789927553693
+microglia,avgcomp,all140,within donor,gain: +sq minus additive,H21.33.025,0.004525893313385376,0.0016800634742116986
+microglia,avgcomp,all140,within donor,gain: +sq minus additive,H21.33.028,-0.0412803237428534,0.11705950080735604
+microglia,avgcomp,all140,within donor,gain: +sq minus additive,H21.33.031,-0.011327702052481792,0.03267219169147777
+microglia,avgcomp,all140,within donor,gain: +sq minus additive,H21.33.032,0.019478159344092805,0.04575696655287974
+microglia,avgcomp,all140,within donor,gain: +sq minus additive,H21.33.038,0.8738439288409765,1.9263294053644642
+microglia,avgcomp,all140,within donor,gain: +sq minus additive,H21.33.040,0.0018510076110607177,0.010942861373025576
+microglia,avgcomp,all140,LODO,gain: +sq+pairs minus +sq,H20.33.001,0.011201699721700709,
+microglia,avgcomp,all140,LODO,gain: +sq+pairs minus +sq,H20.33.004,0.00566008804659468,
+microglia,avgcomp,all140,LODO,gain: +sq+pairs minus +sq,H20.33.012,-0.0021302468336416025,
+microglia,avgcomp,all140,LODO,gain: +sq+pairs minus +sq,H20.33.015,0.006314923098352798,
+microglia,avgcomp,all140,LODO,gain: +sq+pairs minus +sq,H20.33.025,-0.012476465008067317,
+microglia,avgcomp,all140,LODO,gain: +sq+pairs minus +sq,H20.33.035,0.007066679416172006,
+microglia,avgcomp,all140,LODO,gain: +sq+pairs minus +sq,H20.33.040,0.0018775561601849233,
+microglia,avgcomp,all140,LODO,gain: +sq+pairs minus +sq,H20.33.044,0.00325117979790579,
+microglia,avgcomp,all140,LODO,gain: +sq+pairs minus +sq,H21.33.001,0.016509094001091018,
+microglia,avgcomp,all140,LODO,gain: +sq+pairs minus +sq,H21.33.005,-0.004162450368071502,
+microglia,avgcomp,all140,LODO,gain: +sq+pairs minus +sq,H21.33.006,-0.0002839658765645403,
+microglia,avgcomp,all140,LODO,gain: +sq+pairs minus +sq,H21.33.011,-0.0026163121883672202,
+microglia,avgcomp,all140,LODO,gain: +sq+pairs minus +sq,H21.33.012,0.011785462165512017,
+microglia,avgcomp,all140,LODO,gain: +sq+pairs minus +sq,H21.33.013,0.0309452524283238,
+microglia,avgcomp,all140,LODO,gain: +sq+pairs minus +sq,H21.33.014,-0.0028166407184417874,
+microglia,avgcomp,all140,LODO,gain: +sq+pairs minus +sq,H21.33.015,0.004714640669593151,
+microglia,avgcomp,all140,LODO,gain: +sq+pairs minus +sq,H21.33.016,0.0006089153865833641,
+microglia,avgcomp,all140,LODO,gain: +sq+pairs minus +sq,H21.33.019,0.017581758889202437,
+microglia,avgcomp,all140,LODO,gain: +sq+pairs minus +sq,H21.33.021,-0.0315783262179552,
+microglia,avgcomp,all140,LODO,gain: +sq+pairs minus +sq,H21.33.022,0.0015560711600102195,
+microglia,avgcomp,all140,LODO,gain: +sq+pairs minus +sq,H21.33.023,-0.0004041802807919215,
+microglia,avgcomp,all140,LODO,gain: +sq+pairs minus +sq,H21.33.025,0.003845910025079502,
+microglia,avgcomp,all140,LODO,gain: +sq+pairs minus +sq,H21.33.028,0.005061011792752312,
+microglia,avgcomp,all140,LODO,gain: +sq+pairs minus +sq,H21.33.031,0.0007206181256307342,
+microglia,avgcomp,all140,LODO,gain: +sq+pairs minus +sq,H21.33.032,-0.019509809477467166,
+microglia,avgcomp,all140,LODO,gain: +sq+pairs minus +sq,H21.33.038,-0.019703972496976307,
+microglia,avgcomp,all140,LODO,gain: +sq+pairs minus +sq,H21.33.040,0.0027116091949488386,
+microglia,avgcomp,all140,LODO,gain: +sq minus additive,H20.33.001,0.01593130868962389,
+microglia,avgcomp,all140,LODO,gain: +sq minus additive,H20.33.004,0.00015343496788211564,
+microglia,avgcomp,all140,LODO,gain: +sq minus additive,H20.33.012,-0.013944760331638828,
+microglia,avgcomp,all140,LODO,gain: +sq minus additive,H20.33.015,0.030744528910781166,
+microglia,avgcomp,all140,LODO,gain: +sq minus additive,H20.33.025,0.025953548374002544,
+microglia,avgcomp,all140,LODO,gain: +sq minus additive,H20.33.035,-0.0016403156349449333,
+microglia,avgcomp,all140,LODO,gain: +sq minus additive,H20.33.040,0.019646468478826007,
+microglia,avgcomp,all140,LODO,gain: +sq minus additive,H20.33.044,0.06524284030128547,
+microglia,avgcomp,all140,LODO,gain: +sq minus additive,H21.33.001,0.023154682987186814,
+microglia,avgcomp,all140,LODO,gain: +sq minus additive,H21.33.005,0.03643125275145809,
+microglia,avgcomp,all140,LODO,gain: +sq minus additive,H21.33.006,0.016769833821422386,
+microglia,avgcomp,all140,LODO,gain: +sq minus additive,H21.33.011,0.01144908187011262,
+microglia,avgcomp,all140,LODO,gain: +sq minus additive,H21.33.012,0.016020645205960582,
+microglia,avgcomp,all140,LODO,gain: +sq minus additive,H21.33.013,0.008723061501052065,
+microglia,avgcomp,all140,LODO,gain: +sq minus additive,H21.33.014,0.022278104508431706,
+microglia,avgcomp,all140,LODO,gain: +sq minus additive,H21.33.015,0.01645314384541463,
+microglia,avgcomp,all140,LODO,gain: +sq minus additive,H21.33.016,0.030394369428443424,
+microglia,avgcomp,all140,LODO,gain: +sq minus additive,H21.33.019,0.027505092646085916,
+microglia,avgcomp,all140,LODO,gain: +sq minus additive,H21.33.021,-0.02604780269475393,
+microglia,avgcomp,all140,LODO,gain: +sq minus additive,H21.33.022,0.025233180247913323,
+microglia,avgcomp,all140,LODO,gain: +sq minus additive,H21.33.023,0.0069272351290154965,
+microglia,avgcomp,all140,LODO,gain: +sq minus additive,H21.33.025,-0.018266038989710243,
+microglia,avgcomp,all140,LODO,gain: +sq minus additive,H21.33.028,-0.010691071572073163,
+microglia,avgcomp,all140,LODO,gain: +sq minus additive,H21.33.031,-0.0006011413451585401,
+microglia,avgcomp,all140,LODO,gain: +sq minus additive,H21.33.032,-0.02608379584841225,
+microglia,avgcomp,all140,LODO,gain: +sq minus additive,H21.33.038,-0.012484463654980793,
+microglia,avgcomp,all140,LODO,gain: +sq minus additive,H21.33.040,-0.023609132301459557,
+microglia,avgcomp,focal_markers,within donor,gain: +sq+pairs minus +sq,H20.33.001,0.07098228426473852,0.06205168168752913
+microglia,avgcomp,focal_markers,within donor,gain: +sq+pairs minus +sq,H20.33.004,0.022565032613846014,0.02248812206211929
+microglia,avgcomp,focal_markers,within donor,gain: +sq+pairs minus +sq,H20.33.012,-0.8066180340557446,0.7640056157413444
+microglia,avgcomp,focal_markers,within donor,gain: +sq+pairs minus +sq,H20.33.015,-15.859791846729077,36.13723023104879
+microglia,avgcomp,focal_markers,within donor,gain: +sq+pairs minus +sq,H20.33.025,0.16132061692553257,0.3611982642152173
+microglia,avgcomp,focal_markers,within donor,gain: +sq+pairs minus +sq,H20.33.035,-0.17654191803097014,0.062356070022867686
+microglia,avgcomp,focal_markers,within donor,gain: +sq+pairs minus +sq,H20.33.040,0.8544366661848262,1.6357712127653494
+microglia,avgcomp,focal_markers,within donor,gain: +sq+pairs minus +sq,H20.33.044,0.038631883444418924,0.2641908880895456
+microglia,avgcomp,focal_markers,within donor,gain: +sq+pairs minus +sq,H21.33.001,-2.352447578813287,4.411544440327039
+microglia,avgcomp,focal_markers,within donor,gain: +sq+pairs minus +sq,H21.33.005,0.11453342425943047,0.2752001948196743
+microglia,avgcomp,focal_markers,within donor,gain: +sq+pairs minus +sq,H21.33.006,-1.3794034408743405,2.533662426295293
+microglia,avgcomp,focal_markers,within donor,gain: +sq+pairs minus +sq,H21.33.011,-0.10828899710351969,0.15990309027801536
+microglia,avgcomp,focal_markers,within donor,gain: +sq+pairs minus +sq,H21.33.012,-0.11126010722295662,0.48653841265515996
+microglia,avgcomp,focal_markers,within donor,gain: +sq+pairs minus +sq,H21.33.013,-0.41576645515987026,0.6859670679396279
+microglia,avgcomp,focal_markers,within donor,gain: +sq+pairs minus +sq,H21.33.014,-0.03074323699674647,0.17163972311735382
+microglia,avgcomp,focal_markers,within donor,gain: +sq+pairs minus +sq,H21.33.015,-0.41926169308253103,0.5694634158740604
+microglia,avgcomp,focal_markers,within donor,gain: +sq+pairs minus +sq,H21.33.016,-0.11468007112812018,3.092266321207099
+microglia,avgcomp,focal_markers,within donor,gain: +sq+pairs minus +sq,H21.33.019,-0.24580512042599034,0.5512249050830064
+microglia,avgcomp,focal_markers,within donor,gain: +sq+pairs minus +sq,H21.33.022,-0.02285421472724125,0.08295782766937664
+microglia,avgcomp,focal_markers,within donor,gain: +sq+pairs minus +sq,H21.33.023,0.008745167099033724,0.036335456468547085
+microglia,avgcomp,focal_markers,within donor,gain: +sq+pairs minus +sq,H21.33.025,0.008034885098997524,0.013930401338082784
+microglia,avgcomp,focal_markers,within donor,gain: +sq+pairs minus +sq,H21.33.028,0.17359823202648345,1.1406334047736884
+microglia,avgcomp,focal_markers,within donor,gain: +sq+pairs minus +sq,H21.33.031,0.03782280351915723,0.338383559415728
+microglia,avgcomp,focal_markers,within donor,gain: +sq+pairs minus +sq,H21.33.032,-0.05221912436798615,0.025790150782782385
+microglia,avgcomp,focal_markers,within donor,gain: +sq+pairs minus +sq,H21.33.038,0.09688466773768711,0.1021352259758394
+microglia,avgcomp,focal_markers,within donor,gain: +sq+pairs minus +sq,H21.33.040,0.252903632673681,0.38398651750280594
+microglia,avgcomp,focal_markers,within donor,gain: +sq minus additive,H20.33.001,-0.061613265054656585,0.035934299007462665
+microglia,avgcomp,focal_markers,within donor,gain: +sq minus additive,H20.33.004,0.011477149819446142,0.022792425535117837
+microglia,avgcomp,focal_markers,within donor,gain: +sq minus additive,H20.33.012,0.053825646778493774,0.05832032033610151
+microglia,avgcomp,focal_markers,within donor,gain: +sq minus additive,H20.33.015,4.1678622110991626,9.585774447174336
+microglia,avgcomp,focal_markers,within donor,gain: +sq minus additive,H20.33.025,0.01290860329656196,0.08199444542254329
+microglia,avgcomp,focal_markers,within donor,gain: +sq minus additive,H20.33.035,-0.05547765657313741,0.11119814763713957
+microglia,avgcomp,focal_markers,within donor,gain: +sq minus additive,H20.33.040,-0.37945388985086376,1.2115785662774445
+microglia,avgcomp,focal_markers,within donor,gain: +sq minus additive,H20.33.044,0.011892955889154622,0.014214267110806363
+microglia,avgcomp,focal_markers,within donor,gain: +sq minus additive,H21.33.001,-1.9755951139563463,3.7685617185312834
+microglia,avgcomp,focal_markers,within donor,gain: +sq minus additive,H21.33.005,0.08507993970663064,0.27922904180585434
+microglia,avgcomp,focal_markers,within donor,gain: +sq minus additive,H21.33.006,0.10134857864378954,0.3267356346851107
+microglia,avgcomp,focal_markers,within donor,gain: +sq minus additive,H21.33.011,0.019887787788916533,0.21468956306763173
+microglia,avgcomp,focal_markers,within donor,gain: +sq minus additive,H21.33.012,-0.07929647245778143,0.26484592064986306
+microglia,avgcomp,focal_markers,within donor,gain: +sq minus additive,H21.33.013,-0.009217656788239659,0.3282647071060413
+microglia,avgcomp,focal_markers,within donor,gain: +sq minus additive,H21.33.014,-0.1648200470203972,0.24533226365221616
+microglia,avgcomp,focal_markers,within donor,gain: +sq minus additive,H21.33.015,0.1169268274369335,0.336674421066763
+microglia,avgcomp,focal_markers,within donor,gain: +sq minus additive,H21.33.016,1.3682259255553406,3.3932218761879875
+microglia,avgcomp,focal_markers,within donor,gain: +sq minus additive,H21.33.019,-0.09225363453509483,0.14867966795489052
+microglia,avgcomp,focal_markers,within donor,gain: +sq minus additive,H21.33.022,-0.009304466668913935,0.02795147888833786
+microglia,avgcomp,focal_markers,within donor,gain: +sq minus additive,H21.33.023,0.020972082406903292,0.0325263380169869
+microglia,avgcomp,focal_markers,within donor,gain: +sq minus additive,H21.33.025,0.002547910435306333,0.008624118711206842
+microglia,avgcomp,focal_markers,within donor,gain: +sq minus additive,H21.33.028,-0.027480139742875387,0.3179669479519509
+microglia,avgcomp,focal_markers,within donor,gain: +sq minus additive,H21.33.031,-1.3362601171955273,4.234006111154604
+microglia,avgcomp,focal_markers,within donor,gain: +sq minus additive,H21.33.032,0.13255870909814482,0.09054684155257117
+microglia,avgcomp,focal_markers,within donor,gain: +sq minus additive,H21.33.038,0.02182256688608586,0.13029466508642285
+microglia,avgcomp,focal_markers,within donor,gain: +sq minus additive,H21.33.040,0.12325809373667407,0.3272558957762235
+microglia,avgcomp,focal_markers,LODO,gain: +sq+pairs minus +sq,H20.33.001,0.007466459313519858,
+microglia,avgcomp,focal_markers,LODO,gain: +sq+pairs minus +sq,H20.33.004,0.026947380408040456,
+microglia,avgcomp,focal_markers,LODO,gain: +sq+pairs minus +sq,H20.33.012,0.23448387770387258,
+microglia,avgcomp,focal_markers,LODO,gain: +sq+pairs minus +sq,H20.33.015,-0.01581896418782633,
+microglia,avgcomp,focal_markers,LODO,gain: +sq+pairs minus +sq,H20.33.025,-0.04614702494355104,
+microglia,avgcomp,focal_markers,LODO,gain: +sq+pairs minus +sq,H20.33.035,0.041677517762526595,
+microglia,avgcomp,focal_markers,LODO,gain: +sq+pairs minus +sq,H20.33.040,-0.010406959258798698,
+microglia,avgcomp,focal_markers,LODO,gain: +sq+pairs minus +sq,H20.33.044,0.07377262647723914,
+microglia,avgcomp,focal_markers,LODO,gain: +sq+pairs minus +sq,H21.33.001,-0.016174097440100565,
+microglia,avgcomp,focal_markers,LODO,gain: +sq+pairs minus +sq,H21.33.005,-0.05482216060178713,
+microglia,avgcomp,focal_markers,LODO,gain: +sq+pairs minus +sq,H21.33.006,0.006476586834075926,
+microglia,avgcomp,focal_markers,LODO,gain: +sq+pairs minus +sq,H21.33.011,0.03462506421665931,
+microglia,avgcomp,focal_markers,LODO,gain: +sq+pairs minus +sq,H21.33.012,0.12443130076833234,
+microglia,avgcomp,focal_markers,LODO,gain: +sq+pairs minus +sq,H21.33.013,0.1231051553403133,
+microglia,avgcomp,focal_markers,LODO,gain: +sq+pairs minus +sq,H21.33.014,0.1922548625181999,
+microglia,avgcomp,focal_markers,LODO,gain: +sq+pairs minus +sq,H21.33.015,0.09230777994433745,
+microglia,avgcomp,focal_markers,LODO,gain: +sq+pairs minus +sq,H21.33.016,-0.12719158930898578,
+microglia,avgcomp,focal_markers,LODO,gain: +sq+pairs minus +sq,H21.33.019,0.05992370937622138,
+microglia,avgcomp,focal_markers,LODO,gain: +sq+pairs minus +sq,H21.33.021,-0.9003315265600147,
+microglia,avgcomp,focal_markers,LODO,gain: +sq+pairs minus +sq,H21.33.022,-0.03436756686517928,
+microglia,avgcomp,focal_markers,LODO,gain: +sq+pairs minus +sq,H21.33.023,-0.004661514330464245,
+microglia,avgcomp,focal_markers,LODO,gain: +sq+pairs minus +sq,H21.33.025,-0.02082702255714608,
+microglia,avgcomp,focal_markers,LODO,gain: +sq+pairs minus +sq,H21.33.028,0.2574170725473839,
+microglia,avgcomp,focal_markers,LODO,gain: +sq+pairs minus +sq,H21.33.031,-0.14244698201454756,
+microglia,avgcomp,focal_markers,LODO,gain: +sq+pairs minus +sq,H21.33.032,-0.06052268700004204,
+microglia,avgcomp,focal_markers,LODO,gain: +sq+pairs minus +sq,H21.33.038,0.014552662551644668,
+microglia,avgcomp,focal_markers,LODO,gain: +sq+pairs minus +sq,H21.33.040,1.840003408115,
+microglia,avgcomp,focal_markers,LODO,gain: +sq minus additive,H20.33.001,0.014727806540889787,
+microglia,avgcomp,focal_markers,LODO,gain: +sq minus additive,H20.33.004,0.024282415911494826,
+microglia,avgcomp,focal_markers,LODO,gain: +sq minus additive,H20.33.012,-0.14029128235720167,
+microglia,avgcomp,focal_markers,LODO,gain: +sq minus additive,H20.33.015,0.028632603389787792,
+microglia,avgcomp,focal_markers,LODO,gain: +sq minus additive,H20.33.025,0.05257320960895312,
+microglia,avgcomp,focal_markers,LODO,gain: +sq minus additive,H20.33.035,0.015040124745800743,
+microglia,avgcomp,focal_markers,LODO,gain: +sq minus additive,H20.33.040,0.0007784440727214292,
+microglia,avgcomp,focal_markers,LODO,gain: +sq minus additive,H20.33.044,0.02285211249836716,
+microglia,avgcomp,focal_markers,LODO,gain: +sq minus additive,H21.33.001,0.041628705280962075,
+microglia,avgcomp,focal_markers,LODO,gain: +sq minus additive,H21.33.005,0.04289357208426714,
+microglia,avgcomp,focal_markers,LODO,gain: +sq minus additive,H21.33.006,-0.021951492701116626,
+microglia,avgcomp,focal_markers,LODO,gain: +sq minus additive,H21.33.011,0.014265601039411546,
+microglia,avgcomp,focal_markers,LODO,gain: +sq minus additive,H21.33.012,0.0005294831088196172,
+microglia,avgcomp,focal_markers,LODO,gain: +sq minus additive,H21.33.013,-0.02598421082853619,
+microglia,avgcomp,focal_markers,LODO,gain: +sq minus additive,H21.33.014,0.03324817093429422,
+microglia,avgcomp,focal_markers,LODO,gain: +sq minus additive,H21.33.015,-0.040007674251830605,
+microglia,avgcomp,focal_markers,LODO,gain: +sq minus additive,H21.33.016,0.009936811829016345,
+microglia,avgcomp,focal_markers,LODO,gain: +sq minus additive,H21.33.019,-0.04699001730873642,
+microglia,avgcomp,focal_markers,LODO,gain: +sq minus additive,H21.33.021,-0.7781698668166106,
+microglia,avgcomp,focal_markers,LODO,gain: +sq minus additive,H21.33.022,0.019931025885968623,
+microglia,avgcomp,focal_markers,LODO,gain: +sq minus additive,H21.33.023,-0.004583880212965186,
+microglia,avgcomp,focal_markers,LODO,gain: +sq minus additive,H21.33.025,-0.009637654313401467,
+microglia,avgcomp,focal_markers,LODO,gain: +sq minus additive,H21.33.028,0.0725448715004775,
+microglia,avgcomp,focal_markers,LODO,gain: +sq minus additive,H21.33.031,0.0342343298946772,
+microglia,avgcomp,focal_markers,LODO,gain: +sq minus additive,H21.33.032,0.04002163687675703,
+microglia,avgcomp,focal_markers,LODO,gain: +sq minus additive,H21.33.038,0.0793312615788816,
+microglia,avgcomp,focal_markers,LODO,gain: +sq minus additive,H21.33.040,0.08794652138340897,
+microglia,avgcomp,other_markers,within donor,gain: +sq+pairs minus +sq,H20.33.001,0.016828536526995563,0.004688894153402953
+microglia,avgcomp,other_markers,within donor,gain: +sq+pairs minus +sq,H20.33.004,0.0058092851886279995,0.0026669417921225246
+microglia,avgcomp,other_markers,within donor,gain: +sq+pairs minus +sq,H20.33.012,-0.01920182604784615,0.020062070410976712
+microglia,avgcomp,other_markers,within donor,gain: +sq+pairs minus +sq,H20.33.015,-0.010232288184939264,0.015148288436746366
+microglia,avgcomp,other_markers,within donor,gain: +sq+pairs minus +sq,H20.33.025,-0.045984930622592346,0.02439406398875608
+microglia,avgcomp,other_markers,within donor,gain: +sq+pairs minus +sq,H20.33.035,-0.005394783065073794,0.0017779670115250915
+microglia,avgcomp,other_markers,within donor,gain: +sq+pairs minus +sq,H20.33.040,-0.020107744509649583,0.004259460520879852
+microglia,avgcomp,other_markers,within donor,gain: +sq+pairs minus +sq,H20.33.044,-0.013131761238142747,0.027172685942572414
+microglia,avgcomp,other_markers,within donor,gain: +sq+pairs minus +sq,H21.33.001,-0.028222376892518497,0.027728481906519227
+microglia,avgcomp,other_markers,within donor,gain: +sq+pairs minus +sq,H21.33.005,-0.09136020152968949,0.13911101923812932
+microglia,avgcomp,other_markers,within donor,gain: +sq+pairs minus +sq,H21.33.006,-0.051250592946250784,0.07397556275750237
+microglia,avgcomp,other_markers,within donor,gain: +sq+pairs minus +sq,H21.33.011,-0.005025918140048491,0.0038631584525292504
+microglia,avgcomp,other_markers,within donor,gain: +sq+pairs minus +sq,H21.33.012,-0.003785943440099304,0.008030476345196776
+microglia,avgcomp,other_markers,within donor,gain: +sq+pairs minus +sq,H21.33.013,-0.06414055119147188,0.05473803482258361
+microglia,avgcomp,other_markers,within donor,gain: +sq+pairs minus +sq,H21.33.014,-0.011590687602674787,0.011662965407703525
+microglia,avgcomp,other_markers,within donor,gain: +sq+pairs minus +sq,H21.33.015,-0.002607528884296162,0.002435540486660363
+microglia,avgcomp,other_markers,within donor,gain: +sq+pairs minus +sq,H21.33.016,-0.026307341543171603,0.013388721736100074
+microglia,avgcomp,other_markers,within donor,gain: +sq+pairs minus +sq,H21.33.019,0.008381441676818868,0.01475225812347104
+microglia,avgcomp,other_markers,within donor,gain: +sq+pairs minus +sq,H21.33.022,0.007894002934609512,0.01300872501651179
+microglia,avgcomp,other_markers,within donor,gain: +sq+pairs minus +sq,H21.33.023,-0.010309003760709423,0.006174138363023109
+microglia,avgcomp,other_markers,within donor,gain: +sq+pairs minus +sq,H21.33.025,-0.008298697807348931,0.00786991179462232
+microglia,avgcomp,other_markers,within donor,gain: +sq+pairs minus +sq,H21.33.028,-0.09813430545187574,0.07735262320427536
+microglia,avgcomp,other_markers,within donor,gain: +sq+pairs minus +sq,H21.33.031,-0.014583789966295724,0.01714526393211729
+microglia,avgcomp,other_markers,within donor,gain: +sq+pairs minus +sq,H21.33.032,-0.03468546799200045,0.03757783737499784
+microglia,avgcomp,other_markers,within donor,gain: +sq+pairs minus +sq,H21.33.038,0.17262394483989896,0.3154504443934896
+microglia,avgcomp,other_markers,within donor,gain: +sq+pairs minus +sq,H21.33.040,-0.004940414761092526,0.017975766093198512
+microglia,avgcomp,other_markers,within donor,gain: +sq minus additive,H20.33.001,0.001571342432776568,0.012861127960556325
+microglia,avgcomp,other_markers,within donor,gain: +sq minus additive,H20.33.004,0.0048043299697344555,0.010418083411302667
+microglia,avgcomp,other_markers,within donor,gain: +sq minus additive,H20.33.012,-0.0005087653135200654,0.006279823816716552
+microglia,avgcomp,other_markers,within donor,gain: +sq minus additive,H20.33.015,0.01090777936763243,0.009332045762709209
+microglia,avgcomp,other_markers,within donor,gain: +sq minus additive,H20.33.025,-0.007385035967614861,0.02083405476128232
+microglia,avgcomp,other_markers,within donor,gain: +sq minus additive,H20.33.035,-0.004692852580489459,0.012793339892620317
+microglia,avgcomp,other_markers,within donor,gain: +sq minus additive,H20.33.040,0.010363434482196787,0.012930400055030216
+microglia,avgcomp,other_markers,within donor,gain: +sq minus additive,H20.33.044,0.036642484882576154,0.039509767296866304
+microglia,avgcomp,other_markers,within donor,gain: +sq minus additive,H21.33.001,0.03572284472507348,0.0046146106283123595
+microglia,avgcomp,other_markers,within donor,gain: +sq minus additive,H21.33.005,0.06525374171906706,0.12082987286621066
+microglia,avgcomp,other_markers,within donor,gain: +sq minus additive,H21.33.006,-0.03327039128064535,0.045617840377595295
+microglia,avgcomp,other_markers,within donor,gain: +sq minus additive,H21.33.011,0.005461429392907169,0.0050324131163985274
+microglia,avgcomp,other_markers,within donor,gain: +sq minus additive,H21.33.012,0.019146553944834555,0.003291223028083811
+microglia,avgcomp,other_markers,within donor,gain: +sq minus additive,H21.33.013,0.0009222553890535501,0.02218657956086779
+microglia,avgcomp,other_markers,within donor,gain: +sq minus additive,H21.33.014,0.022083010111048074,0.03410160747444328
+microglia,avgcomp,other_markers,within donor,gain: +sq minus additive,H21.33.015,0.009053236632010409,0.00757071069365289
+microglia,avgcomp,other_markers,within donor,gain: +sq minus additive,H21.33.016,0.027894303678460686,0.025245179946919216
+microglia,avgcomp,other_markers,within donor,gain: +sq minus additive,H21.33.019,0.030520002040582916,0.040893829430220324
+microglia,avgcomp,other_markers,within donor,gain: +sq minus additive,H21.33.022,0.01806784701391706,0.011778156401869438
+microglia,avgcomp,other_markers,within donor,gain: +sq minus additive,H21.33.023,-0.004188940384747486,0.006201508068207604
+microglia,avgcomp,other_markers,within donor,gain: +sq minus additive,H21.33.025,0.004449937662854397,0.0017944866222558947
+microglia,avgcomp,other_markers,within donor,gain: +sq minus additive,H21.33.028,-0.026769888004871234,0.11781864612054331
+microglia,avgcomp,other_markers,within donor,gain: +sq minus additive,H21.33.031,-0.011966524992644834,0.032779618520543535
+microglia,avgcomp,other_markers,within donor,gain: +sq minus additive,H21.33.032,0.013934967508916318,0.0368327009561202
+microglia,avgcomp,other_markers,within donor,gain: +sq minus additive,H21.33.038,0.006345468795684983,0.05858132842974381
+microglia,avgcomp,other_markers,within donor,gain: +sq minus additive,H21.33.040,0.002406640388976422,0.009450471365118833
+microglia,avgcomp,other_markers,LODO,gain: +sq+pairs minus +sq,H20.33.001,0.011137228817908684,
+microglia,avgcomp,other_markers,LODO,gain: +sq+pairs minus +sq,H20.33.004,0.00525618089063673,
+microglia,avgcomp,other_markers,LODO,gain: +sq+pairs minus +sq,H20.33.012,-0.0025347607125600913,
+microglia,avgcomp,other_markers,LODO,gain: +sq+pairs minus +sq,H20.33.015,0.0065580526079425105,
+microglia,avgcomp,other_markers,LODO,gain: +sq+pairs minus +sq,H20.33.025,-0.011398725747338467,
+microglia,avgcomp,other_markers,LODO,gain: +sq+pairs minus +sq,H20.33.035,0.007027369643943571,
+microglia,avgcomp,other_markers,LODO,gain: +sq+pairs minus +sq,H20.33.040,0.0018661779416635493,
+microglia,avgcomp,other_markers,LODO,gain: +sq+pairs minus +sq,H20.33.044,0.002169242235467328,
+microglia,avgcomp,other_markers,LODO,gain: +sq+pairs minus +sq,H21.33.001,0.01645717127658708,
+microglia,avgcomp,other_markers,LODO,gain: +sq+pairs minus +sq,H21.33.005,-0.0035096302579087357,
+microglia,avgcomp,other_markers,LODO,gain: +sq+pairs minus +sq,H21.33.006,-0.0002686705013807966,
+microglia,avgcomp,other_markers,LODO,gain: +sq+pairs minus +sq,H21.33.011,-0.0029862067164586614,
+microglia,avgcomp,other_markers,LODO,gain: +sq+pairs minus +sq,H21.33.012,0.0107845966608493,
+microglia,avgcomp,other_markers,LODO,gain: +sq+pairs minus +sq,H21.33.013,0.031791814662791795,
+microglia,avgcomp,other_markers,LODO,gain: +sq+pairs minus +sq,H21.33.014,-0.002474810990310994,
+microglia,avgcomp,other_markers,LODO,gain: +sq+pairs minus +sq,H21.33.015,0.004060554169072472,
+microglia,avgcomp,other_markers,LODO,gain: +sq+pairs minus +sq,H21.33.016,0.0015530099847318457,
+microglia,avgcomp,other_markers,LODO,gain: +sq+pairs minus +sq,H21.33.019,0.01919808495010078,
+microglia,avgcomp,other_markers,LODO,gain: +sq+pairs minus +sq,H21.33.021,-0.01749415242629726,
+microglia,avgcomp,other_markers,LODO,gain: +sq+pairs minus +sq,H21.33.022,0.0017869087276729534,
+microglia,avgcomp,other_markers,LODO,gain: +sq+pairs minus +sq,H21.33.023,-0.0003197148200850819,
+microglia,avgcomp,other_markers,LODO,gain: +sq+pairs minus +sq,H21.33.025,0.004754440386895764,
+microglia,avgcomp,other_markers,LODO,gain: +sq+pairs minus +sq,H21.33.028,0.003454809691555205,
+microglia,avgcomp,other_markers,LODO,gain: +sq+pairs minus +sq,H21.33.031,0.0026188214236766427,
+microglia,avgcomp,other_markers,LODO,gain: +sq+pairs minus +sq,H21.33.032,-0.018126527314719088,
+microglia,avgcomp,other_markers,LODO,gain: +sq+pairs minus +sq,H21.33.038,-0.02027725669510483,
+microglia,avgcomp,other_markers,LODO,gain: +sq+pairs minus +sq,H21.33.040,0.002427307044443827,
+microglia,avgcomp,other_markers,LODO,gain: +sq minus additive,H20.33.001,0.015735980558010287,
+microglia,avgcomp,other_markers,LODO,gain: +sq minus additive,H20.33.004,-0.0002519379859958759,
+microglia,avgcomp,other_markers,LODO,gain: +sq minus additive,H20.33.012,-0.013593906752078389,
+microglia,avgcomp,other_markers,LODO,gain: +sq minus additive,H20.33.015,0.031654751097338285,
+microglia,avgcomp,other_markers,LODO,gain: +sq minus additive,H20.33.025,0.02562104280978228,
+microglia,avgcomp,other_markers,LODO,gain: +sq minus additive,H20.33.035,-0.001786695070871147,
+microglia,avgcomp,other_markers,LODO,gain: +sq minus additive,H20.33.040,0.019535510839839176,
+microglia,avgcomp,other_markers,LODO,gain: +sq minus additive,H20.33.044,0.0671340185885898,
+microglia,avgcomp,other_markers,LODO,gain: +sq minus additive,H21.33.001,0.023253752633781377,
+microglia,avgcomp,other_markers,LODO,gain: +sq minus additive,H21.33.005,0.035830172697975504,
+microglia,avgcomp,other_markers,LODO,gain: +sq minus additive,H21.33.006,0.016754018855762665,
+microglia,avgcomp,other_markers,LODO,gain: +sq minus additive,H21.33.011,0.011424335539632069,
+microglia,avgcomp,other_markers,LODO,gain: +sq minus additive,H21.33.012,0.01574084008288712,
+microglia,avgcomp,other_markers,LODO,gain: +sq minus additive,H21.33.013,0.009484828877209361,
+microglia,avgcomp,other_markers,LODO,gain: +sq minus additive,H21.33.014,0.022497735576807676,
+microglia,avgcomp,other_markers,LODO,gain: +sq minus additive,H21.33.015,0.017024274081579915,
+microglia,avgcomp,other_markers,LODO,gain: +sq minus additive,H21.33.016,0.030373811729004885,
+microglia,avgcomp,other_markers,LODO,gain: +sq minus additive,H21.33.019,0.028871435414249635,
+microglia,avgcomp,other_markers,LODO,gain: +sq minus additive,H21.33.021,-0.017448735666041992,
+microglia,avgcomp,other_markers,LODO,gain: +sq minus additive,H21.33.022,0.025392565217157825,
+microglia,avgcomp,other_markers,LODO,gain: +sq minus additive,H21.33.023,0.006868525621046784,
+microglia,avgcomp,other_markers,LODO,gain: +sq minus additive,H21.33.025,-0.01799194117980296,
+microglia,avgcomp,other_markers,LODO,gain: +sq minus additive,H21.33.028,-0.009945572368367461,
+microglia,avgcomp,other_markers,LODO,gain: +sq minus additive,H21.33.031,-0.0010988680888925906,
+microglia,avgcomp,other_markers,LODO,gain: +sq minus additive,H21.33.032,-0.026868747107005486,
+microglia,avgcomp,other_markers,LODO,gain: +sq minus additive,H21.33.038,-0.012156121372772555,
+microglia,avgcomp,other_markers,LODO,gain: +sq minus additive,H21.33.040,-0.02365179727373734,
+microglia,lowfrac,all140,within donor,gain: +sq+pairs minus +sq,H20.33.001,0.014702261970231056,0.004517454585539703
+microglia,lowfrac,all140,within donor,gain: +sq+pairs minus +sq,H20.33.004,0.003996974096948325,0.001848853928461183
+microglia,lowfrac,all140,within donor,gain: +sq+pairs minus +sq,H20.33.012,-0.028941305708302112,0.016913206905480396
+microglia,lowfrac,all140,within donor,gain: +sq+pairs minus +sq,H20.33.015,-0.008513595420002629,0.013021323977386094
+microglia,lowfrac,all140,within donor,gain: +sq+pairs minus +sq,H20.33.025,-0.06286523139429678,0.03271138367543289
+microglia,lowfrac,all140,within donor,gain: +sq+pairs minus +sq,H20.33.035,-0.004260635095979959,0.005165584759836803
+microglia,lowfrac,all140,within donor,gain: +sq+pairs minus +sq,H20.33.040,-0.013594377576593208,0.011930923218282636
+microglia,lowfrac,all140,within donor,gain: +sq+pairs minus +sq,H20.33.044,-0.021153327169355807,0.043831821458933606
+microglia,lowfrac,all140,within donor,gain: +sq+pairs minus +sq,H21.33.001,-0.017459719806342422,0.023781398698329667
+microglia,lowfrac,all140,within donor,gain: +sq+pairs minus +sq,H21.33.005,-0.1725943211918597,0.14676033089875565
+microglia,lowfrac,all140,within donor,gain: +sq+pairs minus +sq,H21.33.006,-0.05141809479652193,0.04283944471643876
+microglia,lowfrac,all140,within donor,gain: +sq+pairs minus +sq,H21.33.011,-0.004555443201948783,0.002648918087766161
+microglia,lowfrac,all140,within donor,gain: +sq+pairs minus +sq,H21.33.012,-0.0040709348114060795,0.0037979603601831762
+microglia,lowfrac,all140,within donor,gain: +sq+pairs minus +sq,H21.33.013,-0.09743870771146423,0.08950042388106666
+microglia,lowfrac,all140,within donor,gain: +sq+pairs minus +sq,H21.33.014,-0.009322904708144009,0.010844440564394604
+microglia,lowfrac,all140,within donor,gain: +sq+pairs minus +sq,H21.33.015,0.00039424951990829626,0.001704201401834957
+microglia,lowfrac,all140,within donor,gain: +sq+pairs minus +sq,H21.33.016,-0.02116582395608191,0.012909812737722995
+microglia,lowfrac,all140,within donor,gain: +sq+pairs minus +sq,H21.33.019,0.006913063587769663,0.013316301979127537
+microglia,lowfrac,all140,within donor,gain: +sq+pairs minus +sq,H21.33.022,0.004502184939478848,0.01614085353293343
+microglia,lowfrac,all140,within donor,gain: +sq+pairs minus +sq,H21.33.023,-0.0010801957486128444,0.011910436063749944
+microglia,lowfrac,all140,within donor,gain: +sq+pairs minus +sq,H21.33.025,-0.011485451531287216,0.00892213804433604
+microglia,lowfrac,all140,within donor,gain: +sq+pairs minus +sq,H21.33.028,-0.09250113925665993,0.1688374052370149
+microglia,lowfrac,all140,within donor,gain: +sq+pairs minus +sq,H21.33.031,-0.013006353187359654,0.018343737945774465
+microglia,lowfrac,all140,within donor,gain: +sq+pairs minus +sq,H21.33.032,0.010841029368251043,0.022383445770976215
+microglia,lowfrac,all140,within donor,gain: +sq+pairs minus +sq,H21.33.038,0.06104579608228011,0.08282672403794591
+microglia,lowfrac,all140,within donor,gain: +sq+pairs minus +sq,H21.33.040,-0.011169674159237752,0.019865074308311356
+microglia,lowfrac,all140,within donor,gain: +sq minus additive,H20.33.001,0.007844096497686248,0.012240752736458462
+microglia,lowfrac,all140,within donor,gain: +sq minus additive,H20.33.004,0.01093620959777497,0.009947581346171967
+microglia,lowfrac,all140,within donor,gain: +sq minus additive,H20.33.012,0.005531925691139694,0.01357585307412585
+microglia,lowfrac,all140,within donor,gain: +sq minus additive,H20.33.015,0.019155167656621952,0.007874286468763156
+microglia,lowfrac,all140,within donor,gain: +sq minus additive,H20.33.025,-0.006488631232226538,0.020376483552206857
+microglia,lowfrac,all140,within donor,gain: +sq minus additive,H20.33.035,0.011256045780455803,0.015332667555447156
+microglia,lowfrac,all140,within donor,gain: +sq minus additive,H20.33.040,0.01809095562425478,0.015455304305179158
+microglia,lowfrac,all140,within donor,gain: +sq minus additive,H20.33.044,0.05281993153638398,0.08021388635521554
+microglia,lowfrac,all140,within donor,gain: +sq minus additive,H21.33.001,0.022292636235363483,0.026852969400947266
+microglia,lowfrac,all140,within donor,gain: +sq minus additive,H21.33.005,0.04891012880315326,0.08817112510334646
+microglia,lowfrac,all140,within donor,gain: +sq minus additive,H21.33.006,-0.053042433743685447,0.047839636656597864
+microglia,lowfrac,all140,within donor,gain: +sq minus additive,H21.33.011,0.00764521385278627,0.0018179993228043469
+microglia,lowfrac,all140,within donor,gain: +sq minus additive,H21.33.012,0.015279317271508663,0.015623150644611512
+microglia,lowfrac,all140,within donor,gain: +sq minus additive,H21.33.013,0.029405325170004604,0.03923320533894743
+microglia,lowfrac,all140,within donor,gain: +sq minus additive,H21.33.014,0.027183171136575535,0.0360040517662918
+microglia,lowfrac,all140,within donor,gain: +sq minus additive,H21.33.015,0.011346102379816037,0.006839715176677169
+microglia,lowfrac,all140,within donor,gain: +sq minus additive,H21.33.016,0.03764484498407339,0.022119032703104825
+microglia,lowfrac,all140,within donor,gain: +sq minus additive,H21.33.019,0.08065426912371554,0.10041186945873594
+microglia,lowfrac,all140,within donor,gain: +sq minus additive,H21.33.022,0.02223112664900051,0.014024767799629703
+microglia,lowfrac,all140,within donor,gain: +sq minus additive,H21.33.023,-0.0007845364980580971,0.00981384688976528
+microglia,lowfrac,all140,within donor,gain: +sq minus additive,H21.33.025,0.011172776950656882,0.0020988245879562995
+microglia,lowfrac,all140,within donor,gain: +sq minus additive,H21.33.028,0.0007976985124926728,0.053947707548223214
+microglia,lowfrac,all140,within donor,gain: +sq minus additive,H21.33.031,-0.010768663148177371,0.046158853436219914
+microglia,lowfrac,all140,within donor,gain: +sq minus additive,H21.33.032,0.011454645730339497,0.03382464311338624
+microglia,lowfrac,all140,within donor,gain: +sq minus additive,H21.33.038,0.05089539498989615,0.14277383840507216
+microglia,lowfrac,all140,within donor,gain: +sq minus additive,H21.33.040,0.008086851266096318,0.015364374053075804
+microglia,lowfrac,all140,LODO,gain: +sq+pairs minus +sq,H20.33.001,0.00944154201421421,
+microglia,lowfrac,all140,LODO,gain: +sq+pairs minus +sq,H20.33.004,0.004189719884691079,
+microglia,lowfrac,all140,LODO,gain: +sq+pairs minus +sq,H20.33.012,-0.00269849865973093,
+microglia,lowfrac,all140,LODO,gain: +sq+pairs minus +sq,H20.33.015,0.00879051932813002,
+microglia,lowfrac,all140,LODO,gain: +sq+pairs minus +sq,H20.33.025,-0.006166694569007092,
+microglia,lowfrac,all140,LODO,gain: +sq+pairs minus +sq,H20.33.035,0.011557234087132717,
+microglia,lowfrac,all140,LODO,gain: +sq+pairs minus +sq,H20.33.040,0.0028768809189880784,
+microglia,lowfrac,all140,LODO,gain: +sq+pairs minus +sq,H20.33.044,0.006335125695596577,
+microglia,lowfrac,all140,LODO,gain: +sq+pairs minus +sq,H21.33.001,0.023549143582294874,
+microglia,lowfrac,all140,LODO,gain: +sq+pairs minus +sq,H21.33.005,-0.004036592179182952,
+microglia,lowfrac,all140,LODO,gain: +sq+pairs minus +sq,H21.33.006,0.012452537950336628,
+microglia,lowfrac,all140,LODO,gain: +sq+pairs minus +sq,H21.33.011,0.0018223217122946833,
+microglia,lowfrac,all140,LODO,gain: +sq+pairs minus +sq,H21.33.012,0.012597434963367293,
+microglia,lowfrac,all140,LODO,gain: +sq+pairs minus +sq,H21.33.013,0.024793609357777635,
+microglia,lowfrac,all140,LODO,gain: +sq+pairs minus +sq,H21.33.014,0.0035994755802373213,
+microglia,lowfrac,all140,LODO,gain: +sq+pairs minus +sq,H21.33.015,0.008202761275654225,
+microglia,lowfrac,all140,LODO,gain: +sq+pairs minus +sq,H21.33.016,0.0006181388832173784,
+microglia,lowfrac,all140,LODO,gain: +sq+pairs minus +sq,H21.33.019,0.016947950320935767,
+microglia,lowfrac,all140,LODO,gain: +sq+pairs minus +sq,H21.33.021,-0.070931366189396,
+microglia,lowfrac,all140,LODO,gain: +sq+pairs minus +sq,H21.33.022,0.005957217052085184,
+microglia,lowfrac,all140,LODO,gain: +sq+pairs minus +sq,H21.33.023,0.0035481331083948575,
+microglia,lowfrac,all140,LODO,gain: +sq+pairs minus +sq,H21.33.025,-0.0018397812409178815,
+microglia,lowfrac,all140,LODO,gain: +sq+pairs minus +sq,H21.33.028,0.017957023857397836,
+microglia,lowfrac,all140,LODO,gain: +sq+pairs minus +sq,H21.33.031,0.005766525434937497,
+microglia,lowfrac,all140,LODO,gain: +sq+pairs minus +sq,H21.33.032,-0.010995314138084189,
+microglia,lowfrac,all140,LODO,gain: +sq+pairs minus +sq,H21.33.038,-0.004301038912944755,
+microglia,lowfrac,all140,LODO,gain: +sq+pairs minus +sq,H21.33.040,0.00871285573275471,
+microglia,lowfrac,all140,LODO,gain: +sq minus additive,H20.33.001,0.021523721898079162,
+microglia,lowfrac,all140,LODO,gain: +sq minus additive,H20.33.004,0.005585587045333851,
+microglia,lowfrac,all140,LODO,gain: +sq minus additive,H20.33.012,-0.01438483592210471,
+microglia,lowfrac,all140,LODO,gain: +sq minus additive,H20.33.015,0.04364112465211645,
+microglia,lowfrac,all140,LODO,gain: +sq minus additive,H20.33.025,0.021986851731770063,
+microglia,lowfrac,all140,LODO,gain: +sq minus additive,H20.33.035,-0.006552388663872644,
+microglia,lowfrac,all140,LODO,gain: +sq minus additive,H20.33.040,0.025800498308446995,
+microglia,lowfrac,all140,LODO,gain: +sq minus additive,H20.33.044,0.026564128030480694,
+microglia,lowfrac,all140,LODO,gain: +sq minus additive,H21.33.001,0.016355820556554712,
+microglia,lowfrac,all140,LODO,gain: +sq minus additive,H21.33.005,0.041499604637072585,
+microglia,lowfrac,all140,LODO,gain: +sq minus additive,H21.33.006,0.0038407258694828084,
+microglia,lowfrac,all140,LODO,gain: +sq minus additive,H21.33.011,0.007385894602699783,
+microglia,lowfrac,all140,LODO,gain: +sq minus additive,H21.33.012,0.017530902553862582,
+microglia,lowfrac,all140,LODO,gain: +sq minus additive,H21.33.013,-0.016306538065318454,
+microglia,lowfrac,all140,LODO,gain: +sq minus additive,H21.33.014,0.01288493841029803,
+microglia,lowfrac,all140,LODO,gain: +sq minus additive,H21.33.015,0.024871273271643957,
+microglia,lowfrac,all140,LODO,gain: +sq minus additive,H21.33.016,0.03840561592758962,
+microglia,lowfrac,all140,LODO,gain: +sq minus additive,H21.33.019,0.03866589526390429,
+microglia,lowfrac,all140,LODO,gain: +sq minus additive,H21.33.021,0.006295024265150717,
+microglia,lowfrac,all140,LODO,gain: +sq minus additive,H21.33.022,0.02795113845715136,
+microglia,lowfrac,all140,LODO,gain: +sq minus additive,H21.33.023,0.012154595481396635,
+microglia,lowfrac,all140,LODO,gain: +sq minus additive,H21.33.025,-0.017344661322268085,
+microglia,lowfrac,all140,LODO,gain: +sq minus additive,H21.33.028,-0.004262871128623891,
+microglia,lowfrac,all140,LODO,gain: +sq minus additive,H21.33.031,-0.00719577818225714,
+microglia,lowfrac,all140,LODO,gain: +sq minus additive,H21.33.032,-0.02026808060307117,
+microglia,lowfrac,all140,LODO,gain: +sq minus additive,H21.33.038,0.0031179995234604796,
+microglia,lowfrac,all140,LODO,gain: +sq minus additive,H21.33.040,-0.021448754824177074,
+microglia,lowfrac,focal_markers,within donor,gain: +sq+pairs minus +sq,H20.33.001,0.08932467078220063,0.07859638624609169
+microglia,lowfrac,focal_markers,within donor,gain: +sq+pairs minus +sq,H20.33.004,0.017116458481623686,0.018303906054372432
+microglia,lowfrac,focal_markers,within donor,gain: +sq+pairs minus +sq,H20.33.012,-0.11745320688462768,1.3325906290952947
+microglia,lowfrac,focal_markers,within donor,gain: +sq+pairs minus +sq,H20.33.015,0.2708237929832468,0.3926362865446795
+microglia,lowfrac,focal_markers,within donor,gain: +sq+pairs minus +sq,H20.33.025,-5.110350285206355,10.534589617631628
+microglia,lowfrac,focal_markers,within donor,gain: +sq+pairs minus +sq,H20.33.035,-0.16659307342852192,0.1461179945606154
+microglia,lowfrac,focal_markers,within donor,gain: +sq+pairs minus +sq,H20.33.040,0.25307583415799395,0.5891912737892371
+microglia,lowfrac,focal_markers,within donor,gain: +sq+pairs minus +sq,H20.33.044,-0.1069917483211702,0.18072060305733786
+microglia,lowfrac,focal_markers,within donor,gain: +sq+pairs minus +sq,H21.33.001,-0.4188167412520698,0.8375204691373133
+microglia,lowfrac,focal_markers,within donor,gain: +sq+pairs minus +sq,H21.33.005,0.00929686329998125,0.8222905815604492
+microglia,lowfrac,focal_markers,within donor,gain: +sq+pairs minus +sq,H21.33.006,-0.20751263797007935,0.33408666331593967
+microglia,lowfrac,focal_markers,within donor,gain: +sq+pairs minus +sq,H21.33.011,-0.026478819343130455,0.2255823660814109
+microglia,lowfrac,focal_markers,within donor,gain: +sq+pairs minus +sq,H21.33.012,-0.0019236783169860328,0.11686957044817102
+microglia,lowfrac,focal_markers,within donor,gain: +sq+pairs minus +sq,H21.33.013,-0.32132236682758697,0.5395183168316267
+microglia,lowfrac,focal_markers,within donor,gain: +sq+pairs minus +sq,H21.33.014,0.03581347394586326,0.2282493978309232
+microglia,lowfrac,focal_markers,within donor,gain: +sq+pairs minus +sq,H21.33.015,-0.17969709439108694,0.2836086762006793
+microglia,lowfrac,focal_markers,within donor,gain: +sq+pairs minus +sq,H21.33.016,-0.1268025230792365,0.17864313362898354
+microglia,lowfrac,focal_markers,within donor,gain: +sq+pairs minus +sq,H21.33.019,-1.0040024622764896,2.303063933586029
+microglia,lowfrac,focal_markers,within donor,gain: +sq+pairs minus +sq,H21.33.022,-0.04440902020692317,0.11202194160765444
+microglia,lowfrac,focal_markers,within donor,gain: +sq+pairs minus +sq,H21.33.023,0.09914808860750135,0.1767670805931285
+microglia,lowfrac,focal_markers,within donor,gain: +sq+pairs minus +sq,H21.33.025,0.009316272221655542,0.019141130827451294
+microglia,lowfrac,focal_markers,within donor,gain: +sq+pairs minus +sq,H21.33.028,-0.16315762375748522,1.7593674703044306
+microglia,lowfrac,focal_markers,within donor,gain: +sq+pairs minus +sq,H21.33.031,-0.076619869813905,0.1976188913795849
+microglia,lowfrac,focal_markers,within donor,gain: +sq+pairs minus +sq,H21.33.032,0.038807088019347624,0.16610103563672368
+microglia,lowfrac,focal_markers,within donor,gain: +sq+pairs minus +sq,H21.33.038,-0.7036741386727956,1.649356487501293
+microglia,lowfrac,focal_markers,within donor,gain: +sq+pairs minus +sq,H21.33.040,0.0004144785571817966,0.22462265110628496
+microglia,lowfrac,focal_markers,within donor,gain: +sq minus additive,H20.33.001,-0.10379544574121358,0.0338639200654337
+microglia,lowfrac,focal_markers,within donor,gain: +sq minus additive,H20.33.004,0.006359212815547632,0.017249464867808213
+microglia,lowfrac,focal_markers,within donor,gain: +sq minus additive,H20.33.012,-0.01037211430233076,0.12396628682075507
+microglia,lowfrac,focal_markers,within donor,gain: +sq minus additive,H20.33.015,0.047734907434406976,0.06786270687872387
+microglia,lowfrac,focal_markers,within donor,gain: +sq minus additive,H20.33.025,-0.9132797346948642,2.0175444991526787
+microglia,lowfrac,focal_markers,within donor,gain: +sq minus additive,H20.33.035,0.023984630849746447,0.08851837049738091
+microglia,lowfrac,focal_markers,within donor,gain: +sq minus additive,H20.33.040,-0.12428908083291534,0.40155209732302677
+microglia,lowfrac,focal_markers,within donor,gain: +sq minus additive,H20.33.044,0.0084213177050384,0.009225870687930873
+microglia,lowfrac,focal_markers,within donor,gain: +sq minus additive,H21.33.001,0.007405359474944362,0.2699402715613806
+microglia,lowfrac,focal_markers,within donor,gain: +sq minus additive,H21.33.005,0.018027418504725556,0.13863937299764414
+microglia,lowfrac,focal_markers,within donor,gain: +sq minus additive,H21.33.006,0.06720325496395918,0.22095827895053521
+microglia,lowfrac,focal_markers,within donor,gain: +sq minus additive,H21.33.011,0.02791754051180173,0.13913229218026443
+microglia,lowfrac,focal_markers,within donor,gain: +sq minus additive,H21.33.012,0.05309679516759436,0.21102838168359336
+microglia,lowfrac,focal_markers,within donor,gain: +sq minus additive,H21.33.013,0.04358270818004528,0.22876185752903672
+microglia,lowfrac,focal_markers,within donor,gain: +sq minus additive,H21.33.014,-0.22803549818579166,0.32939155166116363
+microglia,lowfrac,focal_markers,within donor,gain: +sq minus additive,H21.33.015,0.08245492915241148,0.09916282177606171
+microglia,lowfrac,focal_markers,within donor,gain: +sq minus additive,H21.33.016,0.1296757298770535,0.26919441685812046
+microglia,lowfrac,focal_markers,within donor,gain: +sq minus additive,H21.33.019,-0.11265776538391181,0.27476147800854356
+microglia,lowfrac,focal_markers,within donor,gain: +sq minus additive,H21.33.022,-0.011279682882081143,0.005757746042362544
+microglia,lowfrac,focal_markers,within donor,gain: +sq minus additive,H21.33.023,-0.0013264450434544717,0.05892745433538421
+microglia,lowfrac,focal_markers,within donor,gain: +sq minus additive,H21.33.025,0.0050641222717742185,0.011799876290537676
+microglia,lowfrac,focal_markers,within donor,gain: +sq minus additive,H21.33.028,-0.4023975450015733,0.922866045675073
+microglia,lowfrac,focal_markers,within donor,gain: +sq minus additive,H21.33.031,0.33805582215727725,0.8511409515122488
+microglia,lowfrac,focal_markers,within donor,gain: +sq minus additive,H21.33.032,0.3479607899619337,0.43326803003921466
+microglia,lowfrac,focal_markers,within donor,gain: +sq minus additive,H21.33.038,-0.07247979684824521,0.06931465665559257
+microglia,lowfrac,focal_markers,within donor,gain: +sq minus additive,H21.33.040,-0.10634668252440704,0.6752760537433822
+microglia,lowfrac,focal_markers,LODO,gain: +sq+pairs minus +sq,H20.33.001,0.026050571442820747,
+microglia,lowfrac,focal_markers,LODO,gain: +sq+pairs minus +sq,H20.33.004,0.007431998669701345,
+microglia,lowfrac,focal_markers,LODO,gain: +sq+pairs minus +sq,H20.33.012,0.23026143134552401,
+microglia,lowfrac,focal_markers,LODO,gain: +sq+pairs minus +sq,H20.33.015,-0.06221531214437889,
+microglia,lowfrac,focal_markers,LODO,gain: +sq+pairs minus +sq,H20.33.025,-0.0784984891894398,
+microglia,lowfrac,focal_markers,LODO,gain: +sq+pairs minus +sq,H20.33.035,0.018611086429975998,
+microglia,lowfrac,focal_markers,LODO,gain: +sq+pairs minus +sq,H20.33.040,0.0685191960905176,
+microglia,lowfrac,focal_markers,LODO,gain: +sq+pairs minus +sq,H20.33.044,0.09403163643273926,
+microglia,lowfrac,focal_markers,LODO,gain: +sq+pairs minus +sq,H21.33.001,0.00983558975232468,
+microglia,lowfrac,focal_markers,LODO,gain: +sq+pairs minus +sq,H21.33.005,-0.1197811424466666,
+microglia,lowfrac,focal_markers,LODO,gain: +sq+pairs minus +sq,H21.33.006,0.13686418726624483,
+microglia,lowfrac,focal_markers,LODO,gain: +sq+pairs minus +sq,H21.33.011,0.02797714001371595,
+microglia,lowfrac,focal_markers,LODO,gain: +sq+pairs minus +sq,H21.33.012,0.13875461325580865,
+microglia,lowfrac,focal_markers,LODO,gain: +sq+pairs minus +sq,H21.33.013,-0.668477636528618,
+microglia,lowfrac,focal_markers,LODO,gain: +sq+pairs minus +sq,H21.33.014,-0.11388979678792388,
+microglia,lowfrac,focal_markers,LODO,gain: +sq+pairs minus +sq,H21.33.015,0.13502456907823354,
+microglia,lowfrac,focal_markers,LODO,gain: +sq+pairs minus +sq,H21.33.016,-0.15588397452526673,
+microglia,lowfrac,focal_markers,LODO,gain: +sq+pairs minus +sq,H21.33.019,0.08050089728093734,
+microglia,lowfrac,focal_markers,LODO,gain: +sq+pairs minus +sq,H21.33.021,-2.956632910657004,
+microglia,lowfrac,focal_markers,LODO,gain: +sq+pairs minus +sq,H21.33.022,-0.05600567211115215,
+microglia,lowfrac,focal_markers,LODO,gain: +sq+pairs minus +sq,H21.33.023,-0.006993138067926674,
+microglia,lowfrac,focal_markers,LODO,gain: +sq+pairs minus +sq,H21.33.025,-0.036010101276946704,
+microglia,lowfrac,focal_markers,LODO,gain: +sq+pairs minus +sq,H21.33.028,0.3309432193363562,
+microglia,lowfrac,focal_markers,LODO,gain: +sq+pairs minus +sq,H21.33.031,-0.14342384084521637,
+microglia,lowfrac,focal_markers,LODO,gain: +sq+pairs minus +sq,H21.33.032,-0.11606113351036546,
+microglia,lowfrac,focal_markers,LODO,gain: +sq+pairs minus +sq,H21.33.038,-0.0495624488798202,
+microglia,lowfrac,focal_markers,LODO,gain: +sq+pairs minus +sq,H21.33.040,0.26480189968601203,
+microglia,lowfrac,focal_markers,LODO,gain: +sq minus additive,H20.33.001,-0.0008583756430460276,
+microglia,lowfrac,focal_markers,LODO,gain: +sq minus additive,H20.33.004,0.02263864428986928,
+microglia,lowfrac,focal_markers,LODO,gain: +sq minus additive,H20.33.012,-0.18541158952613634,
+microglia,lowfrac,focal_markers,LODO,gain: +sq minus additive,H20.33.015,0.03614766525527599,
+microglia,lowfrac,focal_markers,LODO,gain: +sq minus additive,H20.33.025,0.06596239771426607,
+microglia,lowfrac,focal_markers,LODO,gain: +sq minus additive,H20.33.035,0.030609609325612297,
+microglia,lowfrac,focal_markers,LODO,gain: +sq minus additive,H20.33.040,-0.11173790712017356,
+microglia,lowfrac,focal_markers,LODO,gain: +sq minus additive,H20.33.044,-0.0019058277898202913,
+microglia,lowfrac,focal_markers,LODO,gain: +sq minus additive,H21.33.001,-0.015656270788969362,
+microglia,lowfrac,focal_markers,LODO,gain: +sq minus additive,H21.33.005,0.1037992823705367,
+microglia,lowfrac,focal_markers,LODO,gain: +sq minus additive,H21.33.006,-0.16712370567360857,
+microglia,lowfrac,focal_markers,LODO,gain: +sq minus additive,H21.33.011,-0.00648575523002505,
+microglia,lowfrac,focal_markers,LODO,gain: +sq minus additive,H21.33.012,-0.03231933289476965,
+microglia,lowfrac,focal_markers,LODO,gain: +sq minus additive,H21.33.013,0.0790618546097801,
+microglia,lowfrac,focal_markers,LODO,gain: +sq minus additive,H21.33.014,-0.1565519911991795,
+microglia,lowfrac,focal_markers,LODO,gain: +sq minus additive,H21.33.015,-0.1303252775087844,
+microglia,lowfrac,focal_markers,LODO,gain: +sq minus additive,H21.33.016,0.07271269967292845,
+microglia,lowfrac,focal_markers,LODO,gain: +sq minus additive,H21.33.019,-0.14907406024975745,
+microglia,lowfrac,focal_markers,LODO,gain: +sq minus additive,H21.33.021,-0.01819729871557829,
+microglia,lowfrac,focal_markers,LODO,gain: +sq minus additive,H21.33.022,0.010428618021157687,
+microglia,lowfrac,focal_markers,LODO,gain: +sq minus additive,H21.33.023,0.00017873553484015758,
+microglia,lowfrac,focal_markers,LODO,gain: +sq minus additive,H21.33.025,-0.02897462858001254,
+microglia,lowfrac,focal_markers,LODO,gain: +sq minus additive,H21.33.028,0.098769708764743,
+microglia,lowfrac,focal_markers,LODO,gain: +sq minus additive,H21.33.031,0.02334121003439346,
+microglia,lowfrac,focal_markers,LODO,gain: +sq minus additive,H21.33.032,0.06002676286696895,
+microglia,lowfrac,focal_markers,LODO,gain: +sq minus additive,H21.33.038,0.13460016819863174,
+microglia,lowfrac,focal_markers,LODO,gain: +sq minus additive,H21.33.040,-0.17866415283526926,
+microglia,lowfrac,other_markers,within donor,gain: +sq+pairs minus +sq,H20.33.001,0.014182367416874841,0.004097848534787148
+microglia,lowfrac,other_markers,within donor,gain: +sq+pairs minus +sq,H20.33.004,0.0038930564757539976,0.002201859510341151
+microglia,lowfrac,other_markers,within donor,gain: +sq+pairs minus +sq,H20.33.012,-0.024374004333908017,0.015021465003963537
+microglia,lowfrac,other_markers,within donor,gain: +sq+pairs minus +sq,H20.33.015,-0.00926509138331677,0.01386886723750214
+microglia,lowfrac,other_markers,within donor,gain: +sq+pairs minus +sq,H20.33.025,-0.06577341554382388,0.037446221475666785
+microglia,lowfrac,other_markers,within donor,gain: +sq+pairs minus +sq,H20.33.035,-0.0043776827864023815,0.004356131381485398
+microglia,lowfrac,other_markers,within donor,gain: +sq+pairs minus +sq,H20.33.040,-0.015518199852383452,0.012157253038530285
+microglia,lowfrac,other_markers,within donor,gain: +sq+pairs minus +sq,H20.33.044,-0.021269165356768927,0.04816907452727553
+microglia,lowfrac,other_markers,within donor,gain: +sq+pairs minus +sq,H21.33.001,-0.018497361519851374,0.024406690339864312
+microglia,lowfrac,other_markers,within donor,gain: +sq+pairs minus +sq,H21.33.005,-0.18826387671480505,0.16165237386953157
+microglia,lowfrac,other_markers,within donor,gain: +sq+pairs minus +sq,H21.33.006,-0.053332317900466775,0.050284410114991115
+microglia,lowfrac,other_markers,within donor,gain: +sq+pairs minus +sq,H21.33.011,-0.004041764724280084,0.0022583633052850206
+microglia,lowfrac,other_markers,within donor,gain: +sq+pairs minus +sq,H21.33.012,-0.0034912152489816606,0.005236375146910877
+microglia,lowfrac,other_markers,within donor,gain: +sq+pairs minus +sq,H21.33.013,-0.09265006029146194,0.0915335248123634
+microglia,lowfrac,other_markers,within donor,gain: +sq+pairs minus +sq,H21.33.014,-0.00793289918180018,0.008508308307021784
+microglia,lowfrac,other_markers,within donor,gain: +sq+pairs minus +sq,H21.33.015,0.0008675062416241275,0.0019027250886952288
+microglia,lowfrac,other_markers,within donor,gain: +sq+pairs minus +sq,H21.33.016,-0.01764596614974767,0.012796535542912747
+microglia,lowfrac,other_markers,within donor,gain: +sq+pairs minus +sq,H21.33.019,0.0067684267615637506,0.01582547785751303
+microglia,lowfrac,other_markers,within donor,gain: +sq+pairs minus +sq,H21.33.022,0.006488460410019714,0.014659526809184526
+microglia,lowfrac,other_markers,within donor,gain: +sq+pairs minus +sq,H21.33.023,-0.0021302689798361474,0.010755019209852877
+microglia,lowfrac,other_markers,within donor,gain: +sq+pairs minus +sq,H21.33.025,-0.012675156944838228,0.009539743827597563
+microglia,lowfrac,other_markers,within donor,gain: +sq+pairs minus +sq,H21.33.028,-0.12959277483050302,0.11492624734403394
+microglia,lowfrac,other_markers,within donor,gain: +sq+pairs minus +sq,H21.33.031,-0.011734540304243923,0.017736695549535986
+microglia,lowfrac,other_markers,within donor,gain: +sq+pairs minus +sq,H21.33.032,0.02368592706199113,0.04079501852275749
+microglia,lowfrac,other_markers,within donor,gain: +sq+pairs minus +sq,H21.33.038,0.019533623566527214,0.133626190487418
+microglia,lowfrac,other_markers,within donor,gain: +sq+pairs minus +sq,H21.33.040,-0.009967256069365549,0.01793058290195203
+microglia,lowfrac,other_markers,within donor,gain: +sq minus additive,H20.33.001,0.008375808587061995,0.012234549265384545
+microglia,lowfrac,other_markers,within donor,gain: +sq minus additive,H20.33.004,0.010650195927036421,0.00969001107065882
+microglia,lowfrac,other_markers,within donor,gain: +sq minus additive,H20.33.012,0.005060792757385357,0.012467389746243675
+microglia,lowfrac,other_markers,within donor,gain: +sq minus additive,H20.33.015,0.018641357890625265,0.007824680520074855
+microglia,lowfrac,other_markers,within donor,gain: +sq minus additive,H20.33.025,-0.0037255032653507048,0.023428036303256183
+microglia,lowfrac,other_markers,within donor,gain: +sq minus additive,H20.33.035,0.010900526921689746,0.01482976940022718
+microglia,lowfrac,other_markers,within donor,gain: +sq minus additive,H20.33.040,0.019759591667913412,0.017451792434149405
+microglia,lowfrac,other_markers,within donor,gain: +sq minus additive,H20.33.044,0.052359325751447416,0.07833468565972453
+microglia,lowfrac,other_markers,within donor,gain: +sq minus additive,H21.33.001,0.023075149463080313,0.026687147121009402
+microglia,lowfrac,other_markers,within donor,gain: +sq minus additive,H21.33.005,0.04888638364121345,0.08671732910077624
+microglia,lowfrac,other_markers,within donor,gain: +sq minus additive,H21.33.006,-0.045241108262526586,0.04085565304723396
+microglia,lowfrac,other_markers,within donor,gain: +sq minus additive,H21.33.011,0.007231186099248443,0.0017630348935442483
+microglia,lowfrac,other_markers,within donor,gain: +sq minus additive,H21.33.012,0.01723534220273426,0.014639018789271117
+microglia,lowfrac,other_markers,within donor,gain: +sq minus additive,H21.33.013,0.026808804134465403,0.03888854986974587
+microglia,lowfrac,other_markers,within donor,gain: +sq minus additive,H21.33.014,0.02799081533472947,0.03633377460169848
+microglia,lowfrac,other_markers,within donor,gain: +sq minus additive,H21.33.015,0.011141926311749817,0.0068251651546577755
+microglia,lowfrac,other_markers,within donor,gain: +sq minus additive,H21.33.016,0.03455287998846224,0.02004727654878833
+microglia,lowfrac,other_markers,within donor,gain: +sq minus additive,H21.33.019,0.08493325539774577,0.09825633452270165
+microglia,lowfrac,other_markers,within donor,gain: +sq minus additive,H21.33.022,0.022992222333452217,0.013911375739996793
+microglia,lowfrac,other_markers,within donor,gain: +sq minus additive,H21.33.023,-0.0034506176028121782,0.014148778392301511
+microglia,lowfrac,other_markers,within donor,gain: +sq minus additive,H21.33.025,0.01148185079088826,0.0018628721394932136
+microglia,lowfrac,other_markers,within donor,gain: +sq minus additive,H21.33.028,0.0036492831699708184,0.05667105082340415
+microglia,lowfrac,other_markers,within donor,gain: +sq minus additive,H21.33.031,-0.01101511133065336,0.04486912059134997
+microglia,lowfrac,other_markers,within donor,gain: +sq minus additive,H21.33.032,-0.00010846303135680913,0.016611569806140536
+microglia,lowfrac,other_markers,within donor,gain: +sq minus additive,H21.33.038,0.05695964809282261,0.15701798137476494
+microglia,lowfrac,other_markers,within donor,gain: +sq minus additive,H21.33.040,0.007750423028668685,0.013974485071830746
+microglia,lowfrac,other_markers,LODO,gain: +sq+pairs minus +sq,H20.33.001,0.00919290737026468,
+microglia,lowfrac,other_markers,LODO,gain: +sq+pairs minus +sq,H20.33.004,0.004440038181560468,
+microglia,lowfrac,other_markers,LODO,gain: +sq+pairs minus +sq,H20.33.012,-0.003210073587109452,
+microglia,lowfrac,other_markers,LODO,gain: +sq+pairs minus +sq,H20.33.015,0.00992339301623879,
+microglia,lowfrac,other_markers,LODO,gain: +sq+pairs minus +sq,H20.33.025,-0.004904574568207032,
+microglia,lowfrac,other_markers,LODO,gain: +sq+pairs minus +sq,H20.33.035,0.01175852382085596,
+microglia,lowfrac,other_markers,LODO,gain: +sq+pairs minus +sq,H20.33.040,0.0023970377282818145,
+microglia,lowfrac,other_markers,LODO,gain: +sq+pairs minus +sq,H20.33.044,0.004521561432749177,
+microglia,lowfrac,other_markers,LODO,gain: +sq+pairs minus +sq,H21.33.001,0.023290593253543435,
+microglia,lowfrac,other_markers,LODO,gain: +sq+pairs minus +sq,H21.33.005,-0.0032414933063633633,
+microglia,lowfrac,other_markers,LODO,gain: +sq+pairs minus +sq,H21.33.006,0.011802169154533138,
+microglia,lowfrac,other_markers,LODO,gain: +sq+pairs minus +sq,H21.33.011,0.0017886572767411568,
+microglia,lowfrac,other_markers,LODO,gain: +sq+pairs minus +sq,H21.33.012,0.01135485409805681,
+microglia,lowfrac,other_markers,LODO,gain: +sq+pairs minus +sq,H21.33.013,0.023689160801567022,
+microglia,lowfrac,other_markers,LODO,gain: +sq+pairs minus +sq,H21.33.014,0.0040386842834010395,
+microglia,lowfrac,other_markers,LODO,gain: +sq+pairs minus +sq,H21.33.015,0.00734857725923399,
+microglia,lowfrac,other_markers,LODO,gain: +sq+pairs minus +sq,H21.33.016,0.00240461465726316,
+microglia,lowfrac,other_markers,LODO,gain: +sq+pairs minus +sq,H21.33.019,0.017034129433791456,
+microglia,lowfrac,other_markers,LODO,gain: +sq+pairs minus +sq,H21.33.021,-0.047361910819718744,
+microglia,lowfrac,other_markers,LODO,gain: +sq+pairs minus +sq,H21.33.022,0.006807971326722617,
+microglia,lowfrac,other_markers,LODO,gain: +sq+pairs minus +sq,H21.33.023,0.003545125525874493,
+microglia,lowfrac,other_markers,LODO,gain: +sq+pairs minus +sq,H21.33.025,-0.0004768196185628293,
+microglia,lowfrac,other_markers,LODO,gain: +sq+pairs minus +sq,H21.33.028,0.01539532544992861,
+microglia,lowfrac,other_markers,LODO,gain: +sq+pairs minus +sq,H21.33.031,0.007537023026813028,
+microglia,lowfrac,other_markers,LODO,gain: +sq+pairs minus +sq,H21.33.032,-0.008614508430369483,
+microglia,lowfrac,other_markers,LODO,gain: +sq+pairs minus +sq,H21.33.038,-0.003154849434578777,
+microglia,lowfrac,other_markers,LODO,gain: +sq+pairs minus +sq,H21.33.040,0.007707777859219611,
+microglia,lowfrac,other_markers,LODO,gain: +sq minus additive,H20.33.001,0.02167306668133817,
+microglia,lowfrac,other_markers,LODO,gain: +sq minus additive,H20.33.004,0.005387835387926865,
+microglia,lowfrac,other_markers,LODO,gain: +sq minus additive,H20.33.012,-0.01403818031970272,
+microglia,lowfrac,other_markers,LODO,gain: +sq minus additive,H20.33.015,0.04552286023507279,
+microglia,lowfrac,other_markers,LODO,gain: +sq minus additive,H20.33.025,0.021490198169757946,
+microglia,lowfrac,other_markers,LODO,gain: +sq minus additive,H20.33.035,-0.00682866700313689,
+microglia,lowfrac,other_markers,LODO,gain: +sq minus additive,H20.33.040,0.026631082688021612,
+microglia,lowfrac,other_markers,LODO,gain: +sq minus additive,H20.33.044,0.026556262891746618,
+microglia,lowfrac,other_markers,LODO,gain: +sq minus additive,H21.33.001,0.01676221700106928,
+microglia,lowfrac,other_markers,LODO,gain: +sq minus additive,H21.33.005,0.04011375144282714,
+microglia,lowfrac,other_markers,LODO,gain: +sq minus additive,H21.33.006,0.004019071758198711,
+microglia,lowfrac,other_markers,LODO,gain: +sq minus additive,H21.33.011,0.007582473807421275,
+microglia,lowfrac,other_markers,LODO,gain: +sq minus additive,H21.33.012,0.01740282155398143,
+microglia,lowfrac,other_markers,LODO,gain: +sq minus additive,H21.33.013,-0.01593019080091085,
+microglia,lowfrac,other_markers,LODO,gain: +sq minus additive,H21.33.014,0.01368671730263138,
+microglia,lowfrac,other_markers,LODO,gain: +sq minus additive,H21.33.015,0.02625283745200535,
+microglia,lowfrac,other_markers,LODO,gain: +sq minus additive,H21.33.016,0.03805685964375294,
+microglia,lowfrac,other_markers,LODO,gain: +sq minus additive,H21.33.019,0.040440316486810124,
+microglia,lowfrac,other_markers,LODO,gain: +sq minus additive,H21.33.021,0.012586154970085417,
+microglia,lowfrac,other_markers,LODO,gain: +sq minus additive,H21.33.022,0.02820084921893229,
+microglia,lowfrac,other_markers,LODO,gain: +sq minus additive,H21.33.023,0.012147425324020134,
+microglia,lowfrac,other_markers,LODO,gain: +sq minus additive,H21.33.025,-0.01685571726495738,
+microglia,lowfrac,other_markers,LODO,gain: +sq minus additive,H21.33.028,-0.0036047400490948345,
+microglia,lowfrac,other_markers,LODO,gain: +sq minus additive,H21.33.031,-0.007388655087902096,
+microglia,lowfrac,other_markers,LODO,gain: +sq minus additive,H21.33.032,-0.021989763955835295,
+microglia,lowfrac,other_markers,LODO,gain: +sq minus additive,H21.33.038,0.0028373859841095417,
+microglia,lowfrac,other_markers,LODO,gain: +sq minus additive,H21.33.040,-0.02068414163748966,
+neurons,avgcomp,all140,within donor,gain: +sq+pairs minus +sq,H20.33.001,-0.013665807117696271,0.00866297483770706
+neurons,avgcomp,all140,within donor,gain: +sq+pairs minus +sq,H20.33.004,-0.0031080977544326593,0.013178933938975047
+neurons,avgcomp,all140,within donor,gain: +sq+pairs minus +sq,H20.33.012,-0.008600063000370639,0.016949743619622155
+neurons,avgcomp,all140,within donor,gain: +sq+pairs minus +sq,H20.33.015,-0.026989216983311692,0.02616478953064502
+neurons,avgcomp,all140,within donor,gain: +sq+pairs minus +sq,H20.33.025,-0.0152672883860141,0.02338710266549073
+neurons,avgcomp,all140,within donor,gain: +sq+pairs minus +sq,H20.33.035,-0.031347414758807535,0.019636897875400343
+neurons,avgcomp,all140,within donor,gain: +sq+pairs minus +sq,H20.33.040,-0.006382534182025834,0.004608216785640669
+neurons,avgcomp,all140,within donor,gain: +sq+pairs minus +sq,H20.33.044,0.018845256902490393,0.021826452322233923
+neurons,avgcomp,all140,within donor,gain: +sq+pairs minus +sq,H21.33.001,-0.012699202608415394,0.013718012098780385
+neurons,avgcomp,all140,within donor,gain: +sq+pairs minus +sq,H21.33.005,-0.048900504832831704,0.030768100169716216
+neurons,avgcomp,all140,within donor,gain: +sq+pairs minus +sq,H21.33.006,-0.008799733165659518,0.015381080210991918
+neurons,avgcomp,all140,within donor,gain: +sq+pairs minus +sq,H21.33.011,0.0047125203520397285,0.007987671613068459
+neurons,avgcomp,all140,within donor,gain: +sq+pairs minus +sq,H21.33.012,-0.019432469218834347,0.024540182543463955
+neurons,avgcomp,all140,within donor,gain: +sq+pairs minus +sq,H21.33.013,-0.011077670010477547,0.019721728864198013
+neurons,avgcomp,all140,within donor,gain: +sq+pairs minus +sq,H21.33.014,-0.011029887563871243,0.015594300026589453
+neurons,avgcomp,all140,within donor,gain: +sq+pairs minus +sq,H21.33.015,-0.0006809139724435198,0.00934508626705831
+neurons,avgcomp,all140,within donor,gain: +sq+pairs minus +sq,H21.33.016,0.009700250986061532,0.026988716646801726
+neurons,avgcomp,all140,within donor,gain: +sq+pairs minus +sq,H21.33.019,-0.01513061288995643,0.016439343241875327
+neurons,avgcomp,all140,within donor,gain: +sq+pairs minus +sq,H21.33.021,-0.0007673564389460985,0.030659003590643066
+neurons,avgcomp,all140,within donor,gain: +sq+pairs minus +sq,H21.33.022,-0.008492008410452945,0.00630997872088923
+neurons,avgcomp,all140,within donor,gain: +sq+pairs minus +sq,H21.33.023,-0.03221005114545039,0.023305919452874812
+neurons,avgcomp,all140,within donor,gain: +sq+pairs minus +sq,H21.33.025,0.020914127067065635,0.011583674516192948
+neurons,avgcomp,all140,within donor,gain: +sq+pairs minus +sq,H21.33.028,-0.02772565565151397,0.08055393981908039
+neurons,avgcomp,all140,within donor,gain: +sq+pairs minus +sq,H21.33.031,-0.0054054320729017835,0.01001496004886563
+neurons,avgcomp,all140,within donor,gain: +sq+pairs minus +sq,H21.33.032,-0.003047262552245966,0.024203966168711847
+neurons,avgcomp,all140,within donor,gain: +sq+pairs minus +sq,H21.33.038,-0.029164244692422958,0.0180195415549915
+neurons,avgcomp,all140,within donor,gain: +sq+pairs minus +sq,H21.33.040,0.003064528897653851,0.010204982443431727
+neurons,avgcomp,all140,within donor,gain: +sq minus additive,H20.33.001,0.004977722281306773,0.05141907388891807
+neurons,avgcomp,all140,within donor,gain: +sq minus additive,H20.33.004,0.03603920548482198,0.019537309128983053
+neurons,avgcomp,all140,within donor,gain: +sq minus additive,H20.33.012,0.0063605084039053406,0.02387159602041243
+neurons,avgcomp,all140,within donor,gain: +sq minus additive,H20.33.015,-0.009336034523350856,0.04593828591999739
+neurons,avgcomp,all140,within donor,gain: +sq minus additive,H20.33.025,0.020348762597649284,0.02764197847555758
+neurons,avgcomp,all140,within donor,gain: +sq minus additive,H20.33.035,0.02395989704365098,0.09606059083815237
+neurons,avgcomp,all140,within donor,gain: +sq minus additive,H20.33.040,0.04917610461325084,0.03273095476944605
+neurons,avgcomp,all140,within donor,gain: +sq minus additive,H20.33.044,0.01592190314750974,0.03123386522664091
+neurons,avgcomp,all140,within donor,gain: +sq minus additive,H21.33.001,0.023245408725563577,0.03614466773437618
+neurons,avgcomp,all140,within donor,gain: +sq minus additive,H21.33.005,0.013788958287126452,0.05887017357475814
+neurons,avgcomp,all140,within donor,gain: +sq minus additive,H21.33.006,0.05619546922966778,0.0345640792882915
+neurons,avgcomp,all140,within donor,gain: +sq minus additive,H21.33.011,0.016639475326259312,0.011964821242062723
+neurons,avgcomp,all140,within donor,gain: +sq minus additive,H21.33.012,0.04391011513718657,0.02744904602389638
+neurons,avgcomp,all140,within donor,gain: +sq minus additive,H21.33.013,0.04336979490697068,0.030631132812462054
+neurons,avgcomp,all140,within donor,gain: +sq minus additive,H21.33.014,0.007508381975122269,0.045639358423736
+neurons,avgcomp,all140,within donor,gain: +sq minus additive,H21.33.015,0.0638939438531525,0.04249132600715021
+neurons,avgcomp,all140,within donor,gain: +sq minus additive,H21.33.016,0.034181323988881074,0.044147052378130325
+neurons,avgcomp,all140,within donor,gain: +sq minus additive,H21.33.019,0.053912128820645444,0.055782433074730284
+neurons,avgcomp,all140,within donor,gain: +sq minus additive,H21.33.021,0.06664798624497492,0.047631750923686926
+neurons,avgcomp,all140,within donor,gain: +sq minus additive,H21.33.022,0.05195844966350349,0.038827162137247496
+neurons,avgcomp,all140,within donor,gain: +sq minus additive,H21.33.023,-0.03808966303176353,0.07324321886458932
+neurons,avgcomp,all140,within donor,gain: +sq minus additive,H21.33.025,0.010323617976245592,0.009860540969874659
+neurons,avgcomp,all140,within donor,gain: +sq minus additive,H21.33.028,0.014567415945677897,0.031747124093145895
+neurons,avgcomp,all140,within donor,gain: +sq minus additive,H21.33.031,0.01971530870966487,0.011070944877742012
+neurons,avgcomp,all140,within donor,gain: +sq minus additive,H21.33.032,0.030902365743078475,0.03489269894259682
+neurons,avgcomp,all140,within donor,gain: +sq minus additive,H21.33.038,0.025874554241503755,0.054386531720549004
+neurons,avgcomp,all140,within donor,gain: +sq minus additive,H21.33.040,0.0065461048910795405,0.030891558675689167
+neurons,avgcomp,all140,LODO,gain: +sq+pairs minus +sq,H20.33.001,-0.0013295347432108473,
+neurons,avgcomp,all140,LODO,gain: +sq+pairs minus +sq,H20.33.004,0.00995544519774405,
+neurons,avgcomp,all140,LODO,gain: +sq+pairs minus +sq,H20.33.012,0.012252525391820868,
+neurons,avgcomp,all140,LODO,gain: +sq+pairs minus +sq,H20.33.015,-0.002966124951241378,
+neurons,avgcomp,all140,LODO,gain: +sq+pairs minus +sq,H20.33.025,0.015893297503137838,
+neurons,avgcomp,all140,LODO,gain: +sq+pairs minus +sq,H20.33.035,0.00917390001356555,
+neurons,avgcomp,all140,LODO,gain: +sq+pairs minus +sq,H20.33.040,0.020316635213254775,
+neurons,avgcomp,all140,LODO,gain: +sq+pairs minus +sq,H20.33.044,0.021967600784543517,
+neurons,avgcomp,all140,LODO,gain: +sq+pairs minus +sq,H21.33.001,0.016227537120194868,
+neurons,avgcomp,all140,LODO,gain: +sq+pairs minus +sq,H21.33.005,-0.010637931084687802,
+neurons,avgcomp,all140,LODO,gain: +sq+pairs minus +sq,H21.33.006,0.0014083029263165514,
+neurons,avgcomp,all140,LODO,gain: +sq+pairs minus +sq,H21.33.011,0.006801184370914037,
+neurons,avgcomp,all140,LODO,gain: +sq+pairs minus +sq,H21.33.012,0.003614888093493196,
+neurons,avgcomp,all140,LODO,gain: +sq+pairs minus +sq,H21.33.013,-0.011931525675086041,
+neurons,avgcomp,all140,LODO,gain: +sq+pairs minus +sq,H21.33.014,0.011732293477858646,
+neurons,avgcomp,all140,LODO,gain: +sq+pairs minus +sq,H21.33.015,0.02085395564017334,
+neurons,avgcomp,all140,LODO,gain: +sq+pairs minus +sq,H21.33.016,0.019743129150708638,
+neurons,avgcomp,all140,LODO,gain: +sq+pairs minus +sq,H21.33.019,0.023617015726539625,
+neurons,avgcomp,all140,LODO,gain: +sq+pairs minus +sq,H21.33.021,0.008942928210407985,
+neurons,avgcomp,all140,LODO,gain: +sq+pairs minus +sq,H21.33.022,0.010860569575164791,
+neurons,avgcomp,all140,LODO,gain: +sq+pairs minus +sq,H21.33.023,0.006978219989659973,
+neurons,avgcomp,all140,LODO,gain: +sq+pairs minus +sq,H21.33.025,0.004601652449447657,
+neurons,avgcomp,all140,LODO,gain: +sq+pairs minus +sq,H21.33.028,0.027483457686130253,
+neurons,avgcomp,all140,LODO,gain: +sq+pairs minus +sq,H21.33.031,0.01902743252925443,
+neurons,avgcomp,all140,LODO,gain: +sq+pairs minus +sq,H21.33.032,0.004994971014199767,
+neurons,avgcomp,all140,LODO,gain: +sq+pairs minus +sq,H21.33.038,0.010642998171862983,
+neurons,avgcomp,all140,LODO,gain: +sq+pairs minus +sq,H21.33.040,0.015348456587584769,
+neurons,avgcomp,all140,LODO,gain: +sq minus additive,H20.33.001,0.03553751190389509,
+neurons,avgcomp,all140,LODO,gain: +sq minus additive,H20.33.004,0.03904376336956583,
+neurons,avgcomp,all140,LODO,gain: +sq minus additive,H20.33.012,-0.02663001852133695,
+neurons,avgcomp,all140,LODO,gain: +sq minus additive,H20.33.015,0.035192014475739164,
+neurons,avgcomp,all140,LODO,gain: +sq minus additive,H20.33.025,0.06902189369189915,
+neurons,avgcomp,all140,LODO,gain: +sq minus additive,H20.33.035,0.021837284354253472,
+neurons,avgcomp,all140,LODO,gain: +sq minus additive,H20.33.040,0.0170841294335613,
+neurons,avgcomp,all140,LODO,gain: +sq minus additive,H20.33.044,0.05015245301762039,
+neurons,avgcomp,all140,LODO,gain: +sq minus additive,H21.33.001,0.09640453206233968,
+neurons,avgcomp,all140,LODO,gain: +sq minus additive,H21.33.005,0.0052942190743674455,
+neurons,avgcomp,all140,LODO,gain: +sq minus additive,H21.33.006,0.05604017090640667,
+neurons,avgcomp,all140,LODO,gain: +sq minus additive,H21.33.011,-0.005443245246309569,
+neurons,avgcomp,all140,LODO,gain: +sq minus additive,H21.33.012,0.027891719674628224,
+neurons,avgcomp,all140,LODO,gain: +sq minus additive,H21.33.013,0.05632983019517357,
+neurons,avgcomp,all140,LODO,gain: +sq minus additive,H21.33.014,0.048392187253739616,
+neurons,avgcomp,all140,LODO,gain: +sq minus additive,H21.33.015,0.03831874722321349,
+neurons,avgcomp,all140,LODO,gain: +sq minus additive,H21.33.016,0.02381871261782187,
+neurons,avgcomp,all140,LODO,gain: +sq minus additive,H21.33.019,0.07338886819911694,
+neurons,avgcomp,all140,LODO,gain: +sq minus additive,H21.33.021,-0.037042962220261044,
+neurons,avgcomp,all140,LODO,gain: +sq minus additive,H21.33.022,0.08208518675755383,
+neurons,avgcomp,all140,LODO,gain: +sq minus additive,H21.33.023,-0.027427855067937212,
+neurons,avgcomp,all140,LODO,gain: +sq minus additive,H21.33.025,-0.02899903586699004,
+neurons,avgcomp,all140,LODO,gain: +sq minus additive,H21.33.028,0.04970273432210348,
+neurons,avgcomp,all140,LODO,gain: +sq minus additive,H21.33.031,0.03807229054779426,
+neurons,avgcomp,all140,LODO,gain: +sq minus additive,H21.33.032,-0.009636490645132056,
+neurons,avgcomp,all140,LODO,gain: +sq minus additive,H21.33.038,-0.0029548398763163952,
+neurons,avgcomp,all140,LODO,gain: +sq minus additive,H21.33.040,0.018725629845776637,
+neurons,avgcomp,focal_markers,within donor,gain: +sq+pairs minus +sq,H20.33.001,-0.020108658806742286,0.014110972128897158
+neurons,avgcomp,focal_markers,within donor,gain: +sq+pairs minus +sq,H20.33.004,-0.006702727613697279,0.021335545694503737
+neurons,avgcomp,focal_markers,within donor,gain: +sq+pairs minus +sq,H20.33.012,-0.01964653279859041,0.0161093323527769
+neurons,avgcomp,focal_markers,within donor,gain: +sq+pairs minus +sq,H20.33.015,-0.030890016452185476,0.0601612068413478
+neurons,avgcomp,focal_markers,within donor,gain: +sq+pairs minus +sq,H20.33.025,-0.021738226368585245,0.02369101282191189
+neurons,avgcomp,focal_markers,within donor,gain: +sq+pairs minus +sq,H20.33.035,-0.0374645113350327,0.023267031905250892
+neurons,avgcomp,focal_markers,within donor,gain: +sq+pairs minus +sq,H20.33.040,5.4203627516624664e-05,0.010517027200696605
+neurons,avgcomp,focal_markers,within donor,gain: +sq+pairs minus +sq,H20.33.044,0.031722867350873374,0.033134548513689556
+neurons,avgcomp,focal_markers,within donor,gain: +sq+pairs minus +sq,H21.33.001,-0.013818368790827984,0.020369344253338438
+neurons,avgcomp,focal_markers,within donor,gain: +sq+pairs minus +sq,H21.33.005,-0.02211598567718176,0.05920483833064277
+neurons,avgcomp,focal_markers,within donor,gain: +sq+pairs minus +sq,H21.33.006,-0.007517641740783176,0.017016802022467414
+neurons,avgcomp,focal_markers,within donor,gain: +sq+pairs minus +sq,H21.33.011,0.0062849186747211405,0.016058553758356853
+neurons,avgcomp,focal_markers,within donor,gain: +sq+pairs minus +sq,H21.33.012,-0.02396193940057656,0.03922821899060636
+neurons,avgcomp,focal_markers,within donor,gain: +sq+pairs minus +sq,H21.33.013,-0.010274841972716997,0.01631003310552207
+neurons,avgcomp,focal_markers,within donor,gain: +sq+pairs minus +sq,H21.33.014,-0.015682386748869237,0.022630374026892986
+neurons,avgcomp,focal_markers,within donor,gain: +sq+pairs minus +sq,H21.33.015,-0.005579628653264335,0.006493606289428258
+neurons,avgcomp,focal_markers,within donor,gain: +sq+pairs minus +sq,H21.33.016,0.015569053619570505,0.03570909392040698
+neurons,avgcomp,focal_markers,within donor,gain: +sq+pairs minus +sq,H21.33.019,-0.01882103517580269,0.013027002584694707
+neurons,avgcomp,focal_markers,within donor,gain: +sq+pairs minus +sq,H21.33.021,-0.0027305059416438127,0.039732309716292664
+neurons,avgcomp,focal_markers,within donor,gain: +sq+pairs minus +sq,H21.33.022,-0.007661154861019925,0.009301465190915764
+neurons,avgcomp,focal_markers,within donor,gain: +sq+pairs minus +sq,H21.33.023,-0.03233692253837095,0.03366004743508595
+neurons,avgcomp,focal_markers,within donor,gain: +sq+pairs minus +sq,H21.33.025,0.032742736456963906,0.02493751146343727
+neurons,avgcomp,focal_markers,within donor,gain: +sq+pairs minus +sq,H21.33.028,-0.028458237078966553,0.0960554803150759
+neurons,avgcomp,focal_markers,within donor,gain: +sq+pairs minus +sq,H21.33.031,-0.005039577063467693,0.013903573126817401
+neurons,avgcomp,focal_markers,within donor,gain: +sq+pairs minus +sq,H21.33.032,-0.0028972430286802187,0.013058719020775727
+neurons,avgcomp,focal_markers,within donor,gain: +sq+pairs minus +sq,H21.33.038,-0.03220828754457283,0.019337063487274708
+neurons,avgcomp,focal_markers,within donor,gain: +sq+pairs minus +sq,H21.33.040,-0.0011221847809683716,0.010034874310165722
+neurons,avgcomp,focal_markers,within donor,gain: +sq minus additive,H20.33.001,0.004222780719432606,0.08107337166333639
+neurons,avgcomp,focal_markers,within donor,gain: +sq minus additive,H20.33.004,0.03433273218277377,0.02615288511397545
+neurons,avgcomp,focal_markers,within donor,gain: +sq minus additive,H20.33.012,0.007280510637553084,0.02563941778214371
+neurons,avgcomp,focal_markers,within donor,gain: +sq minus additive,H20.33.015,-0.0011303356660399277,0.04735101932744268
+neurons,avgcomp,focal_markers,within donor,gain: +sq minus additive,H20.33.025,0.015942536831326626,0.028282696320579066
+neurons,avgcomp,focal_markers,within donor,gain: +sq minus additive,H20.33.035,0.011173404345071969,0.09405875365052227
+neurons,avgcomp,focal_markers,within donor,gain: +sq minus additive,H20.33.040,0.036016333398973144,0.023205589111355108
+neurons,avgcomp,focal_markers,within donor,gain: +sq minus additive,H20.33.044,0.018284284618133695,0.033549153143792164
+neurons,avgcomp,focal_markers,within donor,gain: +sq minus additive,H21.33.001,0.028062306961130545,0.03163059062609887
+neurons,avgcomp,focal_markers,within donor,gain: +sq minus additive,H21.33.005,0.0032684396644739877,0.05586434637800812
+neurons,avgcomp,focal_markers,within donor,gain: +sq minus additive,H21.33.006,0.054224509095188056,0.04156662294589844
+neurons,avgcomp,focal_markers,within donor,gain: +sq minus additive,H21.33.011,0.024068648693260197,0.015061703816699376
+neurons,avgcomp,focal_markers,within donor,gain: +sq minus additive,H21.33.012,0.04500641613572509,0.03557983570986433
+neurons,avgcomp,focal_markers,within donor,gain: +sq minus additive,H21.33.013,0.035220262219379794,0.03175170138714231
+neurons,avgcomp,focal_markers,within donor,gain: +sq minus additive,H21.33.014,0.012946806639649311,0.03418241863903846
+neurons,avgcomp,focal_markers,within donor,gain: +sq minus additive,H21.33.015,0.044331011310814405,0.02877132750144768
+neurons,avgcomp,focal_markers,within donor,gain: +sq minus additive,H21.33.016,0.025729628455193776,0.04367390455283542
+neurons,avgcomp,focal_markers,within donor,gain: +sq minus additive,H21.33.019,0.04732324023604728,0.018321938390214444
+neurons,avgcomp,focal_markers,within donor,gain: +sq minus additive,H21.33.021,0.0690379332878901,0.09029136270151986
+neurons,avgcomp,focal_markers,within donor,gain: +sq minus additive,H21.33.022,0.04438299231141296,0.038765625435914254
+neurons,avgcomp,focal_markers,within donor,gain: +sq minus additive,H21.33.023,-0.040315817290903944,0.08276348651015109
+neurons,avgcomp,focal_markers,within donor,gain: +sq minus additive,H21.33.025,0.004338347068902237,0.019778111346850973
+neurons,avgcomp,focal_markers,within donor,gain: +sq minus additive,H21.33.028,0.003575614695787044,0.08679853436678396
+neurons,avgcomp,focal_markers,within donor,gain: +sq minus additive,H21.33.031,0.02618550690319532,0.01175650956198882
+neurons,avgcomp,focal_markers,within donor,gain: +sq minus additive,H21.33.032,0.016509170040859056,0.03081946909461246
+neurons,avgcomp,focal_markers,within donor,gain: +sq minus additive,H21.33.038,0.026444899526499643,0.04692578303874467
+neurons,avgcomp,focal_markers,within donor,gain: +sq minus additive,H21.33.040,0.010129515837640657,0.03558141742421528
+neurons,avgcomp,focal_markers,LODO,gain: +sq+pairs minus +sq,H20.33.001,-0.0016348018014331611,
+neurons,avgcomp,focal_markers,LODO,gain: +sq+pairs minus +sq,H20.33.004,0.013043883068974083,
+neurons,avgcomp,focal_markers,LODO,gain: +sq+pairs minus +sq,H20.33.012,0.010126250597939146,
+neurons,avgcomp,focal_markers,LODO,gain: +sq+pairs minus +sq,H20.33.015,-0.007198266906137563,
+neurons,avgcomp,focal_markers,LODO,gain: +sq+pairs minus +sq,H20.33.025,0.009533235729789147,
+neurons,avgcomp,focal_markers,LODO,gain: +sq+pairs minus +sq,H20.33.035,0.0017634049938795027,
+neurons,avgcomp,focal_markers,LODO,gain: +sq+pairs minus +sq,H20.33.040,0.023878010641540826,
+neurons,avgcomp,focal_markers,LODO,gain: +sq+pairs minus +sq,H20.33.044,0.022377776789806125,
+neurons,avgcomp,focal_markers,LODO,gain: +sq+pairs minus +sq,H21.33.001,0.015745604794267454,
+neurons,avgcomp,focal_markers,LODO,gain: +sq+pairs minus +sq,H21.33.005,-0.006442457393748713,
+neurons,avgcomp,focal_markers,LODO,gain: +sq+pairs minus +sq,H21.33.006,0.0034384802602205333,
+neurons,avgcomp,focal_markers,LODO,gain: +sq+pairs minus +sq,H21.33.011,0.009110124213909998,
+neurons,avgcomp,focal_markers,LODO,gain: +sq+pairs minus +sq,H21.33.012,0.0007389131709629737,
+neurons,avgcomp,focal_markers,LODO,gain: +sq+pairs minus +sq,H21.33.013,-0.02075018695771602,
+neurons,avgcomp,focal_markers,LODO,gain: +sq+pairs minus +sq,H21.33.014,0.01464991445585817,
+neurons,avgcomp,focal_markers,LODO,gain: +sq+pairs minus +sq,H21.33.015,0.016417933435963206,
+neurons,avgcomp,focal_markers,LODO,gain: +sq+pairs minus +sq,H21.33.016,0.027249033393980104,
+neurons,avgcomp,focal_markers,LODO,gain: +sq+pairs minus +sq,H21.33.019,0.019246060139804344,
+neurons,avgcomp,focal_markers,LODO,gain: +sq+pairs minus +sq,H21.33.021,-0.004075363792816145,
+neurons,avgcomp,focal_markers,LODO,gain: +sq+pairs minus +sq,H21.33.022,-0.0001153594845749728,
+neurons,avgcomp,focal_markers,LODO,gain: +sq+pairs minus +sq,H21.33.023,0.011428314271517137,
+neurons,avgcomp,focal_markers,LODO,gain: +sq+pairs minus +sq,H21.33.025,0.0026301436086427765,
+neurons,avgcomp,focal_markers,LODO,gain: +sq+pairs minus +sq,H21.33.028,0.06068756411400589,
+neurons,avgcomp,focal_markers,LODO,gain: +sq+pairs minus +sq,H21.33.031,0.013898711127057872,
+neurons,avgcomp,focal_markers,LODO,gain: +sq+pairs minus +sq,H21.33.032,-0.0020179378007707527,
+neurons,avgcomp,focal_markers,LODO,gain: +sq+pairs minus +sq,H21.33.038,0.01715718402015831,
+neurons,avgcomp,focal_markers,LODO,gain: +sq+pairs minus +sq,H21.33.040,0.01576484681090462,
+neurons,avgcomp,focal_markers,LODO,gain: +sq minus additive,H20.33.001,0.054552892537176656,
+neurons,avgcomp,focal_markers,LODO,gain: +sq minus additive,H20.33.004,0.04846925630469778,
+neurons,avgcomp,focal_markers,LODO,gain: +sq minus additive,H20.33.012,-0.005371643011694349,
+neurons,avgcomp,focal_markers,LODO,gain: +sq minus additive,H20.33.015,0.05560439531010908,
+neurons,avgcomp,focal_markers,LODO,gain: +sq minus additive,H20.33.025,0.07263879295048536,
+neurons,avgcomp,focal_markers,LODO,gain: +sq minus additive,H20.33.035,0.024695345240282496,
+neurons,avgcomp,focal_markers,LODO,gain: +sq minus additive,H20.33.040,0.022042795745309318,
+neurons,avgcomp,focal_markers,LODO,gain: +sq minus additive,H20.33.044,0.061725909670753754,
+neurons,avgcomp,focal_markers,LODO,gain: +sq minus additive,H21.33.001,0.08646010331836451,
+neurons,avgcomp,focal_markers,LODO,gain: +sq minus additive,H21.33.005,0.03181274844910664,
+neurons,avgcomp,focal_markers,LODO,gain: +sq minus additive,H21.33.006,0.07826766076902136,
+neurons,avgcomp,focal_markers,LODO,gain: +sq minus additive,H21.33.011,0.003040730409697212,
+neurons,avgcomp,focal_markers,LODO,gain: +sq minus additive,H21.33.012,0.036719214382727405,
+neurons,avgcomp,focal_markers,LODO,gain: +sq minus additive,H21.33.013,0.06251867929904587,
+neurons,avgcomp,focal_markers,LODO,gain: +sq minus additive,H21.33.014,0.07807846473746616,
+neurons,avgcomp,focal_markers,LODO,gain: +sq minus additive,H21.33.015,0.030388913507712445,
+neurons,avgcomp,focal_markers,LODO,gain: +sq minus additive,H21.33.016,0.024493190889804617,
+neurons,avgcomp,focal_markers,LODO,gain: +sq minus additive,H21.33.019,0.07245397933760678,
+neurons,avgcomp,focal_markers,LODO,gain: +sq minus additive,H21.33.021,-0.03665655271352486,
+neurons,avgcomp,focal_markers,LODO,gain: +sq minus additive,H21.33.022,0.08237090975168859,
+neurons,avgcomp,focal_markers,LODO,gain: +sq minus additive,H21.33.023,-0.0233531911415521,
+neurons,avgcomp,focal_markers,LODO,gain: +sq minus additive,H21.33.025,-0.004504991917565371,
+neurons,avgcomp,focal_markers,LODO,gain: +sq minus additive,H21.33.028,0.05472317923358028,
+neurons,avgcomp,focal_markers,LODO,gain: +sq minus additive,H21.33.031,0.018004797667391714,
+neurons,avgcomp,focal_markers,LODO,gain: +sq minus additive,H21.33.032,-0.015628672013878298,
+neurons,avgcomp,focal_markers,LODO,gain: +sq minus additive,H21.33.038,0.002513836370467093,
+neurons,avgcomp,focal_markers,LODO,gain: +sq minus additive,H21.33.040,0.033864176348293085,
+neurons,avgcomp,other_markers,within donor,gain: +sq+pairs minus +sq,H20.33.001,-0.009593836991532045,0.006062310989531601
+neurons,avgcomp,other_markers,within donor,gain: +sq+pairs minus +sq,H20.33.004,-0.0030447931263866135,0.014241394778415585
+neurons,avgcomp,other_markers,within donor,gain: +sq+pairs minus +sq,H20.33.012,-0.004578044830817696,0.021657421797218922
+neurons,avgcomp,other_markers,within donor,gain: +sq+pairs minus +sq,H20.33.015,-0.02447678292863853,0.008178539072097816
+neurons,avgcomp,other_markers,within donor,gain: +sq+pairs minus +sq,H20.33.025,-0.0076910612334148976,0.024880681765524975
+neurons,avgcomp,other_markers,within donor,gain: +sq+pairs minus +sq,H20.33.035,-0.024691810677114123,0.013788107166189568
+neurons,avgcomp,other_markers,within donor,gain: +sq+pairs minus +sq,H20.33.040,-0.011414009184015361,0.009609831052581022
+neurons,avgcomp,other_markers,within donor,gain: +sq+pairs minus +sq,H20.33.044,0.012333220744337181,0.018676597693075475
+neurons,avgcomp,other_markers,within donor,gain: +sq+pairs minus +sq,H21.33.001,-0.00870066473290132,0.012903899242884292
+neurons,avgcomp,other_markers,within donor,gain: +sq+pairs minus +sq,H21.33.005,-0.05149882158000629,0.050310785198815024
+neurons,avgcomp,other_markers,within donor,gain: +sq+pairs minus +sq,H21.33.006,-0.008695055608131774,0.01663248798569009
+neurons,avgcomp,other_markers,within donor,gain: +sq+pairs minus +sq,H21.33.011,0.0022226354788592584,0.0071911691923688716
+neurons,avgcomp,other_markers,within donor,gain: +sq+pairs minus +sq,H21.33.012,-0.01495241228412425,0.016128583862957294
+neurons,avgcomp,other_markers,within donor,gain: +sq+pairs minus +sq,H21.33.013,-0.011075203263608557,0.015197103621181422
+neurons,avgcomp,other_markers,within donor,gain: +sq+pairs minus +sq,H21.33.014,-0.008643069299343109,0.011458692887987676
+neurons,avgcomp,other_markers,within donor,gain: +sq+pairs minus +sq,H21.33.015,0.004148032915500366,0.016434136773754125
+neurons,avgcomp,other_markers,within donor,gain: +sq+pairs minus +sq,H21.33.016,0.006651825934905764,0.023904885818162327
+neurons,avgcomp,other_markers,within donor,gain: +sq+pairs minus +sq,H21.33.019,-0.010759395292718299,0.015357157759578438
+neurons,avgcomp,other_markers,within donor,gain: +sq+pairs minus +sq,H21.33.021,-0.0031717747231498894,0.022080144932074344
+neurons,avgcomp,other_markers,within donor,gain: +sq+pairs minus +sq,H21.33.022,-0.00813116156857241,0.00956948932218265
+neurons,avgcomp,other_markers,within donor,gain: +sq+pairs minus +sq,H21.33.023,-0.026413806400298778,0.015506906080823302
+neurons,avgcomp,other_markers,within donor,gain: +sq+pairs minus +sq,H21.33.025,0.011705061000159667,0.011041109802913835
+neurons,avgcomp,other_markers,within donor,gain: +sq+pairs minus +sq,H21.33.028,-0.03211402076622094,0.07742261832141878
+neurons,avgcomp,other_markers,within donor,gain: +sq+pairs minus +sq,H21.33.031,-0.0068092666115009415,0.00703441008434978
+neurons,avgcomp,other_markers,within donor,gain: +sq+pairs minus +sq,H21.33.032,0.0010701787060438672,0.03654013654317951
+neurons,avgcomp,other_markers,within donor,gain: +sq+pairs minus +sq,H21.33.038,-0.03087065087340002,0.024386588614707293
+neurons,avgcomp,other_markers,within donor,gain: +sq+pairs minus +sq,H21.33.040,0.0024372624278943267,0.01350869303991596
+neurons,avgcomp,other_markers,within donor,gain: +sq minus additive,H20.33.001,0.00670873961426266,0.03547251662750809
+neurons,avgcomp,other_markers,within donor,gain: +sq minus additive,H20.33.004,0.03454482046777918,0.01579679420961404
+neurons,avgcomp,other_markers,within donor,gain: +sq minus additive,H20.33.012,0.005395126015154572,0.018064453997995167
+neurons,avgcomp,other_markers,within donor,gain: +sq minus additive,H20.33.015,-0.009886489604877813,0.041918440064751
+neurons,avgcomp,other_markers,within donor,gain: +sq minus additive,H20.33.025,0.02023449374420494,0.023564181330317964
+neurons,avgcomp,other_markers,within donor,gain: +sq minus additive,H20.33.035,0.02619996648464218,0.07541176487324938
+neurons,avgcomp,other_markers,within donor,gain: +sq minus additive,H20.33.040,0.05222494697315039,0.03614393378126193
+neurons,avgcomp,other_markers,within donor,gain: +sq minus additive,H20.33.044,0.016579918840090357,0.0272987737103477
+neurons,avgcomp,other_markers,within donor,gain: +sq minus additive,H21.33.001,0.0194127344611581,0.034957270192102874
+neurons,avgcomp,other_markers,within donor,gain: +sq minus additive,H21.33.005,0.016376900352893076,0.042202180093171435
+neurons,avgcomp,other_markers,within donor,gain: +sq minus additive,H21.33.006,0.0502263313891782,0.03190302237426292
+neurons,avgcomp,other_markers,within donor,gain: +sq minus additive,H21.33.011,0.010496704789521027,0.011518842348505217
+neurons,avgcomp,other_markers,within donor,gain: +sq minus additive,H21.33.012,0.041737227828168466,0.022118144024765644
+neurons,avgcomp,other_markers,within donor,gain: +sq minus additive,H21.33.013,0.042277482000335986,0.03691830796026016
+neurons,avgcomp,other_markers,within donor,gain: +sq minus additive,H21.33.014,0.003943052022195914,0.05141168782774501
+neurons,avgcomp,other_markers,within donor,gain: +sq minus additive,H21.33.015,0.07608375617044283,0.05831056060045717
+neurons,avgcomp,other_markers,within donor,gain: +sq minus additive,H21.33.016,0.033486451938449235,0.03533178041021127
+neurons,avgcomp,other_markers,within donor,gain: +sq minus additive,H21.33.019,0.05306407868275764,0.07176956802008737
+neurons,avgcomp,other_markers,within donor,gain: +sq minus additive,H21.33.021,0.060900599311575654,0.027451326206876344
+neurons,avgcomp,other_markers,within donor,gain: +sq minus additive,H21.33.022,0.05183074755578554,0.03885198592826466
+neurons,avgcomp,other_markers,within donor,gain: +sq minus additive,H21.33.023,-0.030318216418812494,0.054724881132643954
+neurons,avgcomp,other_markers,within donor,gain: +sq minus additive,H21.33.025,0.010577097790180678,0.006578260101563411
+neurons,avgcomp,other_markers,within donor,gain: +sq minus additive,H21.33.028,0.011349175537203937,0.01181364707072485
+neurons,avgcomp,other_markers,within donor,gain: +sq minus additive,H21.33.031,0.012438991250004694,0.012959269177257622
+neurons,avgcomp,other_markers,within donor,gain: +sq minus additive,H21.33.032,0.042520686281131814,0.03586067923200311
+neurons,avgcomp,other_markers,within donor,gain: +sq minus additive,H21.33.038,0.022927588132301446,0.04408813787791038
+neurons,avgcomp,other_markers,within donor,gain: +sq minus additive,H21.33.040,0.002093158128419148,0.022049227699059308
+neurons,avgcomp,other_markers,LODO,gain: +sq+pairs minus +sq,H20.33.001,-0.0011671480922531563,
+neurons,avgcomp,other_markers,LODO,gain: +sq+pairs minus +sq,H20.33.004,0.0075375893541587136,
+neurons,avgcomp,other_markers,LODO,gain: +sq+pairs minus +sq,H20.33.012,0.012954928873499916,
+neurons,avgcomp,other_markers,LODO,gain: +sq+pairs minus +sq,H20.33.015,-0.0011634609111490501,
+neurons,avgcomp,other_markers,LODO,gain: +sq+pairs minus +sq,H20.33.025,0.01838688841509939,
+neurons,avgcomp,other_markers,LODO,gain: +sq+pairs minus +sq,H20.33.035,0.011245384003342296,
+neurons,avgcomp,other_markers,LODO,gain: +sq+pairs minus +sq,H20.33.040,0.017445001652940162,
+neurons,avgcomp,other_markers,LODO,gain: +sq+pairs minus +sq,H20.33.044,0.02145726166209838,
+neurons,avgcomp,other_markers,LODO,gain: +sq+pairs minus +sq,H21.33.001,0.01592398959184882,
+neurons,avgcomp,other_markers,LODO,gain: +sq+pairs minus +sq,H21.33.005,-0.0096859944059986,
+neurons,avgcomp,other_markers,LODO,gain: +sq+pairs minus +sq,H21.33.006,-0.0006782538767153845,
+neurons,avgcomp,other_markers,LODO,gain: +sq+pairs minus +sq,H21.33.011,0.005710098817586329,
+neurons,avgcomp,other_markers,LODO,gain: +sq+pairs minus +sq,H21.33.012,0.00531885080952077,
+neurons,avgcomp,other_markers,LODO,gain: +sq+pairs minus +sq,H21.33.013,-0.0033184223542104263,
+neurons,avgcomp,other_markers,LODO,gain: +sq+pairs minus +sq,H21.33.014,0.00710662901926129,
+neurons,avgcomp,other_markers,LODO,gain: +sq+pairs minus +sq,H21.33.015,0.022421008605784665,
+neurons,avgcomp,other_markers,LODO,gain: +sq+pairs minus +sq,H21.33.016,0.015247829590423922,
+neurons,avgcomp,other_markers,LODO,gain: +sq+pairs minus +sq,H21.33.019,0.02278280700176316,
+neurons,avgcomp,other_markers,LODO,gain: +sq+pairs minus +sq,H21.33.021,0.017227726699201584,
+neurons,avgcomp,other_markers,LODO,gain: +sq+pairs minus +sq,H21.33.022,0.017941578903659328,
+neurons,avgcomp,other_markers,LODO,gain: +sq+pairs minus +sq,H21.33.023,0.003820461443058365,
+neurons,avgcomp,other_markers,LODO,gain: +sq+pairs minus +sq,H21.33.025,0.007043087332937237,
+neurons,avgcomp,other_markers,LODO,gain: +sq+pairs minus +sq,H21.33.028,0.014314359493338813,
+neurons,avgcomp,other_markers,LODO,gain: +sq+pairs minus +sq,H21.33.031,0.023047580519391042,
+neurons,avgcomp,other_markers,LODO,gain: +sq+pairs minus +sq,H21.33.032,0.012051494410039165,
+neurons,avgcomp,other_markers,LODO,gain: +sq+pairs minus +sq,H21.33.038,0.0054903899531533185,
+neurons,avgcomp,other_markers,LODO,gain: +sq+pairs minus +sq,H21.33.040,0.013808734441020598,
+neurons,avgcomp,other_markers,LODO,gain: +sq minus additive,H20.33.001,0.022032054315271,
+neurons,avgcomp,other_markers,LODO,gain: +sq minus additive,H20.33.004,0.03293706240904748,
+neurons,avgcomp,other_markers,LODO,gain: +sq minus additive,H20.33.012,-0.031689416409866444,
+neurons,avgcomp,other_markers,LODO,gain: +sq minus additive,H20.33.015,0.019210766210844832,
+neurons,avgcomp,other_markers,LODO,gain: +sq minus additive,H20.33.025,0.053589470156087726,
+neurons,avgcomp,other_markers,LODO,gain: +sq minus additive,H20.33.035,0.013868026950661916,
+neurons,avgcomp,other_markers,LODO,gain: +sq minus additive,H20.33.040,0.01252737273219795,
+neurons,avgcomp,other_markers,LODO,gain: +sq minus additive,H20.33.044,0.04043839133431226,
+neurons,avgcomp,other_markers,LODO,gain: +sq minus additive,H21.33.001,0.08951091653125631,
+neurons,avgcomp,other_markers,LODO,gain: +sq minus additive,H21.33.005,-0.008733357448913681,
+neurons,avgcomp,other_markers,LODO,gain: +sq minus additive,H21.33.006,0.03621581778045968,
+neurons,avgcomp,other_markers,LODO,gain: +sq minus additive,H21.33.011,-0.009314701994349028,
+neurons,avgcomp,other_markers,LODO,gain: +sq minus additive,H21.33.012,0.022701612097293378,
+neurons,avgcomp,other_markers,LODO,gain: +sq minus additive,H21.33.013,0.04335927189422395,
+neurons,avgcomp,other_markers,LODO,gain: +sq minus additive,H21.33.014,0.024226734473676848,
+neurons,avgcomp,other_markers,LODO,gain: +sq minus additive,H21.33.015,0.04025942652839787,
+neurons,avgcomp,other_markers,LODO,gain: +sq minus additive,H21.33.016,0.019904518528052195,
+neurons,avgcomp,other_markers,LODO,gain: +sq minus additive,H21.33.019,0.06417731300218354,
+neurons,avgcomp,other_markers,LODO,gain: +sq minus additive,H21.33.021,-0.029909555937019716,
+neurons,avgcomp,other_markers,LODO,gain: +sq minus additive,H21.33.022,0.0713376889576538,
+neurons,avgcomp,other_markers,LODO,gain: +sq minus additive,H21.33.023,-0.026713123048107246,
+neurons,avgcomp,other_markers,LODO,gain: +sq minus additive,H21.33.025,-0.03493293680701848,
+neurons,avgcomp,other_markers,LODO,gain: +sq minus additive,H21.33.028,0.03937984658514404,
+neurons,avgcomp,other_markers,LODO,gain: +sq minus additive,H21.33.031,0.04875885194356022,
+neurons,avgcomp,other_markers,LODO,gain: +sq minus additive,H21.33.032,-0.006358444884118741,
+neurons,avgcomp,other_markers,LODO,gain: +sq minus additive,H21.33.038,-0.004533648347718744,
+neurons,avgcomp,other_markers,LODO,gain: +sq minus additive,H21.33.040,0.009178104134645038,
+neurons,lowfrac,all140,within donor,gain: +sq+pairs minus +sq,H20.33.001,-0.019121362836526323,0.005934571356243495
+neurons,lowfrac,all140,within donor,gain: +sq+pairs minus +sq,H20.33.004,-0.003531270755613658,0.010566710951256593
+neurons,lowfrac,all140,within donor,gain: +sq+pairs minus +sq,H20.33.012,-0.001937076272056304,0.014376770162410284
+neurons,lowfrac,all140,within donor,gain: +sq+pairs minus +sq,H20.33.015,-0.02166484248979228,0.01782365438108638
+neurons,lowfrac,all140,within donor,gain: +sq+pairs minus +sq,H20.33.025,-0.00023007440545752544,0.021509316324851424
+neurons,lowfrac,all140,within donor,gain: +sq+pairs minus +sq,H20.33.035,-0.027630956792357164,0.0212338086207894
+neurons,lowfrac,all140,within donor,gain: +sq+pairs minus +sq,H20.33.040,-0.003722721253373029,0.019777779402106944
+neurons,lowfrac,all140,within donor,gain: +sq+pairs minus +sq,H20.33.044,0.020202002100871086,0.02007879268981055
+neurons,lowfrac,all140,within donor,gain: +sq+pairs minus +sq,H21.33.001,-0.019362557873004782,0.008499617586269999
+neurons,lowfrac,all140,within donor,gain: +sq+pairs minus +sq,H21.33.005,-0.05906822691792635,0.016869479076998626
+neurons,lowfrac,all140,within donor,gain: +sq+pairs minus +sq,H21.33.006,-0.0032493646458287007,0.016985577184262246
+neurons,lowfrac,all140,within donor,gain: +sq+pairs minus +sq,H21.33.011,0.0023325318611673307,0.009507847929957647
+neurons,lowfrac,all140,within donor,gain: +sq+pairs minus +sq,H21.33.012,-0.020346923890825597,0.02332342555741777
+neurons,lowfrac,all140,within donor,gain: +sq+pairs minus +sq,H21.33.013,-0.012844661466785645,0.024395372758428294
+neurons,lowfrac,all140,within donor,gain: +sq+pairs minus +sq,H21.33.014,-0.008429416319242877,0.010873575277280586
+neurons,lowfrac,all140,within donor,gain: +sq+pairs minus +sq,H21.33.015,-0.0010191777244639155,0.010940524409067192
+neurons,lowfrac,all140,within donor,gain: +sq+pairs minus +sq,H21.33.016,0.0002111837746312517,0.023072661003523984
+neurons,lowfrac,all140,within donor,gain: +sq+pairs minus +sq,H21.33.019,-0.008497541622034088,0.009561996271166452
+neurons,lowfrac,all140,within donor,gain: +sq+pairs minus +sq,H21.33.021,-0.0058094514668596275,0.03380050638215122
+neurons,lowfrac,all140,within donor,gain: +sq+pairs minus +sq,H21.33.022,-0.005321587907889169,0.005622062823532346
+neurons,lowfrac,all140,within donor,gain: +sq+pairs minus +sq,H21.33.023,-0.030404851024275814,0.027914771264975147
+neurons,lowfrac,all140,within donor,gain: +sq+pairs minus +sq,H21.33.025,0.027859458032102324,0.016829654204123672
+neurons,lowfrac,all140,within donor,gain: +sq+pairs minus +sq,H21.33.028,-0.02900265199923635,0.07881699541594119
+neurons,lowfrac,all140,within donor,gain: +sq+pairs minus +sq,H21.33.031,-0.008054327438057562,0.0069846910088609436
+neurons,lowfrac,all140,within donor,gain: +sq+pairs minus +sq,H21.33.032,0.0002816027647556396,0.02259485688482622
+neurons,lowfrac,all140,within donor,gain: +sq+pairs minus +sq,H21.33.038,-0.030734779930184253,0.02727641675461125
+neurons,lowfrac,all140,within donor,gain: +sq+pairs minus +sq,H21.33.040,0.0031077648894810572,0.015128922891883655
+neurons,lowfrac,all140,within donor,gain: +sq minus additive,H20.33.001,0.02228924474060978,0.03367092101249323
+neurons,lowfrac,all140,within donor,gain: +sq minus additive,H20.33.004,0.043217707901933355,0.022476053440479787
+neurons,lowfrac,all140,within donor,gain: +sq minus additive,H20.33.012,-0.0029683397091320174,0.023471804712365013
+neurons,lowfrac,all140,within donor,gain: +sq minus additive,H20.33.015,-0.0001326730208754956,0.03779715459437205
+neurons,lowfrac,all140,within donor,gain: +sq minus additive,H20.33.025,0.019647477655613255,0.027642361930081724
+neurons,lowfrac,all140,within donor,gain: +sq minus additive,H20.33.035,0.0007620206291176768,0.09692696673245287
+neurons,lowfrac,all140,within donor,gain: +sq minus additive,H20.33.040,0.013079355429776118,0.027866442649894504
+neurons,lowfrac,all140,within donor,gain: +sq minus additive,H20.33.044,0.00022177399284828425,0.0446722706057344
+neurons,lowfrac,all140,within donor,gain: +sq minus additive,H21.33.001,0.025650370973311798,0.037994846529104676
+neurons,lowfrac,all140,within donor,gain: +sq minus additive,H21.33.005,-3.549588679696569e-05,0.04493653152363916
+neurons,lowfrac,all140,within donor,gain: +sq minus additive,H21.33.006,0.0367169985173037,0.027934906359249223
+neurons,lowfrac,all140,within donor,gain: +sq minus additive,H21.33.011,0.010853324532453135,0.014113944159812552
+neurons,lowfrac,all140,within donor,gain: +sq minus additive,H21.33.012,0.04428586610139029,0.04598609211563654
+neurons,lowfrac,all140,within donor,gain: +sq minus additive,H21.33.013,0.07909767618693464,0.054417713020710974
+neurons,lowfrac,all140,within donor,gain: +sq minus additive,H21.33.014,-0.0010773653018999463,0.05448068093094521
+neurons,lowfrac,all140,within donor,gain: +sq minus additive,H21.33.015,0.054242119505748976,0.04472588793421408
+neurons,lowfrac,all140,within donor,gain: +sq minus additive,H21.33.016,0.02975690810500864,0.04174562656628007
+neurons,lowfrac,all140,within donor,gain: +sq minus additive,H21.33.019,0.05405631784148457,0.06612113951930926
+neurons,lowfrac,all140,within donor,gain: +sq minus additive,H21.33.021,0.05922696885991474,0.042843622378691194
+neurons,lowfrac,all140,within donor,gain: +sq minus additive,H21.33.022,0.031011945489995973,0.034595021822314005
+neurons,lowfrac,all140,within donor,gain: +sq minus additive,H21.33.023,-0.0549805788406843,0.09369389048911059
+neurons,lowfrac,all140,within donor,gain: +sq minus additive,H21.33.025,-0.010960842447097718,0.011108366155052656
+neurons,lowfrac,all140,within donor,gain: +sq minus additive,H21.33.028,0.02069165190948552,0.037658030937603434
+neurons,lowfrac,all140,within donor,gain: +sq minus additive,H21.33.031,0.009202081152019925,0.01061023758900651
+neurons,lowfrac,all140,within donor,gain: +sq minus additive,H21.33.032,0.0319032273544928,0.03690908763022969
+neurons,lowfrac,all140,within donor,gain: +sq minus additive,H21.33.038,0.004172067586602823,0.046115100741391475
+neurons,lowfrac,all140,within donor,gain: +sq minus additive,H21.33.040,0.0036346817431924805,0.03127438726334633
+neurons,lowfrac,all140,LODO,gain: +sq+pairs minus +sq,H20.33.001,-0.005575002267607543,
+neurons,lowfrac,all140,LODO,gain: +sq+pairs minus +sq,H20.33.004,0.015771755471031823,
+neurons,lowfrac,all140,LODO,gain: +sq+pairs minus +sq,H20.33.012,0.01726766337503316,
+neurons,lowfrac,all140,LODO,gain: +sq+pairs minus +sq,H20.33.015,-0.0036814569547952702,
+neurons,lowfrac,all140,LODO,gain: +sq+pairs minus +sq,H20.33.025,0.026722167435252464,
+neurons,lowfrac,all140,LODO,gain: +sq+pairs minus +sq,H20.33.035,0.011301475057340915,
+neurons,lowfrac,all140,LODO,gain: +sq+pairs minus +sq,H20.33.040,0.022133341378638427,
+neurons,lowfrac,all140,LODO,gain: +sq+pairs minus +sq,H20.33.044,0.024371067833275806,
+neurons,lowfrac,all140,LODO,gain: +sq+pairs minus +sq,H21.33.001,0.01352548259112285,
+neurons,lowfrac,all140,LODO,gain: +sq+pairs minus +sq,H21.33.005,-0.024313864112341932,
+neurons,lowfrac,all140,LODO,gain: +sq+pairs minus +sq,H21.33.006,0.00012502571308714572,
+neurons,lowfrac,all140,LODO,gain: +sq+pairs minus +sq,H21.33.011,0.014504565335696995,
+neurons,lowfrac,all140,LODO,gain: +sq+pairs minus +sq,H21.33.012,0.010739867135886039,
+neurons,lowfrac,all140,LODO,gain: +sq+pairs minus +sq,H21.33.013,-0.015898976175341195,
+neurons,lowfrac,all140,LODO,gain: +sq+pairs minus +sq,H21.33.014,0.00877489778678886,
+neurons,lowfrac,all140,LODO,gain: +sq+pairs minus +sq,H21.33.015,0.029536228169030787,
+neurons,lowfrac,all140,LODO,gain: +sq+pairs minus +sq,H21.33.016,0.026691618952452423,
+neurons,lowfrac,all140,LODO,gain: +sq+pairs minus +sq,H21.33.019,0.02854042532539114,
+neurons,lowfrac,all140,LODO,gain: +sq+pairs minus +sq,H21.33.021,0.010133909945054476,
+neurons,lowfrac,all140,LODO,gain: +sq+pairs minus +sq,H21.33.022,0.015030691319053657,
+neurons,lowfrac,all140,LODO,gain: +sq+pairs minus +sq,H21.33.023,0.02032214597455606,
+neurons,lowfrac,all140,LODO,gain: +sq+pairs minus +sq,H21.33.025,0.0048304694345576715,
+neurons,lowfrac,all140,LODO,gain: +sq+pairs minus +sq,H21.33.028,0.033091976330180906,
+neurons,lowfrac,all140,LODO,gain: +sq+pairs minus +sq,H21.33.031,0.026942277543222537,
+neurons,lowfrac,all140,LODO,gain: +sq+pairs minus +sq,H21.33.032,0.01355837610265953,
+neurons,lowfrac,all140,LODO,gain: +sq+pairs minus +sq,H21.33.038,0.030720300745269102,
+neurons,lowfrac,all140,LODO,gain: +sq+pairs minus +sq,H21.33.040,0.021283255023310188,
+neurons,lowfrac,all140,LODO,gain: +sq minus additive,H20.33.001,0.02916235344224416,
+neurons,lowfrac,all140,LODO,gain: +sq minus additive,H20.33.004,0.0293066420022583,
+neurons,lowfrac,all140,LODO,gain: +sq minus additive,H20.33.012,-0.040381314868668916,
+neurons,lowfrac,all140,LODO,gain: +sq minus additive,H20.33.015,0.042985030171278416,
+neurons,lowfrac,all140,LODO,gain: +sq minus additive,H20.33.025,0.04816614013981768,
+neurons,lowfrac,all140,LODO,gain: +sq minus additive,H20.33.035,0.003182486215175473,
+neurons,lowfrac,all140,LODO,gain: +sq minus additive,H20.33.040,-0.01958033798402148,
+neurons,lowfrac,all140,LODO,gain: +sq minus additive,H20.33.044,0.04012047250085371,
+neurons,lowfrac,all140,LODO,gain: +sq minus additive,H21.33.001,0.09740512087796394,
+neurons,lowfrac,all140,LODO,gain: +sq minus additive,H21.33.005,-0.0028804409070086745,
+neurons,lowfrac,all140,LODO,gain: +sq minus additive,H21.33.006,0.03911375154357821,
+neurons,lowfrac,all140,LODO,gain: +sq minus additive,H21.33.011,-0.017770995291388925,
+neurons,lowfrac,all140,LODO,gain: +sq minus additive,H21.33.012,0.022815813111694894,
+neurons,lowfrac,all140,LODO,gain: +sq minus additive,H21.33.013,0.07341607492326796,
+neurons,lowfrac,all140,LODO,gain: +sq minus additive,H21.33.014,0.039048770724470105,
+neurons,lowfrac,all140,LODO,gain: +sq minus additive,H21.33.015,0.03147239748685249,
+neurons,lowfrac,all140,LODO,gain: +sq minus additive,H21.33.016,0.01142157733982574,
+neurons,lowfrac,all140,LODO,gain: +sq minus additive,H21.33.019,0.0755703623961983,
+neurons,lowfrac,all140,LODO,gain: +sq minus additive,H21.33.021,-0.03724222179101144,
+neurons,lowfrac,all140,LODO,gain: +sq minus additive,H21.33.022,0.06657679271806294,
+neurons,lowfrac,all140,LODO,gain: +sq minus additive,H21.33.023,-0.046534416332825734,
+neurons,lowfrac,all140,LODO,gain: +sq minus additive,H21.33.025,-0.0443576341385884,
+neurons,lowfrac,all140,LODO,gain: +sq minus additive,H21.33.028,0.06406530471325111,
+neurons,lowfrac,all140,LODO,gain: +sq minus additive,H21.33.031,0.031217873930173834,
+neurons,lowfrac,all140,LODO,gain: +sq minus additive,H21.33.032,-0.012902835713653138,
+neurons,lowfrac,all140,LODO,gain: +sq minus additive,H21.33.038,-0.03220635888026879,
+neurons,lowfrac,all140,LODO,gain: +sq minus additive,H21.33.040,0.011630437308810415,
+neurons,lowfrac,focal_markers,within donor,gain: +sq+pairs minus +sq,H20.33.001,-0.027114661697551057,0.00928559515462094
+neurons,lowfrac,focal_markers,within donor,gain: +sq+pairs minus +sq,H20.33.004,-0.006278058408862641,0.021047172137145367
+neurons,lowfrac,focal_markers,within donor,gain: +sq+pairs minus +sq,H20.33.012,-0.009465338021004355,0.015978789093650886
+neurons,lowfrac,focal_markers,within donor,gain: +sq+pairs minus +sq,H20.33.015,-0.0201922505122909,0.01967249215726941
+neurons,lowfrac,focal_markers,within donor,gain: +sq+pairs minus +sq,H20.33.025,-0.004828910345023418,0.020360777381300047
+neurons,lowfrac,focal_markers,within donor,gain: +sq+pairs minus +sq,H20.33.035,-0.03232267994392046,0.020852251866335304
+neurons,lowfrac,focal_markers,within donor,gain: +sq+pairs minus +sq,H20.33.040,0.007339838964782075,0.031434839302767026
+neurons,lowfrac,focal_markers,within donor,gain: +sq+pairs minus +sq,H20.33.044,0.03535165106652183,0.030106809083712403
+neurons,lowfrac,focal_markers,within donor,gain: +sq+pairs minus +sq,H21.33.001,-0.02389715186501018,0.010299320299756371
+neurons,lowfrac,focal_markers,within donor,gain: +sq+pairs minus +sq,H21.33.005,-0.032495427399209076,0.0389544866365089
+neurons,lowfrac,focal_markers,within donor,gain: +sq+pairs minus +sq,H21.33.006,0.0007862932331099692,0.02033871053761554
+neurons,lowfrac,focal_markers,within donor,gain: +sq+pairs minus +sq,H21.33.011,0.004353985259457627,0.017217235026074213
+neurons,lowfrac,focal_markers,within donor,gain: +sq+pairs minus +sq,H21.33.012,-0.02139890095226127,0.041681223236005455
+neurons,lowfrac,focal_markers,within donor,gain: +sq+pairs minus +sq,H21.33.013,-0.019390129211456886,0.03188778302194053
+neurons,lowfrac,focal_markers,within donor,gain: +sq+pairs minus +sq,H21.33.014,-0.012977268604438041,0.017695813724148083
+neurons,lowfrac,focal_markers,within donor,gain: +sq+pairs minus +sq,H21.33.015,-0.005476347318152275,0.008228293385865778
+neurons,lowfrac,focal_markers,within donor,gain: +sq+pairs minus +sq,H21.33.016,0.006591227570850622,0.03378788715199674
+neurons,lowfrac,focal_markers,within donor,gain: +sq+pairs minus +sq,H21.33.019,-0.009766003506377352,0.006130303107533705
+neurons,lowfrac,focal_markers,within donor,gain: +sq+pairs minus +sq,H21.33.021,-0.006146611499391774,0.03220958237985495
+neurons,lowfrac,focal_markers,within donor,gain: +sq+pairs minus +sq,H21.33.022,-0.004939109174645351,0.009425081919912745
+neurons,lowfrac,focal_markers,within donor,gain: +sq+pairs minus +sq,H21.33.023,-0.026887393665598003,0.03645729560441416
+neurons,lowfrac,focal_markers,within donor,gain: +sq+pairs minus +sq,H21.33.025,0.03341438565371213,0.02947855607811446
+neurons,lowfrac,focal_markers,within donor,gain: +sq+pairs minus +sq,H21.33.028,-0.027870443614737894,0.08324520146578572
+neurons,lowfrac,focal_markers,within donor,gain: +sq+pairs minus +sq,H21.33.031,-0.009351035783692785,0.008372759100918482
+neurons,lowfrac,focal_markers,within donor,gain: +sq+pairs minus +sq,H21.33.032,-0.0007699243604464279,0.013911594542973272
+neurons,lowfrac,focal_markers,within donor,gain: +sq+pairs minus +sq,H21.33.038,-0.03777973299995896,0.005456764443053501
+neurons,lowfrac,focal_markers,within donor,gain: +sq+pairs minus +sq,H21.33.040,0.001139979535354163,0.0154978682704729
+neurons,lowfrac,focal_markers,within donor,gain: +sq minus additive,H20.33.001,0.030558563854529153,0.04232143368586156
+neurons,lowfrac,focal_markers,within donor,gain: +sq minus additive,H20.33.004,0.04045294213074979,0.028131551022961148
+neurons,lowfrac,focal_markers,within donor,gain: +sq minus additive,H20.33.012,-0.0015401231086682454,0.023603564147157318
+neurons,lowfrac,focal_markers,within donor,gain: +sq minus additive,H20.33.015,0.01001548886109016,0.02645001366397602
+neurons,lowfrac,focal_markers,within donor,gain: +sq minus additive,H20.33.025,0.01049661222480247,0.0250014965260636
+neurons,lowfrac,focal_markers,within donor,gain: +sq minus additive,H20.33.035,-0.0023144075432259825,0.08440071434445692
+neurons,lowfrac,focal_markers,within donor,gain: +sq minus additive,H20.33.040,0.009271783142719592,0.020351242118347494
+neurons,lowfrac,focal_markers,within donor,gain: +sq minus additive,H20.33.044,-0.0023198719017462066,0.04839251635403621
+neurons,lowfrac,focal_markers,within donor,gain: +sq minus additive,H21.33.001,0.028068513821416508,0.035923889360145005
+neurons,lowfrac,focal_markers,within donor,gain: +sq minus additive,H21.33.005,-0.01876866778444697,0.042843376973564225
+neurons,lowfrac,focal_markers,within donor,gain: +sq minus additive,H21.33.006,0.03299506652664874,0.033582992488295944
+neurons,lowfrac,focal_markers,within donor,gain: +sq minus additive,H21.33.011,0.016002411913362824,0.01887067184726094
+neurons,lowfrac,focal_markers,within donor,gain: +sq minus additive,H21.33.012,0.047818417409463354,0.04831955760979237
+neurons,lowfrac,focal_markers,within donor,gain: +sq minus additive,H21.33.013,0.06450637297925677,0.043543111428557955
+neurons,lowfrac,focal_markers,within donor,gain: +sq minus additive,H21.33.014,0.003460678797743366,0.04293298066741433
+neurons,lowfrac,focal_markers,within donor,gain: +sq minus additive,H21.33.015,0.034211118804182705,0.029847706251422294
+neurons,lowfrac,focal_markers,within donor,gain: +sq minus additive,H21.33.016,0.02252190588173697,0.042989113538519905
+neurons,lowfrac,focal_markers,within donor,gain: +sq minus additive,H21.33.019,0.04187894600203235,0.022647025831971156
+neurons,lowfrac,focal_markers,within donor,gain: +sq minus additive,H21.33.021,0.06123165797016794,0.07666812634324748
+neurons,lowfrac,focal_markers,within donor,gain: +sq minus additive,H21.33.022,0.022112428879989876,0.02783013846220658
+neurons,lowfrac,focal_markers,within donor,gain: +sq minus additive,H21.33.023,-0.05612026518666058,0.09231292413122921
+neurons,lowfrac,focal_markers,within donor,gain: +sq minus additive,H21.33.025,-0.018837599051707787,0.02073467775728468
+neurons,lowfrac,focal_markers,within donor,gain: +sq minus additive,H21.33.028,0.004035305966760161,0.08567616672613257
+neurons,lowfrac,focal_markers,within donor,gain: +sq minus additive,H21.33.031,0.011171431188269576,0.011958880845137777
+neurons,lowfrac,focal_markers,within donor,gain: +sq minus additive,H21.33.032,0.017050374805086532,0.032088659889041866
+neurons,lowfrac,focal_markers,within donor,gain: +sq minus additive,H21.33.038,0.007545971055221479,0.03408199431080561
+neurons,lowfrac,focal_markers,within donor,gain: +sq minus additive,H21.33.040,0.0028246619262932704,0.03579973013042684
+neurons,lowfrac,focal_markers,LODO,gain: +sq+pairs minus +sq,H20.33.001,-0.009137160368243746,
+neurons,lowfrac,focal_markers,LODO,gain: +sq+pairs minus +sq,H20.33.004,0.02358736609004164,
+neurons,lowfrac,focal_markers,LODO,gain: +sq+pairs minus +sq,H20.33.012,0.01830862370609798,
+neurons,lowfrac,focal_markers,LODO,gain: +sq+pairs minus +sq,H20.33.015,-0.008651774147224178,
+neurons,lowfrac,focal_markers,LODO,gain: +sq+pairs minus +sq,H20.33.025,0.02309933626214311,
+neurons,lowfrac,focal_markers,LODO,gain: +sq+pairs minus +sq,H20.33.035,0.0035817613374685697,
+neurons,lowfrac,focal_markers,LODO,gain: +sq+pairs minus +sq,H20.33.040,0.028691185868585545,
+neurons,lowfrac,focal_markers,LODO,gain: +sq+pairs minus +sq,H20.33.044,0.02400827699531438,
+neurons,lowfrac,focal_markers,LODO,gain: +sq+pairs minus +sq,H21.33.001,0.009776610621514581,
+neurons,lowfrac,focal_markers,LODO,gain: +sq+pairs minus +sq,H21.33.005,-0.029182691468347066,
+neurons,lowfrac,focal_markers,LODO,gain: +sq+pairs minus +sq,H21.33.006,0.001143553952031029,
+neurons,lowfrac,focal_markers,LODO,gain: +sq+pairs minus +sq,H21.33.011,0.01969363235640198,
+neurons,lowfrac,focal_markers,LODO,gain: +sq+pairs minus +sq,H21.33.012,0.012657612780813787,
+neurons,lowfrac,focal_markers,LODO,gain: +sq+pairs minus +sq,H21.33.013,-0.028344401892838045,
+neurons,lowfrac,focal_markers,LODO,gain: +sq+pairs minus +sq,H21.33.014,0.008990931064872809,
+neurons,lowfrac,focal_markers,LODO,gain: +sq+pairs minus +sq,H21.33.015,0.02725492706168342,
+neurons,lowfrac,focal_markers,LODO,gain: +sq+pairs minus +sq,H21.33.016,0.03836164698699118,
+neurons,lowfrac,focal_markers,LODO,gain: +sq+pairs minus +sq,H21.33.019,0.027064498079281907,
+neurons,lowfrac,focal_markers,LODO,gain: +sq+pairs minus +sq,H21.33.021,-0.001717289223210794,
+neurons,lowfrac,focal_markers,LODO,gain: +sq+pairs minus +sq,H21.33.022,0.006029331024987594,
+neurons,lowfrac,focal_markers,LODO,gain: +sq+pairs minus +sq,H21.33.023,0.028015480620849798,
+neurons,lowfrac,focal_markers,LODO,gain: +sq+pairs minus +sq,H21.33.025,0.0019512257517357856,
+neurons,lowfrac,focal_markers,LODO,gain: +sq+pairs minus +sq,H21.33.028,0.031519443568098326,
+neurons,lowfrac,focal_markers,LODO,gain: +sq+pairs minus +sq,H21.33.031,0.025372082218523828,
+neurons,lowfrac,focal_markers,LODO,gain: +sq+pairs minus +sq,H21.33.032,0.008027451804130115,
+neurons,lowfrac,focal_markers,LODO,gain: +sq+pairs minus +sq,H21.33.038,0.04225082411064596,
+neurons,lowfrac,focal_markers,LODO,gain: +sq+pairs minus +sq,H21.33.040,0.022918179746155842,
+neurons,lowfrac,focal_markers,LODO,gain: +sq minus additive,H20.33.001,0.049707701064663046,
+neurons,lowfrac,focal_markers,LODO,gain: +sq minus additive,H20.33.004,0.02955169581987671,
+neurons,lowfrac,focal_markers,LODO,gain: +sq minus additive,H20.33.012,-0.028850440994644178,
+neurons,lowfrac,focal_markers,LODO,gain: +sq minus additive,H20.33.015,0.0663494739771513,
+neurons,lowfrac,focal_markers,LODO,gain: +sq minus additive,H20.33.025,0.03588444327956064,
+neurons,lowfrac,focal_markers,LODO,gain: +sq minus additive,H20.33.035,0.0019099026516595785,
+neurons,lowfrac,focal_markers,LODO,gain: +sq minus additive,H20.33.040,-0.01310226919920654,
+neurons,lowfrac,focal_markers,LODO,gain: +sq minus additive,H20.33.044,0.04654842564066286,
+neurons,lowfrac,focal_markers,LODO,gain: +sq minus additive,H21.33.001,0.08064539588867836,
+neurons,lowfrac,focal_markers,LODO,gain: +sq minus additive,H21.33.005,0.036447050090735456,
+neurons,lowfrac,focal_markers,LODO,gain: +sq minus additive,H21.33.006,0.05489591356182355,
+neurons,lowfrac,focal_markers,LODO,gain: +sq minus additive,H21.33.011,-0.012824417780949449,
+neurons,lowfrac,focal_markers,LODO,gain: +sq minus additive,H21.33.012,0.029421946114058017,
+neurons,lowfrac,focal_markers,LODO,gain: +sq minus additive,H21.33.013,0.06660475789483522,
+neurons,lowfrac,focal_markers,LODO,gain: +sq minus additive,H21.33.014,0.06366140644324159,
+neurons,lowfrac,focal_markers,LODO,gain: +sq minus additive,H21.33.015,0.016573129529875663,
+neurons,lowfrac,focal_markers,LODO,gain: +sq minus additive,H21.33.016,0.008621423452476185,
+neurons,lowfrac,focal_markers,LODO,gain: +sq minus additive,H21.33.019,0.0669977724411236,
+neurons,lowfrac,focal_markers,LODO,gain: +sq minus additive,H21.33.021,-0.0364945728562629,
+neurons,lowfrac,focal_markers,LODO,gain: +sq minus additive,H21.33.022,0.0603064387503639,
+neurons,lowfrac,focal_markers,LODO,gain: +sq minus additive,H21.33.023,-0.04595868144698667,
+neurons,lowfrac,focal_markers,LODO,gain: +sq minus additive,H21.33.025,-0.02309504003793561,
+neurons,lowfrac,focal_markers,LODO,gain: +sq minus additive,H21.33.028,0.04615418647657643,
+neurons,lowfrac,focal_markers,LODO,gain: +sq minus additive,H21.33.031,0.0035127633762871424,
+neurons,lowfrac,focal_markers,LODO,gain: +sq minus additive,H21.33.032,-0.023496638906446154,
+neurons,lowfrac,focal_markers,LODO,gain: +sq minus additive,H21.33.038,-0.03156616297314696,
+neurons,lowfrac,focal_markers,LODO,gain: +sq minus additive,H21.33.040,0.02462071722332304,
+neurons,lowfrac,other_markers,within donor,gain: +sq+pairs minus +sq,H20.33.001,-0.015246559758372191,0.005746779074835042
+neurons,lowfrac,other_markers,within donor,gain: +sq+pairs minus +sq,H20.33.004,-0.003906006322075495,0.011522569041176014
+neurons,lowfrac,other_markers,within donor,gain: +sq+pairs minus +sq,H20.33.012,-0.0002657428009078533,0.016369371620661717
+neurons,lowfrac,other_markers,within donor,gain: +sq+pairs minus +sq,H20.33.015,-0.02045284255619695,0.014518843152712988
+neurons,lowfrac,other_markers,within donor,gain: +sq+pairs minus +sq,H20.33.025,0.0047761189161195094,0.024299177746616232
+neurons,lowfrac,other_markers,within donor,gain: +sq+pairs minus +sq,H20.33.035,-0.02183827522564985,0.01756983982494378
+neurons,lowfrac,other_markers,within donor,gain: +sq+pairs minus +sq,H20.33.040,-0.009546648636392874,0.017712907070169086
+neurons,lowfrac,other_markers,within donor,gain: +sq+pairs minus +sq,H20.33.044,0.013033690037933976,0.017617863124615368
+neurons,lowfrac,other_markers,within donor,gain: +sq+pairs minus +sq,H21.33.001,-0.01319540356099913,0.011749829492711594
+neurons,lowfrac,other_markers,within donor,gain: +sq+pairs minus +sq,H21.33.005,-0.06891266405517849,0.027937393391815047
+neurons,lowfrac,other_markers,within donor,gain: +sq+pairs minus +sq,H21.33.006,-0.004998947567294243,0.01762961348420319
+neurons,lowfrac,other_markers,within donor,gain: +sq+pairs minus +sq,H21.33.011,0.00018152571298446496,0.009020474061168661
+neurons,lowfrac,other_markers,within donor,gain: +sq+pairs minus +sq,H21.33.012,-0.018109923308316178,0.013905723392407874
+neurons,lowfrac,other_markers,within donor,gain: +sq+pairs minus +sq,H21.33.013,-0.008199220074399882,0.015661817735733167
+neurons,lowfrac,other_markers,within donor,gain: +sq+pairs minus +sq,H21.33.014,-0.006134247924937997,0.006831692622951549
+neurons,lowfrac,other_markers,within donor,gain: +sq+pairs minus +sq,H21.33.015,0.003733981243424944,0.016506175656539522
+neurons,lowfrac,other_markers,within donor,gain: +sq+pairs minus +sq,H21.33.016,-0.0027367839156138274,0.014671262419568735
+neurons,lowfrac,other_markers,within donor,gain: +sq+pairs minus +sq,H21.33.019,-0.007055824788488652,0.01021494161067748
+neurons,lowfrac,other_markers,within donor,gain: +sq+pairs minus +sq,H21.33.021,-0.008924425883402476,0.030573584333173278
+neurons,lowfrac,other_markers,within donor,gain: +sq+pairs minus +sq,H21.33.022,-0.004448085269046942,0.008359483489100837
+neurons,lowfrac,other_markers,within donor,gain: +sq+pairs minus +sq,H21.33.023,-0.026867108322191635,0.020606329557517705
+neurons,lowfrac,other_markers,within donor,gain: +sq+pairs minus +sq,H21.33.025,0.02122901360234053,0.011768193634177151
+neurons,lowfrac,other_markers,within donor,gain: +sq+pairs minus +sq,H21.33.028,-0.03580694590375311,0.08273107672110819
+neurons,lowfrac,other_markers,within donor,gain: +sq+pairs minus +sq,H21.33.031,-0.007527421611058127,0.0071836724301628675
+neurons,lowfrac,other_markers,within donor,gain: +sq+pairs minus +sq,H21.33.032,0.005308201488398501,0.03210255348632093
+neurons,lowfrac,other_markers,within donor,gain: +sq+pairs minus +sq,H21.33.038,-0.029766176281192935,0.03971339866738992
+neurons,lowfrac,other_markers,within donor,gain: +sq+pairs minus +sq,H21.33.040,0.0012215505123640558,0.01836437365648366
+neurons,lowfrac,other_markers,within donor,gain: +sq minus additive,H20.33.001,0.02669481224269754,0.02764555003330555
+neurons,lowfrac,other_markers,within donor,gain: +sq minus additive,H20.33.004,0.04595581336607579,0.017954170933968346
+neurons,lowfrac,other_markers,within donor,gain: +sq minus additive,H20.33.012,-0.001869150953172305,0.017868317907946574
+neurons,lowfrac,other_markers,within donor,gain: +sq minus additive,H20.33.015,0.0010355664713381785,0.03308128032154948
+neurons,lowfrac,other_markers,within donor,gain: +sq minus additive,H20.33.025,0.024941724276200228,0.02657899990255216
+neurons,lowfrac,other_markers,within donor,gain: +sq minus additive,H20.33.035,0.0072375459355062954,0.08154343699913237
+neurons,lowfrac,other_markers,within donor,gain: +sq minus additive,H20.33.040,0.018326922066056683,0.029483360895274435
+neurons,lowfrac,other_markers,within donor,gain: +sq minus additive,H20.33.044,0.006563463291799465,0.03686885164681504
+neurons,lowfrac,other_markers,within donor,gain: +sq minus additive,H21.33.001,0.024959369102880435,0.03621874425170424
+neurons,lowfrac,other_markers,within donor,gain: +sq minus additive,H21.33.005,0.019768114297939787,0.04545069377337406
+neurons,lowfrac,other_markers,within donor,gain: +sq minus additive,H21.33.006,0.033127389371399474,0.026584929820343335
+neurons,lowfrac,other_markers,within donor,gain: +sq minus additive,H21.33.011,0.008186397436821258,0.01395131004185234
+neurons,lowfrac,other_markers,within donor,gain: +sq minus additive,H21.33.012,0.04274700928509367,0.039757368032277265
+neurons,lowfrac,other_markers,within donor,gain: +sq minus additive,H21.33.013,0.08923582163869215,0.07715217743998126
+neurons,lowfrac,other_markers,within donor,gain: +sq minus additive,H21.33.014,0.00016957325175148696,0.05880914460251828
+neurons,lowfrac,other_markers,within donor,gain: +sq minus additive,H21.33.015,0.06815313813014123,0.05938237457226728
+neurons,lowfrac,other_markers,within donor,gain: +sq minus additive,H21.33.016,0.03303229814564412,0.03380710603189062
+neurons,lowfrac,other_markers,within donor,gain: +sq minus additive,H21.33.019,0.057060391067303096,0.08333341689086395
+neurons,lowfrac,other_markers,within donor,gain: +sq minus additive,H21.33.021,0.055908251198990344,0.02963372521453155
+neurons,lowfrac,other_markers,within donor,gain: +sq minus additive,H21.33.022,0.03645278213255665,0.03754234118563993
+neurons,lowfrac,other_markers,within donor,gain: +sq minus additive,H21.33.023,-0.04546033570584451,0.08118107728992897
+neurons,lowfrac,other_markers,within donor,gain: +sq minus additive,H21.33.025,-0.007475091281255564,0.008172285677447719
+neurons,lowfrac,other_markers,within donor,gain: +sq minus additive,H21.33.028,0.02237263780141241,0.022318642009966683
+neurons,lowfrac,other_markers,within donor,gain: +sq minus additive,H21.33.031,0.008209472212637126,0.012416108974670537
+neurons,lowfrac,other_markers,within donor,gain: +sq minus additive,H21.33.032,0.04415715191473213,0.037228314198159036
+neurons,lowfrac,other_markers,within donor,gain: +sq minus additive,H21.33.038,0.004430500548134875,0.04555640176221357
+neurons,lowfrac,other_markers,within donor,gain: +sq minus additive,H21.33.040,0.003480932379473778,0.022351939096159994
+neurons,lowfrac,other_markers,LODO,gain: +sq+pairs minus +sq,H20.33.001,-0.005116607581391319,
+neurons,lowfrac,other_markers,LODO,gain: +sq+pairs minus +sq,H20.33.004,0.009713631144759205,
+neurons,lowfrac,other_markers,LODO,gain: +sq+pairs minus +sq,H20.33.012,0.01478760014374636,
+neurons,lowfrac,other_markers,LODO,gain: +sq+pairs minus +sq,H20.33.015,-0.002503003064679876,
+neurons,lowfrac,other_markers,LODO,gain: +sq+pairs minus +sq,H20.33.025,0.026361682221600735,
+neurons,lowfrac,other_markers,LODO,gain: +sq+pairs minus +sq,H20.33.035,0.013354918231066493,
+neurons,lowfrac,other_markers,LODO,gain: +sq+pairs minus +sq,H20.33.040,0.016827649539533085,
+neurons,lowfrac,other_markers,LODO,gain: +sq+pairs minus +sq,H20.33.044,0.024158166604053455,
+neurons,lowfrac,other_markers,LODO,gain: +sq+pairs minus +sq,H21.33.001,0.01571182648572611,
+neurons,lowfrac,other_markers,LODO,gain: +sq+pairs minus +sq,H21.33.005,-0.019692475665184284,
+neurons,lowfrac,other_markers,LODO,gain: +sq+pairs minus +sq,H21.33.006,-0.0015701919849167023,
+neurons,lowfrac,other_markers,LODO,gain: +sq+pairs minus +sq,H21.33.011,0.010690754941938052,
+neurons,lowfrac,other_markers,LODO,gain: +sq+pairs minus +sq,H21.33.012,0.008693058842047297,
+neurons,lowfrac,other_markers,LODO,gain: +sq+pairs minus +sq,H21.33.013,-0.0070749525313189565,
+neurons,lowfrac,other_markers,LODO,gain: +sq+pairs minus +sq,H21.33.014,0.005915219158170837,
+neurons,lowfrac,other_markers,LODO,gain: +sq+pairs minus +sq,H21.33.015,0.029145151837290273,
+neurons,lowfrac,other_markers,LODO,gain: +sq+pairs minus +sq,H21.33.016,0.01888056104603042,
+neurons,lowfrac,other_markers,LODO,gain: +sq+pairs minus +sq,H21.33.019,0.025751746900634198,
+neurons,lowfrac,other_markers,LODO,gain: +sq+pairs minus +sq,H21.33.021,0.017862028627688264,
+neurons,lowfrac,other_markers,LODO,gain: +sq+pairs minus +sq,H21.33.022,0.020177620581419475,
+neurons,lowfrac,other_markers,LODO,gain: +sq+pairs minus +sq,H21.33.023,0.01420299321051599,
+neurons,lowfrac,other_markers,LODO,gain: +sq+pairs minus +sq,H21.33.025,0.006395622738934348,
+neurons,lowfrac,other_markers,LODO,gain: +sq+pairs minus +sq,H21.33.028,0.03767532125450446,
+neurons,lowfrac,other_markers,LODO,gain: +sq+pairs minus +sq,H21.33.031,0.02819848647533052,
+neurons,lowfrac,other_markers,LODO,gain: +sq+pairs minus +sq,H21.33.032,0.01895890597409078,
+neurons,lowfrac,other_markers,LODO,gain: +sq+pairs minus +sq,H21.33.038,0.02031776085333492,
+neurons,lowfrac,other_markers,LODO,gain: +sq+pairs minus +sq,H21.33.040,0.017789734304977878,
+neurons,lowfrac,other_markers,LODO,gain: +sq minus additive,H20.33.001,0.019568944980393188,
+neurons,lowfrac,other_markers,LODO,gain: +sq minus additive,H20.33.004,0.03214961613166856,
+neurons,lowfrac,other_markers,LODO,gain: +sq minus additive,H20.33.012,-0.03822453731699893,
+neurons,lowfrac,other_markers,LODO,gain: +sq minus additive,H20.33.015,0.026932767479302955,
+neurons,lowfrac,other_markers,LODO,gain: +sq minus additive,H20.33.025,0.04786487848025789,
+neurons,lowfrac,other_markers,LODO,gain: +sq minus additive,H20.33.035,0.003652621108504839,
+neurons,lowfrac,other_markers,LODO,gain: +sq minus additive,H20.33.040,-0.018640671645811735,
+neurons,lowfrac,other_markers,LODO,gain: +sq minus additive,H20.33.044,0.03612428517783006,
+neurons,lowfrac,other_markers,LODO,gain: +sq minus additive,H21.33.001,0.09449766580727348,
+neurons,lowfrac,other_markers,LODO,gain: +sq minus additive,H21.33.005,-0.02078340139010848,
+neurons,lowfrac,other_markers,LODO,gain: +sq minus additive,H21.33.006,0.02569450871303669,
+neurons,lowfrac,other_markers,LODO,gain: +sq minus additive,H21.33.011,-0.01658476440527501,
+neurons,lowfrac,other_markers,LODO,gain: +sq minus additive,H21.33.012,0.021361237381325004,
+neurons,lowfrac,other_markers,LODO,gain: +sq minus additive,H21.33.013,0.07384053268991653,
+neurons,lowfrac,other_markers,LODO,gain: +sq minus additive,H21.33.014,0.021757153052781808,
+neurons,lowfrac,other_markers,LODO,gain: +sq minus additive,H21.33.015,0.03930206975125605,
+neurons,lowfrac,other_markers,LODO,gain: +sq minus additive,H21.33.016,0.01455000754330793,
+neurons,lowfrac,other_markers,LODO,gain: +sq minus additive,H21.33.019,0.0710920406199873,
+neurons,lowfrac,other_markers,LODO,gain: +sq minus additive,H21.33.021,-0.030314279520184395,
+neurons,lowfrac,other_markers,LODO,gain: +sq minus additive,H21.33.022,0.06187553024122894,
+neurons,lowfrac,other_markers,LODO,gain: +sq minus additive,H21.33.023,-0.040395600936733556,
+neurons,lowfrac,other_markers,LODO,gain: +sq minus additive,H21.33.025,-0.04675138062686024,
+neurons,lowfrac,other_markers,LODO,gain: +sq minus additive,H21.33.028,0.060699598735983074,
+neurons,lowfrac,other_markers,LODO,gain: +sq minus additive,H21.33.031,0.04934969912894671,
+neurons,lowfrac,other_markers,LODO,gain: +sq minus additive,H21.33.032,-0.006053675209333198,
+neurons,lowfrac,other_markers,LODO,gain: +sq minus additive,H21.33.038,-0.025721249257025236,
+neurons,lowfrac,other_markers,LODO,gain: +sq minus additive,H21.33.040,0.004775442779159977,
