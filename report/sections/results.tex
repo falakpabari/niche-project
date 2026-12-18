@@ -1,22 +1,7 @@
 \section{Results}
 
 \subsection{Within a patient: baselines and controls}\label{sec:baselines}
-On \patientTwentyone{} the DM head reaches \dmBlockTwentyone\pc\ of the ceiling on block folds. Ridge regression reaches \ridgeTwentyone\pc, kNN \knnTwentyone\pc, an MLP with squared error \mlpTwentyone\pc, ENVI with a ridge head \enviTwentyone\pc, the Tangram-style mapping \tangramTwentyone\pc, optimal transport \otCompositionBlockTwentyone\pc, and the subtype-mean floor \floorTwentyone\pc. In the four patients the head reaches \dmWithinEighteen, \dmWithinTwentyone, \dmWithinTwentyfive\ and \dmWithinThirtythree\pc.
-
-\begin{figure}[tbp]\centering
-\begin{minipage}[c]{0.58\textwidth}\centering
-\begin{tikzpicture}[box/.style={draw,rounded corners=2pt,align=center,font=\scriptsize,minimum height=1.0cm,inner sep=2pt,text width=1.35cm},arr/.style={-{Latex[length=1.6mm]},thick},node distance=0.38cm]
-\node[box] (x) {expression, \panelGenes\ genes};
-\node[box,right=of x] (m) {MLP \hiddenOne, \hiddenTwo};
-\node[box,right=of m] (a) {$\alpha$, \nTypes\ types};
-\node[box,right=of a] (d) {Dirichlet-multinomial likelihood};
-\node[box,below=0.7cm of d] (n) {neighbor counts $n_i$};
-\draw[arr] (x)--(m); \draw[arr] (m)--(a); \draw[arr] (a)--(d); \draw[arr] (n)--(d);
-\end{tikzpicture}
-\end{minipage}\hfill
-\begin{minipage}[c]{0.38\textwidth}\centering\includegraphics[width=\textwidth]{within_patient_baselines.png}\end{minipage}
-\caption{Left: the model; neighbor counts enter only the training loss. Right: within-patient scores of the DM head and the baselines on \patientTwentyone{}.}\label{fig:model}
-\end{figure}
+On \patientTwentyone{} the DM head reaches \dmBlockTwentyone\pc\ of the ceiling on block folds (Figure~\ref{fig:model}, right). Ridge regression reaches \ridgeTwentyone\pc, kNN \knnTwentyone\pc, an MLP with squared error \mlpTwentyone\pc, ENVI with a ridge head \enviTwentyone\pc, the Tangram-style mapping \tangramTwentyone\pc, optimal transport \otCompositionBlockTwentyone\pc, and the subtype-mean floor \floorTwentyone\pc. In the four patients the head reaches \dmWithinEighteen, \dmWithinTwentyone, \dmWithinTwentyfive\ and \dmWithinThirtythree\pc.
 
 Four controls bound this claim. A random holdout gives \dmRandomTwentyone\pc, because held-out cells then sit beside training cells, so I report block folds. Permuting the targets and retraining gives \placeboBlockTwentyone\pc. At \trainSizeThousand\ training cells, squared error, multinomial and DM heads reach \headMseBlockThousand, \headMultinomialBlockThousand\ and \headDmBlockThousand\pc. Training on one \patientTwentyfive{} section and testing on its other sections \sectionOneLabel, \sectionTwoLabel\ and \sectionFiveLabel\ gives the MLP \sectionMlpOne, \sectionMlpTwo\ and \sectionMlpFive\pc.
 
@@ -37,7 +22,7 @@ patient & no alignment & MMD & flag, none & flag, MMD\\\midrule
 \end{tabular}\end{table}
 
 \subsection{Across patients}
-On an unseen patient the head reaches \dmLopoEighteen, \dmLopoTwentyone, \dmLopoTwentyfive\ and \dmLopoThirtythree\pc, a loss of \lossPointsMin\ to \lossPointsMax\ points (Table~\ref{tab:routes}). Ridge regression, a subtype-embedding input and kNN score the same or lower (ridge \ridgeLopoEighteen, \ridgeLopoTwentyone, \ridgeLopoTwentyfive, \ridgeLopoThirtythree\pc). Patients are separable: a classifier on principal components tells them apart with AUC \domainAucPcsMin\ to \domainAucPcsMax, and the silhouette of patient labels is at most \silhouettePatientTwentyfive. \patientTwentyone{}, the closest patient to the rest by expression distance, loses \lossPointsTwentyone\ points. \patientEighteen{}, the farthest, loses \lossPointsEighteen.
+On an unseen patient the head reaches \dmLopoEighteen, \dmLopoTwentyone, \dmLopoTwentyfive\ and \dmLopoThirtythree\pc, a loss of \lossPointsMin\ to \lossPointsMax\ points (Table~\ref{tab:routes}, Figure~\ref{fig:s1}). Ridge regression, a subtype-embedding input and kNN score the same or lower (ridge \ridgeLopoEighteen, \ridgeLopoTwentyone, \ridgeLopoTwentyfive, \ridgeLopoThirtythree\pc). Patients are separable: a classifier on principal components tells them apart with AUC \domainAucPcsMin\ to \domainAucPcsMax, and the silhouette of patient labels is at most \silhouettePatientTwentyfive. \patientTwentyone{}, the closest patient to the rest by expression distance, loses \lossPointsTwentyone\ points. \patientEighteen{}, the farthest, loses \lossPointsEighteen.
 
 True labels of the annulus and ring out to \ringOuterUm~\textmu m around the cell raise the scores to \ctxTrueEighteen, \ctxTrueTwentyone, \ctxTrueTwentyfive\ and \ctxTrueThirtythree\pc. An earlier version of this test let the rings contain the cell's own neighbors. It scored \ctxLeakedGlobalEighteen, \ctxLeakedGlobalTwentyone, \ctxLeakedGlobalTwentyfive\ and \ctxLeakedGlobalThirtythree\pc, above the within-patient values, and I discarded it. No route that estimates context without labels recovers the gain. Labels of a random \surveyPercentTen\pc\ of cells in the same tumor do help, giving \surveyTenEighteen, \surveyTenTwentyone, \surveyTenTwentyfive\ and \surveyTenThirtythree\pc.
 
@@ -60,7 +45,6 @@ labels of \surveyPercentThree\pc\ of cells & \surveyThreeEighteen & \surveyThree
 labels of \surveyPercentTen\pc\ of cells & \surveyTenEighteen & \surveyTenTwentyone & \surveyTenTwentyfive & \surveyTenThirtythree\\
 true-label rings (bound) & \ctxTrueEighteen & \ctxTrueTwentyone & \ctxTrueTwentyfive & \ctxTrueThirtythree\\\bottomrule
 \end{tabular}\end{table}
-
 
 \subsection{Other datasets}
 Table~\ref{tab:datasets} repeats the three settings on the other sets. The loss on a new sample follows the divergence of ring composition between samples: brain \brainDivergence\ bits and a loss of \brainLoss\ points, SEA-AD \seaadDivergence\ bits and \seaadLayerLoss, glioblastoma \gbmDivergence\ bits and \gbmLoss, lung \lungDivergence\ bits and \lungLoss. True-label context raises the leave-one-out score in every set (Figure~\ref{fig:ext}).

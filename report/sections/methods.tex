@@ -7,11 +7,26 @@ For each section I build a Delaunay triangulation of the cell centroids and remo
 A target built from a handful of neighbors is noisy, so a score needs a reference. For each cell I split its neighbors at random into two halves and compute the correlation $r$ between the halves' composition vectors over the held-out cells. The Spearman-Brown correction \citep{brown1910} gives the ceiling $\rho=2r/(1+r)$, the share of variance that a perfect model could explain. The ceilings of \patientEighteen{}, \patientTwentyone{}, \patientTwentyfive{} and \patientThirtythree{} are \ceilingSplitHalfEighteen, \ceilingSplitHalfTwentyone, \ceilingSplitHalfTwentyfive\ and \ceilingSplitHalfThirtythree. A resampling estimator gives values \ceilingResamplingGapMin\ to \ceilingResamplingGapMax\ higher, so the split-half ceiling is conservative. Every score in this report is the $R^2$ of the held-out predictions divided by $\rho$ for the same cells and folds, shown as a percentage.
 
 \subsection{Model}
-The head is a network with two hidden layers of \hiddenOne\ and \hiddenTwo\ units, ReLU and dropout \dropoutRate. It outputs \nTypes\ positive concentrations $\alpha_{ik}$ through a softplus. The likelihood of the counts is Dirichlet-multinomial,
+The head is a network with two hidden layers of \hiddenOne\ and \hiddenTwo\ units, ReLU and dropout \dropoutRate. It outputs \nTypes\ positive concentrations $\alpha_{ik}$ through a softplus (Figure~\ref{fig:model}). The likelihood of the counts is Dirichlet-multinomial,
 \begin{equation}
 p(\mathbf{n}_i\mid\alpha_i)=\frac{N_i!\,\Gamma(A_i)}{\Gamma(N_i+A_i)}\prod_{k}\frac{\Gamma(n_{ik}+\alpha_{ik})}{n_{ik}!\,\Gamma(\alpha_{ik})},\qquad A_i=\sum_k\alpha_{ik},
 \end{equation}
 and the prediction is $\alpha_i/A_i$. I choose it over a multinomial or squared error because neighbor counts are overdispersed. Their variance is \dispersionSubtypeMin\ to \dispersionSubtypeMax\ times the multinomial value within a cell subtype, and \dispersionModelMin\ to \dispersionModelMax\ times around the model's own prediction. Training uses Adam with learning rate \learningRate, weight decay \weightDecay, batches of \batchSize\ and early stopping on a validation set of training cells. One fit takes about \fitSeconds\ seconds on a CPU.
+
+\begin{figure}[tbp]\centering
+\begin{minipage}[c]{0.58\textwidth}\centering
+\begin{tikzpicture}[box/.style={draw,rounded corners=2pt,align=center,font=\scriptsize,minimum height=1.0cm,inner sep=2pt,text width=1.35cm},arr/.style={-{Latex[length=1.6mm]},thick},node distance=0.38cm]
+\node[box] (x) {expression, \panelGenes\ genes};
+\node[box,right=of x] (m) {MLP \hiddenOne, \hiddenTwo};
+\node[box,right=of m] (a) {$\alpha$, \nTypes\ types};
+\node[box,right=of a] (d) {Dirichlet-multinomial likelihood};
+\node[box,below=0.7cm of d] (n) {neighbor counts $n_i$};
+\draw[arr] (x)--(m); \draw[arr] (m)--(a); \draw[arr] (a)--(d); \draw[arr] (n)--(d);
+\end{tikzpicture}
+\end{minipage}\hfill
+\begin{minipage}[c]{0.38\textwidth}\centering\includegraphics[width=\textwidth]{within_patient_baselines.png}\end{minipage}
+\caption{Left: the model; neighbor counts enter only the training loss. Right: within-patient scores of the DM head and the baselines on \patientTwentyone{}.}\label{fig:model}
+\end{figure}
 
 \subsection{Baselines}
 The floor predicts the mean composition of the cell's subtype. I compare it with kNN, ridge regression, an MLP with squared error, ENVI \citep{envi2025} with a ridge head, a re-implementation of Tangram \citep{tangram2021}, fused Gromov-Wasserstein transport through moscot \citep{moscot2025}, and a coupling model with a graph network \citep{kipf2017}.

@@ -1,11 +1,11 @@
-\documentclass[10pt,letterpaper]{article}
+\documentclass[11pt,letterpaper]{article}
 \usepackage[margin=1in]{geometry}
 \usepackage{times}
 \usepackage[T1]{fontenc}
 \renewcommand{\ttdefault}{lmtt}
 \usepackage{graphicx,booktabs,array,amsmath,microtype,float,tikz}
 \usetikzlibrary{positioning,arrows.meta}
-\graphicspath{{figures/}}
+\graphicspath{{figures/}{../figures/}}
 \usepackage[numbers,sort&compress]{natbib}
 \usepackage[font=footnotesize,labelfont=bf,skip=2pt,belowskip=0pt,aboveskip=2pt]{caption}
 \usepackage[hidelinks]{hyperref}
@@ -32,4 +32,15 @@
 \input{sections/contributions}
 \bibliographystyle{unsrtnat}
 \bibliography{refs}
+\clearpage
+\section*{Supplementary figures}
+\setcounter{figure}{0}\renewcommand{\thefigure}{S\arabic{figure}}
+\begin{figure}[h]\centering
+\includegraphics[width=0.9\textwidth]{unseen_patient_by_method.png}
+\caption{Accuracy on an unseen patient by method. The dashed line is the DM head within the patient.}\label{fig:s1}
+\end{figure}
+\begin{figure}[h]\centering
+\includegraphics[width=0.9\textwidth]{population_graph_context.png}
+\caption{Population-graph input on the scRNA side: gain over the DM head within a patient and on an unseen patient.}\label{fig:s2}
+\end{figure}
 \end{document}
