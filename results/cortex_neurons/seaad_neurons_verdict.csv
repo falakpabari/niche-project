@@ -1,0 +1,12 @@
+,0
+focal_neurons,684807
+within_all_donors,0.3009636442223598
+within_same_donors,0.3009636442223598
+lodo,0.19662026101153454
+loss_mean_points,10.434338321082528
+loss_median_points,0.10743709003097068
+donors_le_15,19
+n_lodo_donors,27
+n_within_donors,27
+mean_loss_le_15_pass,True
+note,LODO on all 27 donors

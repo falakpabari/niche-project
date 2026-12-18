@@ -1,0 +1,1 @@
+FOCAL COUNT: neurons total 684807 (excitatory 535676, inhibitory 149131) in 27 donors; per donor min 3815 median 24063 max 99897; microglia reference 195620; ratio neurons/microglia 3.50

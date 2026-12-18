@@ -1,0 +1,37 @@
+2026-12-18 09:49:32 [0min] FOCAL COUNT: neurons total 684807 (excitatory 535676, inhibitory 149131) in 27 donors; per donor min 3815 median 24063 max 99897; microglia reference 195620; ratio neurons/microglia 3.50
+2026-12-18 09:51:16 [2min] SECTIONS BUILT: 69 sections, 27 donors, focal neurons 684807, ceiling median 0.196 (range 0.097 to 0.318)
+2026-12-18 09:51:35 [2min] WITHIN DONOR H20.33.001 (1/27): fraction of ceiling mean over repeats = 0.287, sections=3, focal cells=37821, elapsed=0min
+2026-12-18 09:51:56 [2min] WITHIN DONOR H20.33.004 (2/27): fraction of ceiling mean over repeats = 0.344, sections=5, focal cells=36248, elapsed=1min
+2026-12-18 09:52:10 [3min] WITHIN DONOR H20.33.012 (3/27): fraction of ceiling mean over repeats = 0.312, sections=3, focal cells=30939, elapsed=1min
+2026-12-18 09:52:23 [3min] WITHIN DONOR H20.33.015 (4/27): fraction of ceiling mean over repeats = 0.349, sections=3, focal cells=45665, elapsed=1min
+2026-12-18 09:52:35 [3min] WITHIN DONOR H20.33.025 (5/27): fraction of ceiling mean over repeats = 0.306, sections=3, focal cells=24686, elapsed=1min
+2026-12-18 09:52:48 [3min] WITHIN DONOR H20.33.035 (6/27): fraction of ceiling mean over repeats = 0.443, sections=2, focal cells=35050, elapsed=2min
+2026-12-18 09:52:57 [3min] WITHIN DONOR H20.33.040 (7/27): fraction of ceiling mean over repeats = 0.372, sections=2, focal cells=18433, elapsed=2min
+2026-12-18 09:53:11 [4min] WITHIN DONOR H20.33.044 (8/27): fraction of ceiling mean over repeats = 0.486, sections=3, focal cells=29182, elapsed=2min
+2026-12-18 09:53:23 [4min] WITHIN DONOR H21.33.001 (9/27): fraction of ceiling mean over repeats = 0.477, sections=2, focal cells=33491, elapsed=2min
+2026-12-18 09:53:30 [4min] WITHIN DONOR H21.33.005 (10/27): fraction of ceiling mean over repeats = 0.084, sections=2, focal cells=8086, elapsed=2min
+2026-12-18 09:53:41 [4min] WITHIN DONOR H21.33.006 (11/27): fraction of ceiling mean over repeats = 0.204, sections=3, focal cells=15210, elapsed=2min
+2026-12-18 09:53:55 [4min] WITHIN DONOR H21.33.011 (12/27): fraction of ceiling mean over repeats = 0.497, sections=3, focal cells=25268, elapsed=3min
+2026-12-18 09:54:06 [5min] WITHIN DONOR H21.33.012 (13/27): fraction of ceiling mean over repeats = 0.395, sections=3, focal cells=15440, elapsed=3min
+2026-12-18 09:54:09 [5min] WITHIN DONOR H21.33.013 (14/27): fraction of ceiling mean over repeats = 0.199, sections=1, focal cells=3815, elapsed=3min
+2026-12-18 09:54:15 [5min] WITHIN DONOR H21.33.014 (15/27): fraction of ceiling mean over repeats = 0.542, sections=1, focal cells=11281, elapsed=3min
+2026-12-18 09:54:30 [5min] WITHIN DONOR H21.33.015 (16/27): fraction of ceiling mean over repeats = 0.443, sections=3, focal cells=32222, elapsed=3min
+2026-12-18 09:54:43 [5min] WITHIN DONOR H21.33.016 (17/27): fraction of ceiling mean over repeats = 0.313, sections=3, focal cells=24063, elapsed=3min
+2026-12-18 09:54:52 [5min] WITHIN DONOR H21.33.019 (18/27): fraction of ceiling mean over repeats = 0.374, sections=2, focal cells=18464, elapsed=4min
+2026-12-18 09:54:59 [5min] WITHIN DONOR H21.33.021 (19/27): fraction of ceiling mean over repeats = 0.047, sections=2, focal cells=7373, elapsed=4min
+2026-12-18 09:55:10 [6min] WITHIN DONOR H21.33.022 (20/27): fraction of ceiling mean over repeats = 0.182, sections=3, focal cells=13204, elapsed=4min
+2026-12-18 09:55:22 [6min] WITHIN DONOR H21.33.023 (21/27): fraction of ceiling mean over repeats = 0.113, sections=3, focal cells=21008, elapsed=4min
+2026-12-18 09:55:35 [6min] WITHIN DONOR H21.33.025 (22/27): fraction of ceiling mean over repeats = 0.294, sections=3, focal cells=33839, elapsed=4min
+2026-12-18 09:55:44 [6min] WITHIN DONOR H21.33.028 (23/27): fraction of ceiling mean over repeats = -0.094, sections=3, focal cells=7749, elapsed=4min
+2026-12-18 09:55:59 [6min] WITHIN DONOR H21.33.031 (24/27): fraction of ceiling mean over repeats = 0.389, sections=2, focal cells=99897, elapsed=5min
+2026-12-18 09:56:04 [7min] WITHIN DONOR H21.33.032 (25/27): fraction of ceiling mean over repeats = 0.343, sections=1, focal cells=9546, elapsed=5min
+2026-12-18 09:56:11 [7min] WITHIN DONOR H21.33.038 (26/27): fraction of ceiling mean over repeats = 0.087, sections=2, focal cells=8727, elapsed=5min
+2026-12-18 09:56:25 [7min] WITHIN DONOR H21.33.040 (27/27): fraction of ceiling mean over repeats = 0.339, sections=3, focal cells=38100, elapsed=5min
+2026-12-18 09:56:25 [7min] WITHIN DONE: mean fraction of ceiling over 27 donors 0.301
+2026-12-18 09:56:42 [7min] LODO DONOR H20.33.001 (1/5): fraction of ceiling = 0.286, within = 0.287, loss = 0.1 points
+2026-12-18 09:56:59 [7min] LODO DONOR H20.33.004 (2/5): fraction of ceiling = 0.155, within = 0.344, loss = 18.9 points
+2026-12-18 09:57:19 [8min] LODO DONOR H20.33.012 (3/5): fraction of ceiling = 0.058, within = 0.312, loss = 25.3 points
+2026-12-18 09:57:38 [8min] LODO DONOR H20.33.015 (4/5): fraction of ceiling = -0.028, within = 0.349, loss = 37.7 points
+2026-12-18 09:58:01 [9min] LODO DONOR H20.33.025 (5/5): fraction of ceiling = 0.432, within = 0.306, loss = -12.7 points
+2026-12-18 09:58:01 [9min] LODO DONE (5 of 27 donors only): mean fraction of ceiling 0.181
+2026-12-18 09:58:01 [9min] SUMMARY (LODO on 5 of 27 donors only): focal=684807, within(all 27 donors)=0.301, lodo(5 donors)=0.181, loss=13.9 points (within of the same 5 donors 0.319), donors_le_15=2/5
