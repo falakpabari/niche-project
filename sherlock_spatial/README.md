@@ -24,3 +24,6 @@ Models, targets and questions differ: 4480 is about transferring niche signal to
 1. Port the two SNU21 evaluation harnesses (`../src/07_ot_mapping.py` holdout loop, `../src/21_mlp_encoder.py`) as thin examples that call `spatialkit` instead of the 4480 config.
 2. Decide the SHERLOCK target: perturbation shift of a latent baseline vs the niche composition; define its split-half ceiling with `split_half_ceiling` before fitting anything.
 3. Reproduce the 4480 numbers (graph degree, ceiling 0.41 / 0.43) from `spatialkit` on SNU21 as a regression test before using it on new data.
+Outputs: `results/final/` (f_items.csv, f_items_summary.csv, f_decision.txt, f_items_notes.md), `figures/f_gain_within.png`, `figures/f_gain_lopo.png`; results in `STATUS.md`.
+
+New files (scripts/16_extra_runs.py; needs the 4480 SNU21 nuclear count file for item 1 and a CellChatDB.human export for item 3, neither committed): `results/final/f_nuclear.csv` and `f_nuclear_notes.md` (nucleus-only vs depth-matched whole-cell refit), `results/final/interaction_genes.csv` and `figures/interaction_genes.png` (per-gene held-out R2 gain of pairs beyond squares), `results/final/lr_pairs.txt` and `lr_pairs.csv` (CellChatDB human pairs fully on the 348-gene panel).
