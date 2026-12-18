@@ -131,7 +131,7 @@ newcommand includegraphics textsuperscript texttt footnotesize setlength renewco
 def check_pdf(m):
     pdf = os.path.join(HERE, "report.pdf")
     txt = subprocess.run(["pdftotext", "-layout", pdf, "-"], capture_output=True, text=True).stdout
-    txt = txt.split("\nReferences")[0]
+    txt = re.split(r"[\n\f]References", txt)[0]
     txt = txt[txt.find("Abstract"):]
     values = {v.replace(",", "").lstrip("-") for v in m.values() if re.fullmatch(r"-?[\d,]+\.?\d*", v)}
     untraced = []
