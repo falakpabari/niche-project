@@ -1,0 +1,85 @@
+row,description,printed_in_report,old_value,route,new_formula,diff_formula,printed_new_formula,beyond_rounding_formula,new_rederived,diff_rederived,printed_new_rederived,beyond_rounding_rederived,change_source
+ceilingSplitHalfEighteen,"split-half ceiling (Spearman-Brown reliability), block holdout, SNU18",0.425,0.4253207992974072,ceiling,0.4253207992974072,0.0,0.425,False,0.4239448070400436,-0.0013759922573635675,0.424,True,"re-estimated ceiling: different random half draws (unintended code-path difference, not the formula)"
+ceilingSplitHalfTwentyone,"split-half ceiling (Spearman-Brown reliability), block holdout, SNU21",0.411,0.4106430585495371,ceiling,0.4106430585495371,0.0,0.411,False,0.4100126108194835,-0.0006304477300536071,0.410,True,"re-estimated ceiling: different random half draws (unintended code-path difference, not the formula)"
+ceilingSplitHalfTwentyfive,"split-half ceiling (Spearman-Brown reliability), block holdout, SNU25",0.292,0.2918168696028547,ceiling,0.2918168696028548,1.1102230246251565e-16,0.292,False,0.2926976585602251,0.0008807889573704264,0.293,True,"re-estimated ceiling: different random half draws (unintended code-path difference, not the formula)"
+ceilingSplitHalfThirtythree,"split-half ceiling (Spearman-Brown reliability), block holdout, SNU33",0.601,0.6014405667833043,ceiling,0.6014405667833043,0.0,0.601,False,0.601282769791714,-0.00015779699159024219,0.601,False,none
+dmWithinEighteen,"DM head, within patient, SNU18",77,76.87802501465221,R2 / reliability,76.87802501465221,0.0,77,False,77.12754704069172,0.249522026039517,77,False,none
+dmWithinTwentyone,"DM head, within patient, SNU21",85,85.3545945067235,R2 / reliability,85.35459450672349,-1.1102230246251565e-14,85,False,85.48583830005184,0.13124379332833946,85,False,none
+dmWithinTwentyfive,"DM head, within patient, SNU25",79,79.24337680932638,R2 / reliability,79.24337680932636,-2.220446049250313e-14,79,False,79.00491678343576,-0.23846002589061888,79,False,none
+dmWithinThirtythree,"DM head, within patient, SNU33",76,76.11574346070303,R2 / reliability,76.11574346070303,0.0,76,False,76.13571881328949,0.01997535258645433,76,False,none
+dmLopoEighteen,"DM head, leave one patient out, SNU18",17,17.07893247481374,R2 / reliability,17.078932474813737,-2.7755575615628914e-15,17,False,17.134365348289553,0.05543287347581083,17,False,none
+dmLopoTwentyone,"DM head, leave one patient out, SNU21",63,63.16192308975681,R2 / reliability,63.16192308975681,0.0,63,False,63.25904276360823,0.09711967385142017,63,False,none
+dmLopoTwentyfive,"DM head, leave one patient out, SNU25",30,30.080096083867282,R2 / reliability,30.080096083867275,-5.551115123125783e-15,30,False,29.989578733651246,-0.09051735021603502,30,False,none
+dmLopoThirtythree,"DM head, leave one patient out, SNU33",54,53.83220370745959,R2 / reliability,53.83220370745959,0.0,54,False,53.84633110345774,0.014127395998153602,54,False,none
+ctxTrueEighteen,"oracle rings (true-label context), LOPO, SNU18",55,55.253536404733595,R2 / reliability,55.253536404733595,0.0,55,False,55.43287210367915,0.17933569894555967,55,False,none
+ctxTrueTwentyone,"oracle rings (true-label context), LOPO, SNU21",90,90.25967013424548,R2 / reliability,90.25967013424548,0.0,90,False,90.3984561194809,0.1387859852354123,90,False,none
+ctxTrueTwentyfive,"oracle rings (true-label context), LOPO, SNU25",71,70.83379467913682,R2 / reliability,70.8337946791368,-1.1102230246251565e-14,71,False,70.62064085867607,-0.21315382046074305,71,False,none
+ctxTrueThirtythree,"oracle rings (true-label context), LOPO, SNU33",73,73.28187746622024,R2 / reliability,73.28187746622024,0.0,73,False,73.3011091162578,0.01923165003756555,73,False,none
+ctxPredictedEighteen,"rings predicted from expression, LOPO, SNU18",20,19.79229807774866,R2 / reliability,19.79229807774866,0.0,20,False,19.85653768738219,0.06423960963352904,20,False,none
+ctxPredictedTwentyone,"rings predicted from expression, LOPO, SNU21",60,60.366081974629026,R2 / reliability,60.366081974629026,0.0,60,False,60.45890267903875,0.09282070440972401,60,False,none
+ctxPredictedTwentyfive,"rings predicted from expression, LOPO, SNU25",29,29.2337508865268,R2 / reliability,29.233750886526792,-5.551115123125783e-15,29,False,29.14578036742519,-0.08797051910161002,29,False,none
+ctxPredictedThirtythree,"rings predicted from expression, LOPO, SNU33",53,53.36910665704334,R2 / reliability,53.36910665704334,0.0,53,False,53.38311252066931,0.014005863625965453,53,False,none
+ctxHarmonySmoothedEighteen,"smoothed over Harmony neighbors, LOPO, SNU18",18,17.66408608728196,R2 / reliability,17.66408608728196,0.0,18,False,17.721418186380436,0.057332099098475475,18,False,none
+ctxHarmonySmoothedTwentyone,"smoothed over Harmony neighbors, LOPO, SNU21",63,63.17015016481757,R2 / reliability,63.17015016481757,0.0,63,False,63.26728248886722,0.09713232404964245,63,False,none
+ctxHarmonySmoothedTwentyfive,"smoothed over Harmony neighbors, LOPO, SNU25",27,27.224786054793547,R2 / reliability,27.224786054793544,-5.551115123125783e-15,27,False,27.142860934374795,-0.0819251204187521,27,False,none
+ctxHarmonySmoothedThirtythree,"smoothed over Harmony neighbors, LOPO, SNU33",54,54.47071330415068,R2 / reliability,54.47071330415068,0.0,54,False,54.48500826672236,0.014294962571681502,54,False,none
+surveyOneEighteen,"1% labelled, LOPO, SNU18",22,22.074801891971,R2 / reliability,22.074801891970996,-2.7755575615628914e-15,22,False,22.146449795145614,0.07164790317461533,22,False,none
+surveyOneTwentyone,"1% labelled, LOPO, SNU21",67,66.67672463667682,R2 / reliability,66.67672463667682,0.0,67,False,66.77924877516756,0.10252413849073383,67,False,none
+surveyOneTwentyfive,"1% labelled, LOPO, SNU25",37,36.67249525306181,R2 / reliability,36.6724952530618,-1.1102230246251565e-14,37,False,36.56213998402071,-0.11035526904110138,37,False,none
+surveyOneThirtythree,"1% labelled, LOPO, SNU33",57,56.986807083164926,R2 / reliability,56.986807083164926,0.0,57,False,57.00176235407876,0.014955270913830088,57,False,none
+surveyThreeEighteen,"3% labelled, LOPO, SNU18",28,27.9569362807441,R2 / reliability,27.9569362807441,0.0,28,False,28.047675752541135,0.09073947179703556,28,False,none
+surveyThreeTwentyone,"3% labelled, LOPO, SNU21",74,73.72747601626759,R2 / reliability,73.72747601626759,0.0,74,False,73.84084160227758,0.11336558600998359,74,False,none
+surveyThreeTwentyfive,"3% labelled, LOPO, SNU25",43,43.45190084393725,R2 / reliability,43.451900843937246,-5.551115123125783e-15,43,False,43.32114491432596,-0.13075592961129257,43,False,none
+surveyThreeThirtythree,"3% labelled, LOPO, SNU33",61,61.3840408649319,R2 / reliability,61.3840408649319,0.0,61,False,61.40015011912438,0.016109254192486766,61,False,none
+surveyTenEighteen,"10% labelled, LOPO, SNU18",38,37.86431337182583,R2 / reliability,37.86431337182583,0.0,38,False,37.98720909118559,0.12289571935976129,38,False,none
+surveyTenTwentyone,"10% labelled, LOPO, SNU21",80,79.95197243539786,R2 / reliability,79.95197243539786,0.0,80,False,80.07490899443312,0.12293655903524714,80,False,none
+surveyTenTwentyfive,"10% labelled, LOPO, SNU25",56,56.26159153969385,R2 / reliability,56.261591539693846,-1.1102230246251565e-14,56,False,56.09228855040449,-0.16930298928936605,56,False,none
+surveyTenThirtythree,"10% labelled, LOPO, SNU33",66,66.43675466396856,R2 / reliability,66.43675466396856,0.0,66,False,66.45418992162715,0.01743525765859344,66,False,none
+ctxEnvironmentAxesEighteen,"true environmental axes, LOPO, SNU18",18,17.99182693320505,R2 / reliability,17.99182693320505,0.0,18,False,18.05022277659033,0.05839584338528381,18,False,none
+ctxEnvironmentAxesTwentyone,"true environmental axes, LOPO, SNU21",65,65.14744375924715,R2 / reliability,65.14744375924715,0.0,65,False,65.24761642943581,0.1001726701886585,65,False,none
+ctxEnvironmentAxesTwentyfive,"true environmental axes, LOPO, SNU25",25,24.85174735964407,R2 / reliability,24.851747359644065,-2.7755575615628914e-15,25,False,24.776963212912577,-0.07478414673149358,25,False,none
+ctxEnvironmentAxesThirtythree,"true environmental axes, LOPO, SNU33",54,54.265193225922005,R2 / reliability,54.265193225922005,0.0,54,False,54.279434253054845,0.014241027132844142,54,False,none
+ctxProgramsEighteen,"multicellular programs, LOPO, SNU18",17,17.09506263967984,R2 / reliability,17.09506263967984,0.0,17,False,17.15054786662619,0.05548522694635294,17,False,none
+ctxProgramsTwentyone,"multicellular programs, LOPO, SNU21",54,54.353471928685124,R2 / reliability,54.353471928685124,0.0,54,False,54.4370474629339,0.08357553424876984,54,False,none
+ctxProgramsTwentyfive,"multicellular programs, LOPO, SNU25",27,27.27738952571813,R2 / reliability,27.277389525718128,-5.551115123125783e-15,27,False,27.19530611036618,-0.0820834153519523,27,False,none
+ctxProgramsThirtythree,"multicellular programs, LOPO, SNU33",53,52.960900850203764,R2 / reliability,52.960900850203764,0.0,53,False,52.97479958678151,0.01389873657774432,53,False,none
+tumorLevelEighteen,"tumor-level context distribution, LOPO, SNU18",28,27.64280026892354,R2 / reliability,27.64280026892354,0.0,28,False,27.732520153470432,0.0897198845468905,28,False,none
+tumorLevelTwentyone,"tumor-level context distribution, LOPO, SNU21",63,62.963820115437244,R2 / reliability,62.963820115437244,0.0,63,False,63.06063518019328,0.09681506475603952,63,False,none
+tumorLevelTwentyfive,"tumor-level context distribution, LOPO, SNU25",50,49.85505088697485,R2 / reliability,49.85505088697483,-1.6653345369377348e-14,50,False,49.705026529054166,-0.15002435792068614,50,False,none
+tumorLevelThirtythree,"tumor-level context distribution, LOPO, SNU33",40,40.195186395952945,R2 / reliability,40.195186395952945,0.0,40,False,40.2057349761025,0.010548580149549736,40,False,none
+neighborMeanFifteenEighteen,"neighbor mean k=15, LOPO, SNU18",16,16.10260484678743,R2 / reliability,16.10260484678743,0.0,16,False,16.154868866123493,0.052264019336062395,16,False,none
+neighborMeanFifteenTwentyone,"neighbor mean k=15, LOPO, SNU21",69,68.65762374530027,R2 / reliability,68.65762374530027,0.0,69,False,68.76319377387716,0.10557002857689568,69,False,none
+neighborMeanFifteenTwentyfive,"neighbor mean k=15, LOPO, SNU25",28,28.486922125871388,R2 / reliability,28.486922125871384,-5.551115123125783e-15,28,False,28.401198971947437,-0.08572315392395002,28,False,none
+neighborMeanFifteenThirtythree,"neighbor mean k=15, LOPO, SNU33",56,56.33895206098586,R2 / reliability,56.33895206098586,0.0,56,False,56.35373731276956,0.014785251783699938,56,False,none
+neighborMeanFiftyEighteen,"neighbor mean k=50, LOPO, SNU18",17,17.29200480553235,R2 / reliability,17.29200480553235,0.0,17,False,17.348129245156535,0.05612443962418612,17,False,none
+neighborMeanFiftyTwentyone,"neighbor mean k=50, LOPO, SNU21",69,68.98359764491151,R2 / reliability,68.98359764491151,0.0,69,False,69.0896689007669,0.1060712558553889,69,False,none
+neighborMeanFiftyTwentyfive,"neighbor mean k=50, LOPO, SNU25",29,29.001355230906068,R2 / reliability,29.00135523090606,-5.551115123125783e-15,29,False,28.91408403932289,-0.08727119158317698,29,False,none
+neighborMeanFiftyThirtythree,"neighbor mean k=50, LOPO, SNU33",57,56.76324825257865,R2 / reliability,56.76324825257865,0.0,57,False,56.77814485407323,0.014896601494585049,57,False,none
+graphSageEighteen,"GraphSAGE, LOPO, SNU18",13,13.43221471177464,R2 / reliability,13.43221471177464,0.0,13,False,13.475811479881536,0.043596768106896056,13,False,none
+graphSageTwentyone,"GraphSAGE, LOPO, SNU21",65,64.94009766319382,R2 / reliability,64.94009766319382,0.0,65,False,65.03995151178495,0.0998538485911249,65,False,none
+graphSageTwentyfive,"GraphSAGE, LOPO, SNU25",26,26.48998374582735,R2 / reliability,26.489983745827345,-5.551115123125783e-15,26,False,26.410269800457865,-0.07971394536948617,26,False,none
+graphSageThirtythree,"GraphSAGE, LOPO, SNU33",55,55.13448032544268,R2 / reliability,55.13448032544268,0.0,55,False,55.14894948299273,0.01446915755004552,55,False,none
+graphSageHarmonyEighteen,"GraphSAGE on Harmony graph, LOPO, SNU18",15,15.293683385072528,R2 / reliability,15.293683385072528,0.0,15,False,15.343321898329378,0.04963851325684998,15,False,none
+graphSageHarmonyTwentyone,"GraphSAGE on Harmony graph, LOPO, SNU21",65,65.11941538602495,R2 / reliability,65.11941538602495,0.0,65,False,65.21954495894342,0.10012957291845037,65,False,none
+graphSageHarmonyTwentyfive,"GraphSAGE on Harmony graph, LOPO, SNU25",29,29.042720669019168,R2 / reliability,29.04272066901916,-5.551115123125783e-15,29,False,28.955325000112573,-0.08739566890659245,29,False,none
+graphSageHarmonyThirtythree,"GraphSAGE on Harmony graph, LOPO, SNU33",56,56.13592145347042,R2 / reliability,56.13592145347042,0.0,56,False,56.15065342313682,0.014731969666403888,56,False,none
+ridgeTwentyone,"ridge on 347 genes, SNU21 block",77,76.55775530762891,R2 / reliability,76.5577553076289,-1.1102230246251565e-14,77,False,76.6754728162568,0.11771750862790142,77,False,none
+knnTwentyone,"kNN regression, SNU21 block",71,71.020222559063,R2 / reliability,71.020222559063,0.0,71,False,71.12942539068024,0.10920283161723887,71,False,none
+mlpTwentyone,"MLP, SNU21 block",80,79.93799453616795,R2 / reliability,79.93799453616795,0.0,80,False,80.06090960236467,0.122915066196716,80,False,none
+enviTwentyone,"ENVI latent + ridge, SNU21 block",78,78.1962321725006,R2 / reliability,78.19623217250059,-1.1102230246251565e-14,78,False,78.31646905246721,0.12023687996660648,78,False,none
+tangramTwentyone,"Tangram, SNU21",36,36.36703343157347,R2 / reliability,36.36703343157347,0.0,36,False,36.422952476672826,0.0559190450993563,36,False,none
+floorTwentyone,"subtype-mean floor, SNU21",-1,-1.009930072023536,R2 / reliability,-1.009930072023536,0.0,-1,False,-1.011482970896933,-0.0015528988733970461,-1,False,none
+allGenesTwentyone,"all genes, SNU21",85,85.35459450672352,R2 / reliability,85.35459450672352,0.0,85,False,85.48583830005187,0.13124379332835057,85,False,none
+stateGenesTwentyone,"63 state genes, SNU21",39,38.7252226027754,R2 / reliability,38.7252226027754,0.0,39,False,38.78476767051598,0.0595450677405851,39,False,none
+stateGenesRenormalizedTwentyone,"63 state genes renormalized, SNU21",33,33.382515352261024,R2 / reliability,33.382515352261024,0.0,33,False,33.433845312540164,0.05132996027914505,33,False,none
+markerGenesOnlyTwentyone,"284 marker genes, SNU21",83,82.77944453495122,R2 / reliability,82.77944453495122,0.0,83,False,82.90672870018179,0.12728416523055675,83,False,none
+programsAllTwentyone,"response programs, all genes, SNU21",17,16.59570574401157,R2 / reliability,16.59570574401157,0.0,17,False,16.621223800624605,0.025518056613035855,17,False,none
+programsNotMarkerTwentyone,"response programs not marker, SNU21",-8,-7.69097980618787,R2 / reliability,-7.69097980618787,0.0,-8,False,-7.702805688204055,-0.011825882016185119,-8,False,none
+nucleusAllGenesTwentyone,"nucleus only, all genes, SNU21",39,38.78844683275014,R2 / reliability,38.78844683275014,0.0,39,False,38.84808911596952,0.05964228321937992,39,False,none
+nucleusMarkerGenesTwentyone,"nucleus only, marker genes, SNU21",33,32.82898763976584,R2 / reliability,32.82898763976584,0.0,33,False,32.87946647917539,0.050478839409551224,33,False,none
+thinnedAllGenesTwentyone,"whole cell thinned, all genes, SNU21",63,63.011707846630735,R2 / reliability,63.01170784663073,-1.1102230246251565e-14,63,False,63.10859654500347,0.0968886983727324,63,False,none
+thinnedMarkerGenesTwentyone,"whole cell thinned, marker genes, SNU21",58,58.33330932886345,R2 / reliability,58.33330932886345,0.0,58,False,58.42300438087512,0.08969505201167349,58,False,none
+otCompositionBlockTwentyone,"OT composition, block, SNU21",59,58.794313712366595,R2 / reliability,58.794313712366595,0.0,59,False,58.88471761859264,0.09040390622604422,59,False,none
+otCompositionRandomTwentyone,"OT composition, random holdout, SNU21",73,73.47553410142282,R2 / reliability,73.47553410142282,0.0,73,False,73.48414776620974,0.008613664786927266,73,False,none
+dmWithinMin,min/max over patients of within-patient DM,76,76.11574346070303,R2 / reliability,76.11574346070303,0.0,76,False,76.13571881328949,0.01997535258645433,76,False,none
+dmWithinMax,min/max over patients of within-patient DM,85,85.3545945067235,R2 / reliability,85.35459450672349,-1.1102230246251565e-14,85,False,85.48583830005184,0.13124379332833946,85,False,none
