@@ -35,6 +35,12 @@ from niche.evaluate import (
     tile_ids,
 )
 from niche.model import predict, train_mlp
+from spatialkit.composition import neighbor_counts as sk_neighbor_counts
+from spatialkit.graphs import delaunay_edges as sk_delaunay_edges
+from spatialkit.holdout import holdout_random as sk_holdout_random, holdout_tiles as sk_holdout_tiles
+from spatialkit.holdout import tile_ids as sk_tile_ids
+from spatialkit.splithalf import ceiling as sk_ceiling, split_half_halves as sk_halves, split_half_stats as sk_stats
+from spatialkit.splithalf import split_half_ceiling as sk_split_half
 
 NC_DEFAULTS = dict(section=None, tag="")
 OT_DEFAULTS = dict(
@@ -847,34 +853,15 @@ def _ot_run(cfg, a_):
     comp = {g: Z[f"{MODE}__{g}"][sel] for g in GR}
     niche = {k: sub[f"niche_{MODE}_k{k}"].values for k in KS}
     G = H["grid"]
-    tile = lambda p_: (
-        np.clip(
-            np.floor((p_[:, 0] - xy[:, 0].min()) / np.ptp(xy[:, 0]) * G), 0, G - 1
-        ).astype(int)
-        * G
-        + np.clip(
-            np.floor((p_[:, 1] - xy[:, 1].min()) / np.ptp(xy[:, 1]) * G), 0, G - 1
-        ).astype(int)
-    )
-    tile_my = tile(xy)
-    tile_all = tile(all_xy)
+    tile_my = sk_tile_ids(xy, G, ref=xy)
+    tile_all = sk_tile_ids(all_xy, G, ref=xy)
     Gr = sp.load_npz(
         P(cfg, "intermediate", "graphs", f"{SEC}_delaunay_50_{HG}.npz")
     ).tocoo()
     elen = np.linalg.norm(all_xy[Gr.row] - all_xy[Gr.col], axis=1)
 
-    def holdout(rep):  # same holdout as the graph step
-        rng = np.random.default_rng(H["seed"] + rep)
-        held = np.zeros(n, bool)
-        tiles = []
-        for t in rng.permutation(G**2):
-            if (tile_my == t).sum() == 0:
-                continue
-            held |= tile_my == t
-            tiles.append(int(t))
-            if held.mean() >= H["fraction"]:
-                break
-        return held, tiles
+    def holdout(rep):  # same holdout as the graph step (spatialkit)
+        return sk_holdout_tiles(xy, rep, G, H["fraction"], H["seed"])
 
     def holdout_any(rep):
         held, tiles = holdout(rep)
@@ -1334,75 +1321,38 @@ def _noise_ceiling_run(cfg, a_):
     tix = {t: i for i, t in enumerate(types)}
     lab_all = obs[LV].astype(str).map(lambda t: tix.get(t, -1)).values
     xy = sub[["x", "y"]].to_numpy()
-    tile_my = np.minimum(
-        ((xy[:, 0] - xy[:, 0].min()) / np.ptp(xy[:, 0]) * G).astype(int), G - 1
-    ) * G + np.minimum(
-        ((xy[:, 1] - xy[:, 1].min()) / np.ptp(xy[:, 1]) * G).astype(int), G - 1
-    )
-
     def holdout(rep):
-        rng = np.random.default_rng(H["seed"] + rep)
-        held = np.zeros(n, bool)
-        for t in rng.permutation(G**2):
-            if (tile_my == t).sum() == 0:
-                continue
-            held |= tile_my == t
-            if held.mean() >= H["fraction"]:
-                break
-        return held
+        return sk_holdout_tiles(xy, rep, G, H["fraction"], H["seed"])[0]
 
     def holdout_random(rep, size):
-        rng = np.random.default_rng(500 + rep)
-        h = np.zeros(n, bool)
-        h[rng.choice(n, size, replace=False)] = True
-        return h
+        return sk_holdout_random(xy, rep, G, H["fraction"], H["seed"])
 
     def r2(Y, Yh):
         return float(1 - ((Y - Yh) ** 2).sum() / ((Y - Y.mean(0)) ** 2).sum())
 
-    def neighbor_lists(graph):
-        A = sp.load_npz(
+    def graph_A(graph):
+        return sp.load_npz(
             P(cfg, "intermediate", "graphs", f"{SEC}_{graph}_{HG}.npz")
         ).tocsr()
-        out = []
-        for i in pos:
-            nb = A.indices[A.indptr[i] : A.indptr[i + 1]]
-            t = lab_all[nb]
-            out.append(t[t >= 0])
-        return out
 
-    def comp_from(lists):
-        C = np.zeros((len(lists), len(types)))
-        m = np.zeros(len(lists))
-        for i, t in enumerate(lists):
-            if len(t):
-                np.add.at(C[i], t, 1)
-                m[i] = len(t)
-        return C, m
-
-    nb50 = neighbor_lists("delaunay_50")
-    nb75 = neighbor_lists("radius_75")
-    C50, m50 = comp_from(nb50)
-    C75, m75 = comp_from(nb75)
+    A50, A75 = graph_A("delaunay_50"), graph_A("radius_75")
+    # neighbor-type counts of the held-out-section cells from spatialkit; labeled neighbors only
+    C50 = sk_neighbor_counts(A50, lab_all, pos, len(types)).astype(np.float64)
+    C75 = sk_neighbor_counts(A75, lab_all, pos, len(types)).astype(np.float64)
+    m50, m75 = C50.sum(1), C75.sum(1)
     F50 = C50 / np.maximum(m50[:, None], 1)
     F75 = C75 / np.maximum(m75[:, None], 1)
-    # split-half compositions (20 random splits)
-    rng = np.random.default_rng(0)
+    # split-half compositions (20 random splits; spatialkit, draw order of this table: splits outer)
     NS = 20
-    HA = np.zeros((NS, n, len(types)))
-    HB = np.zeros_like(HA)
-    ok = np.zeros(n, bool)
-    for s_ in range(NS):
-        for i, t in enumerate(nb50):
-            m = len(t)
-            if m < 2:
-                continue
-            p = rng.permutation(m)
-            h = m // 2
-            a, b = t[p[:h]], t[p[h : 2 * h]]
-            np.add.at(HA[s_, i], a, 1.0 / h)
-            np.add.at(HB[s_, i], b, 1.0 / h)
-            ok[i] = True
+    HA, HB, ok = sk_halves(
+        [A50.indices[A50.indptr[i] : A50.indptr[i + 1]] for i in pos],
+        lab_all,
+        len(types),
+        NS,
+        0,
+        "split",
+        np.float64,
+    )
     rows = []
     for regime in ["block", "random"]:
         for rep in range(H["repeats"]):
@@ -1410,15 +1360,9 @@ def _noise_ceiling_run(cfg, a_):
             held = hb if regime == "block" else holdout_random(rep, int(hb.sum()))
             # r2 uses the held-out mean as baseline, as in steps 4 and 5
             sel = held & ok
-            r2s, rs = [], []
-            for s_ in range(NS):
-                A, B = HA[s_][sel], HB[s_][sel]
-                r2s.append(r2(B, A))
-                r2s.append(r2(A, B))
-                ca, cb = (A - A.mean(0)).ravel(), (B - B.mean(0)).ravel()
-                rs.append(float(np.corrcoef(ca, cb)[0, 1]))
-            r_hh = float(np.mean(rs))
-            sb = 2 * r_hh / (1 + r_hh)
+            st = sk_stats(HA, HB, sel)
+            r_hh = st["r"]
+            sb = sk_ceiling(r_hh, "r2")  # R2 scores are divided by the reliability
             selx = held & (m50 >= 1) & (m75 >= 1)
             rows.append(
                 dict(
@@ -1426,7 +1370,7 @@ def _noise_ceiling_run(cfg, a_):
                     repeat=rep,
                     n_heldout=int(held.sum()),
                     n_split=int(sel.sum()),
-                    splithalf_r2=float(np.mean(r2s)),
+                    splithalf_r2=st["r2"],
                     splithalf_r=r_hh,
                     splithalf_spearman_brown=sb,
                     crossgraph_r2_r75_to_d50=r2(F50[selx], F75[selx]),
@@ -1639,22 +1583,8 @@ def _simvi_targets_run(cfg, a_):
         .reindex(sub.cell.values)
         .to_numpy()
     )
-    tile_my = np.minimum(
-        ((xy[:, 0] - xy[:, 0].min()) / np.ptp(xy[:, 0]) * G).astype(int), G - 1
-    ) * G + np.minimum(
-        ((xy[:, 1] - xy[:, 1].min()) / np.ptp(xy[:, 1]) * G).astype(int), G - 1
-    )
-
     def holdout(rep):
-        rng = np.random.default_rng(H["seed"] + rep)
-        held = np.zeros(n, bool)
-        for t in rng.permutation(G**2):
-            if (tile_my == t).sum() == 0:
-                continue
-            held |= tile_my == t
-            if held.mean() >= H["fraction"]:
-                break
-        return held
+        return sk_holdout_tiles(xy, rep, G, H["fraction"], H["seed"])[0]
 
     def r2(Y, Yh):
         return float(1 - ((Y - Yh) ** 2).sum() / ((Y - Y.mean(0)) ** 2).sum())
@@ -1669,12 +1599,7 @@ def _simvi_targets_run(cfg, a_):
                 held = (
                     hb
                     if regime == "block"
-                    else np.isin(
-                        np.arange(n),
-                        np.random.default_rng(500 + rep).choice(
-                            n, int(hb.sum()), replace=False
-                        ),
-                    )
+                    else sk_holdout_random(xy, rep, G, H["fraction"], H["seed"])
                 )
                 A, B = hA[held], hB[held]
                 r_hh = float(
@@ -1688,7 +1613,7 @@ def _simvi_targets_run(cfg, a_):
                         n=int(held.sum()),
                         splithalf_r2=(r2(B, A) + r2(A, B)) / 2,
                         splithalf_r=r_hh,
-                        splithalf_spearman_brown=2 * r_hh / (1 + r_hh),
+                        splithalf_spearman_brown=sk_ceiling(r_hh, "r2"),
                         crossgraph_r2_delaunay_to_knn=(
                             r2(full[held], dl[held]) if dl is not None else np.nan
                         ),
@@ -1971,33 +1896,15 @@ def _heldout_run(cfg, a):
         A = sp.load_npz(
             P(cfg, "intermediate", "graphs", f"{section}_delaunay_50_{HG}.npz")
         ).tocsr()
-        rng = np.random.default_rng(0)
-        rs = []
-        lists = [lab[A.indices[A.indptr[i] : A.indptr[i + 1]]] for i in pos]
-        lists = [t[t >= 0] for t in lists]
-        for _ in range(nperm):
-            HA = np.zeros((len(lists), len(types)))
-            HB = np.zeros_like(HA)
-            ok = np.zeros(len(lists), bool)
-            for i, t in enumerate(lists):
-                m = len(t)
-                if m < 2:
-                    continue
-                p = rng.permutation(m)
-                h = m // 2
-                np.add.at(HA[i], t[p[:h]], 1.0 / h)
-                np.add.at(HB[i], t[p[h : 2 * h]], 1.0 / h)
-                ok[i] = True
-            Aa, Bb = HA[ok], HB[ok]
-            rs.append(
-                float(
-                    np.corrcoef((Aa - Aa.mean(0)).ravel(), (Bb - Bb.mean(0)).ravel())[
-                        0, 1
-                    ]
-                )
-            )
-        r = float(np.mean(rs))
-        return 2 * r / (1 + r)
+        st = sk_split_half(
+            [A.indices[A.indptr[i] : A.indptr[i + 1]] for i in pos],
+            lab,
+            len(types),
+            n_splits=nperm,
+            seed=0,
+            order="split",
+        )
+        return sk_ceiling(st["r"], "r2")  # the score is an R2: reliability
 
     res = []
     res_path = P(cfg, "results", f"heldout_sections_{a.train}_{a.genes}.csv")
@@ -2344,7 +2251,6 @@ def _placebo_run(cfg, a):
 def _export_snu21_run(cfg, a):
     """Write the SNU21 arrays, ceilings and baselines read by the notebooks."""
     import scanpy as sc
-    from scipy.spatial import Delaunay
 
     os.makedirs(a.out, exist_ok=True)
     ctx = setup(cfg)
@@ -2412,13 +2318,7 @@ def _export_snu21_run(cfg, a):
     ad = sc.read_h5ad(P(cfg, "intermediate", "h5ad", f"{SEC}_{ctx['HD']}.h5ad"))
     pos = ad.obsm["spatial"].astype(np.float64)
     names = np.array(ad.obs_names)
-    tri = Delaunay(pos)
-    E = set()
-    for s_ in tri.simplices:
-        for u, v in ((s_[0], s_[1]), (s_[1], s_[2]), (s_[0], s_[2])):
-            E.add((min(u, v), max(u, v)))
-    E = np.array(sorted(E))
-    L = np.linalg.norm(pos[E[:, 0]] - pos[E[:, 1]], axis=1)
+    E, L = sk_delaunay_edges(pos)
     E = E[L <= 50.0]
     idx = pd.Series(np.arange(n), index=sub.cell.values)
     a_ = pd.Series(names).map(idx).values
@@ -2545,7 +2445,6 @@ def _export_snu21_run(cfg, a):
 def _export_patients_run(cfg, a):
     """Write per-patient expression, composition, neighbor-count and ceiling files."""
     import scanpy as sc
-    from scipy.spatial import Delaunay
 
     ctx = setup(cfg)
     H = ctx["S4"]["holdout"]
@@ -2589,13 +2488,7 @@ def _export_patients_run(cfg, a):
         ad = sc.read_h5ad(P(cfg, "intermediate", "h5ad", f"{sec}_{ctx['HD']}.h5ad"))
         pos = ad.obsm["spatial"].astype(np.float64)
         names = np.array(ad.obs_names)
-        tri = Delaunay(pos)
-        E = set()
-        for s_ in tri.simplices:
-            for u, v in ((s_[0], s_[1]), (s_[1], s_[2]), (s_[0], s_[2])):
-                E.add((min(u, v), max(u, v)))
-        E = np.array(sorted(E))
-        L = np.linalg.norm(pos[E[:, 0]] - pos[E[:, 1]], axis=1)
+        E, L = sk_delaunay_edges(pos)
         E = E[L <= 50.0]
         major = pd.Series(ad.obs["major"].astype(str).values)
         tcode = np.array([types.index(t) if t in types else -1 for t in major])
@@ -2725,14 +2618,8 @@ def _export_envi_run(cfg, a):
     meta = pd.read_csv(os.path.join(a.patients, "SNU21", "xenium_meta.csv"))
     mrow = pd.Series(np.arange(n), index=names)[meta.cell_id.values].values
     myel_xy = xy[mrow]
-    lo, ptp = myel_xy.min(0), np.ptp(myel_xy, axis=0)
 
-    def tiles(p):
-        return np.clip(
-            np.floor((p[:, 0] - lo[0]) / ptp[0] * G).astype(int), 0, G - 1
-        ) * G + np.clip(np.floor((p[:, 1] - lo[1]) / ptp[1] * G).astype(int), 0, G - 1)
-
-    t_all = tiles(xy)
+    t_all = sk_tile_ids(xy, G, ref=myel_xy)
     t_my = tile_ids(myel_xy, G)
     assert (t_my == t_all[mrow]).all(), "tile definitions differ"
     held = {}
@@ -2778,7 +2665,7 @@ def _export_context_inputs_run(cfg, a):
     """Write all-cell counts, Delaunay edges and regional composition per patient."""
     import scanpy as sc
     import scipy.sparse as sp
-    from scipy.spatial import Delaunay, cKDTree
+    from scipy.spatial import cKDTree
 
     ctx = setup(cfg)
     H = ctx["S4"]["holdout"]
@@ -2827,13 +2714,7 @@ def _export_context_inputs_run(cfg, a):
             flush=True,
         )
         # Delaunay-50 edges of all cells
-        tri = Delaunay(pos)
-        E = set()
-        for s_ in tri.simplices:
-            for u, v in ((s_[0], s_[1]), (s_[1], s_[2]), (s_[0], s_[2])):
-                E.add((min(u, v), max(u, v)))
-        E = np.array(sorted(E))
-        L = np.linalg.norm(pos[E[:, 0]] - pos[E[:, 1]], axis=1)
+        E, L = sk_delaunay_edges(pos)
         E = E[L <= 50.0].astype(np.int32)
         cnt = np.zeros((n, len(types)), np.int32)
         for u, v in E:
@@ -2865,12 +2746,7 @@ def _export_context_inputs_run(cfg, a):
             flush=True,
         )
         # tiles (grid of the myeloid cells) and held-out tiles
-        lo, ptp = my_xy.min(0), np.ptp(my_xy, axis=0)
-        tile = np.clip(
-            np.floor((pos[:, 0] - lo[0]) / ptp[0] * G).astype(int), 0, G - 1
-        ) * G + np.clip(
-            np.floor((pos[:, 1] - lo[1]) / ptp[1] * G).astype(int), 0, G - 1
-        )
+        tile = sk_tile_ids(pos, G, ref=my_xy)
         assert (tile[mrow] == tile_ids(my_xy, G)).all()
         held = {}
         for rep in range(5):

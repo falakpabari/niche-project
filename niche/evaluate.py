@@ -8,6 +8,7 @@ from niche.baselines import floor_predict, knn_predict, ridge_predict, tangram_p
 from niche.ceiling import split_half_ceiling
 from niche.context import rings
 from niche.graph import adjacency, neighbor_counts
+from spatialkit.holdout import tile_ids, holdout_block as _holdout_block, holdout_random as _holdout_random  # noqa: F401  (tile_ids re-exported)
 from niche.model import (
     alpha_of,
     dm_logpmf,
@@ -24,33 +25,13 @@ H = dict(grid=5, fraction=0.2, repeats=5, seed=0)
 N0 = 6.0
 
 
-def tile_ids(xy: np.ndarray, G: int) -> np.ndarray:
-    return np.minimum(
-        ((xy[:, 0] - xy[:, 0].min()) / np.ptp(xy[:, 0]) * G).astype(int), G - 1
-    ) * G + np.minimum(
-        ((xy[:, 1] - xy[:, 1].min()) / np.ptp(xy[:, 1]) * G).astype(int), G - 1
-    )
-
-
 def holdout_block(xy: np.ndarray, rep: int, Hh: dict = H) -> np.ndarray:
-    G = Hh["grid"]
-    t_ = tile_ids(xy, G)
-    rng = np.random.default_rng(Hh["seed"] + rep)
-    held = np.zeros(len(xy), bool)
-    for t in rng.permutation(G**2):
-        if (t_ == t).sum() == 0:
-            continue
-        held |= t_ == t
-        if held.mean() >= Hh["fraction"]:
-            break
-    return held
+    """wrapper over spatialkit.holdout_block taking the holdout dict {grid, fraction, seed}"""
+    return _holdout_block(xy, rep, Hh["grid"], Hh["fraction"], Hh["seed"])
 
 
 def holdout_random(xy, rep, H):
-    k = int(holdout_block(xy, rep, H).sum())
-    h = np.zeros(len(xy), bool)
-    h[np.random.default_rng(500 + rep).choice(len(xy), k, replace=False)] = True
-    return h
+    return _holdout_random(xy, rep, H["grid"], H["fraction"], H["seed"])
 
 
 def r2(y: np.ndarray, p_: np.ndarray):
