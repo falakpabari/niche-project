@@ -1,0 +1,15 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "spatialkit"
+version = "0.2.0"
+description = "Delaunay graphs, neighborhood composition, block/LOPO holdouts and matched split-half noise ceilings (BMCS 4480 and COMS 4762)"
+requires-python = ">=3.9"
+dependencies = ["numpy>=1.24", "scipy>=1.10", "pandas>=2.0"]
+
+# this directory IS the package: install with  pip install ./spatialkit  (or a git+https URL with #subdirectory=spatialkit)
+[tool.setuptools]
+packages = ["spatialkit"]
+package-dir = {"spatialkit" = "."}
